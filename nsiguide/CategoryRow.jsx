@@ -36,6 +36,7 @@ export function CategoryRow(props) {
 
   // setup defaults for this tree..
   let n, kvn, tags, qid, overpassQuery;
+  const searchKey = item.tkv.startsWith('brands/') && item.tags.brand && !item.tags.name ? 'brand' : 'name';
 
   if (t === 'brands') {
     n = item.tags.brand || item.tags.name;
@@ -47,7 +48,7 @@ export function CategoryRow(props) {
     qid = tags['brand:wikidata'];
     let bn = tags['brand'];
     overpassQuery = `[out:json][timeout:100];
-(nwr["name"="${n}"];);
+(nwr["${searchKey}"="${n}"];);
 out center;
 
 {{style:
@@ -153,7 +154,7 @@ relation[${k}=${v}][network:wikidata=${qid}]
       .join('');
 
     overpassQuery = `[out:json][timeout:100];
-(nwr["name"="${n}"];);
+(nwr["${searchKey}"="${n}"];);
 out center;
 
 {{style:
