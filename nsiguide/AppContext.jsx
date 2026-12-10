@@ -244,6 +244,14 @@ export function qsString(obj) {
 }
 
 
+// A `Link` target that keeps the current pathname and only changes the query string.
+// Don't put 'index.html' in it: relative links resolve against the current URL,
+// so they would repeat it on every navigation (see #12105).
+export function searchLink(params) {
+  return { search: qsString(params) };
+}
+
+
 // Gets the filtering params from the url params and cleans them up
 export function getFilterParams(params) {
   const tt = (params.tt || '').toLowerCase();
