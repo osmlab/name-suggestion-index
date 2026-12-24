@@ -5,7 +5,7 @@
       "generic": [
         "^(bistro|buffet|büfé|fast food|food court|kantine|piccolo|restaurant|resto|taverna|trattoria|warung|dining hall)$",
         "^(chifa|chinese restaurant)$",
-        "^(pancake|steak)( house)?$",
+        "^(pancake|steak( house)?)$",
         "^(rumah|warung) makan$",
         "^(ресторан|столовая)$",
         "^caf[eé](t[eé]r[ií]a)?$",
@@ -686,9 +686,12 @@
     },
     {
       "displayName": "Beggars Pizza",
-      "id": "beggarspizza-b2316d",
+      "id": "beggarspizza-380989",
       "locationSet": {
-        "include": ["us-il.geojson"]
+        "include": [
+          "us-il.geojson",
+          "us-in.geojson"
+        ]
       },
       "tags": {
         "amenity": "restaurant",
@@ -1386,8 +1389,8 @@
     },
     {
       "displayName": "Cactus Club Cafe",
-      "id": "cactusclubcafe-e68b16",
-      "locationSet": {"include": ["ca"]},
+      "id": "cactusclubcafe-85c92c",
+      "locationSet": {"include": ["ca", "us"]},
       "tags": {
         "amenity": "restaurant",
         "brand": "Cactus Club Cafe",
@@ -2522,9 +2525,10 @@
     },
     {
       "displayName": "DoubleDave's Pizzaworks",
-      "id": "doubledavespizzaworks-ab50c6",
+      "id": "doubledavespizzaworks-dfb1f1",
       "locationSet": {
         "include": [
+          "us-co.geojson",
           "us-ok.geojson",
           "us-tx.geojson"
         ]
@@ -3321,7 +3325,7 @@
       "tags": {
         "amenity": "restaurant",
         "brand": "Gyu-Kaku",
-        "brand:wikidata": "Q11349387",
+        "brand:wikidata": "Q139802243",
         "cuisine": "japanese;barbecue",
         "name": "Gyu-Kaku"
       }
@@ -5672,11 +5676,12 @@
     },
     {
       "displayName": "Moxie's",
-      "id": "moxies-12e5ab",
+      "id": "moxies-04c259",
       "locationSet": {
         "include": [
           "ca",
           "us-az.geojson",
+          "us-dc.geojson",
           "us-fl.geojson",
           "us-ma.geojson",
           "us-tx.geojson"
@@ -6634,8 +6639,15 @@
     },
     {
       "displayName": "Pizza Pilgrims",
-      "id": "pizzapilgrims-37e076",
-      "locationSet": {"include": ["gb-eng"]},
+      "id": "pizzapilgrims-7b2c6f",
+      "locationSet": {
+        "include": [
+          "de",
+          "gb-eng",
+          "gb-sct",
+          "gb-wls"
+        ]
+      },
       "tags": {
         "amenity": "restaurant",
         "brand": "Pizza Pilgrims",
@@ -7189,8 +7201,10 @@
     },
     {
       "displayName": "Rudy's Pizza Napoletana",
-      "id": "rudyspizzanapoletana-37e076",
-      "locationSet": {"include": ["gb-eng"]},
+      "id": "rudyspizzanapoletana-8c6ca4",
+      "locationSet": {
+        "include": ["gb-eng", "gb-sct"]
+      },
       "matchNames": ["rudy's neapolitan pizza"],
       "tags": {
         "amenity": "restaurant",
@@ -7886,12 +7900,14 @@
     },
     {
       "displayName": "Sticks'n'Sushi",
-      "id": "sticksnsushi-10a489",
+      "id": "sticksnsushi-9139b1",
       "locationSet": {
         "include": [
+          "cz",
           "de-be.geojson",
           "dk",
-          "gb-eng"
+          "gb-eng",
+          "gb-sct"
         ]
       },
       "tags": {
@@ -8701,9 +8717,20 @@
     },
     {
       "displayName": "UDON",
-      "id": "udon-5e8163",
+      "id": "udon-3945e1",
       "locationSet": {
-        "include": ["do", "es", "it", "us"]
+        "include": [
+          "ad",
+          "cl",
+          "do",
+          "ec",
+          "es",
+          "it",
+          "mx",
+          "pe",
+          "pt",
+          "us"
+        ]
       },
       "tags": {
         "amenity": "restaurant",
@@ -8964,6 +8991,26 @@
       }
     },
     {
+      "displayName": "Yangguofu Malatang",
+      "id": "yangguofumalatang-9ca50f",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["cn", "jp", "kr"]
+      },
+      "tags": {
+        "amenity": "restaurant",
+        "brand": "Yangguofu",
+        "brand:en": "Yangguofu",
+        "brand:wikidata": "Q108210209",
+        "brand:zh": "杨国福",
+        "cuisine": "chinese;malatang",
+        "name": "Yangguofu Malatang",
+        "name:en": "Yangguofu Malatang",
+        "name:zh": "杨国福麻辣烫",
+        "short_name": "YGF Malatang"
+      }
+    },
+    {
       "displayName": "Yard House",
       "id": "yardhouse-96af40",
       "locationSet": {"include": ["us"]},
@@ -9056,6 +9103,25 @@
         "brand:wikidata": "Q139585447",
         "cuisine": "pizza",
         "name": "Zeeks Pizza"
+      }
+    },
+    {
+      "displayName": "Zhangliang Malatang",
+      "id": "zhangliangmalatang-e03115",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["cn", "jp"]
+      },
+      "tags": {
+        "amenity": "restaurant",
+        "brand": "Zhangliang Malatang",
+        "brand:en": "Zhangliang Malatang",
+        "brand:wikidata": "Q108210279",
+        "brand:zh": "张亮麻辣烫",
+        "cuisine": "chinese;malatang",
+        "name": "Zhangliang Malatang",
+        "name:en": "Zhangliang Malatang",
+        "name:zh": "张亮麻辣烫"
       }
     },
     {
@@ -10945,18 +11011,8 @@
     },
     {
       "displayName": "张亮麻辣烫",
-      "id": "zhangliangspicyhotpot-789436",
-      "locationSet": {
-        "include": [
-          "au",
-          "cn",
-          "gb",
-          "jp",
-          "nz",
-          "sg",
-          "us"
-        ]
-      },
+      "id": "zhangliangspicyhotpot-2b5f13",
+      "locationSet": {"include": ["cn", "jp"]},
       "tags": {
         "amenity": "restaurant",
         "brand": "张亮麻辣烫",
@@ -11184,21 +11240,17 @@
     },
     {
       "displayName": "杨国福麻辣烫",
-      "id": "yangguofuspicyhotpot-3010f9",
-      "locationSet": {
-        "include": ["au", "ca", "cn", "jp", "sg"]
-      },
+      "id": "yangguofuspicyhotpot-2b5f13",
+      "locationSet": {"include": ["cn", "jp"]},
       "tags": {
         "amenity": "restaurant",
         "brand": "杨国福麻辣烫",
         "brand:en": "Yangguofu Spicy Hot Pot",
-        "brand:ko": "양궈푸마라탕",
         "brand:wikidata": "Q108210209",
         "brand:zh": "杨国福麻辣烫",
         "cuisine": "chinese;malatang",
         "name": "杨国福麻辣烫",
         "name:en": "Yangguofu Spicy Hot Pot",
-        "name:ko": "양궈푸마라탕",
         "name:zh": "杨国福麻辣烫"
       }
     },
@@ -11605,7 +11657,7 @@
         "brand": "牛角",
         "brand:en": "Gyū-Kaku",
         "brand:ja": "牛角",
-        "brand:wikidata": "Q11349387",
+        "brand:wikidata": "Q139802243",
         "cuisine": "barbecue",
         "name": "牛角",
         "name:en": "Gyū-Kaku",
@@ -11624,7 +11676,7 @@
         "brand": "牛角",
         "brand:en": "Gyu-Kaku",
         "brand:ja": "牛角",
-        "brand:wikidata": "Q11349387",
+        "brand:wikidata": "Q139802243",
         "brand:zh": "牛角",
         "cuisine": "barbecue",
         "name": "牛角",
@@ -11642,7 +11694,7 @@
         "brand": "牛角 Gyu-Kaku",
         "brand:en": "Gyu-Kaku",
         "brand:ja": "牛角",
-        "brand:wikidata": "Q11349387",
+        "brand:wikidata": "Q139802243",
         "brand:zh": "牛角",
         "cuisine": "barbecue",
         "name": "牛角 Gyu-Kaku",
