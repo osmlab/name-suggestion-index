@@ -196,21 +196,27 @@ function collectTerms(
  * If we're preserving the `name` tag, make sure both "name" and "brand"/"operator"
  * fields are shown.  This triggers iD to lock the brand/operator field but allow
  * edits to the "name" field.
+ * @param nsiTags - The NSI tags of this item
  * @param t - The NSI tree name (e.g. 'brands', 'operators')
  * @param preset - The source iD preset, optionally carrying an `originalFields` list
  * @param preserveTags - Tag patterns being preserved for this item (e.g. `['^name']`)
  * @returns The `fields` array to use on the generated NSI preset
  */
-function buildFields(t: string, preset: Preset & { originalFields?: string[] }, preserveTags: string[]): string[] {
+function buildFields(nsiTags: OsmTags, t: string, preset: Preset & { originalFields?: string[] }, preserveTags: string[]): string[] {
   // `originalFields` is a workaround for an iD bug, see iD#12610
   // We'll prefer it over `fields` to be backwards compatible with old versions
   // of iD (released between May 2026 and July 2026). This can eventually be
   // removed once there is no one using these old versions of iD.
   const fields = preset.originalFields || preset.fields || [];
 
-  if (!preserveTags.some(s => s === '^name')) return fields;
-  if (t === 'brands')    return ['name', 'brand', ...fields];
-  if (t === 'operators') return ['name', 'operator', ...fields];
+  // The 'name' field is enforced if:
+  // 1. 'name' is present in the NSI preset
+  // 2. The corresponding "preserveTags" value is present
+  // See https://github.com/openstreetmap/iD/issues/12893
+  const enforceNameField = nsiTags.name && preserveTags.some(s => s === '^name')
+
+  if (enforceNameField && t === 'brands')    return ['name', 'brand', ...fields];
+  if (enforceNameField && t === 'operators') return ['name', 'operator', ...fields];
   return fields;
 }
 
@@ -362,7 +368,7 @@ export function buildIDPresets(data: NsiData, opts: BuildIDPresetsOptions): Buil
         locationSet:  item.locationSet as {} & IDPreset['locationSet'],
         icon:         preset.icon!,
         geometry:     preset.geometry,
-        fields:       buildFields(t, preset, preserveTags),
+        fields:       buildFields(item.tags, t, preset, preserveTags),
         moreFields:   preset.moreFields || [],
         tags:         sortObject(targetTags),
         matchScore:   2
