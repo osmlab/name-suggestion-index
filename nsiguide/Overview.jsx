@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 
-import { AppContext, isItemFiltered, getFilterParams, qsString } from './AppContext';
+import { AppContext, isItemFiltered, getFilterParams, searchLink } from './AppContext';
 import { OverviewInstructions } from './OverviewInstructions';
 import { TREES } from './constants';
 
@@ -97,7 +97,7 @@ export function Overview() {
     const linkparams = Object.assign({ t: t, k: k, v: v }, filters);
 
     categories.push(
-      <div key={kv} className={klass} ><img className='icon' src={iconURL} />&nbsp;<Link to={'index.html?' + qsString(linkparams)}>{kv}&nbsp;({complete}/{count})</Link></div>
+      <div key={kv} className={klass} ><img className='icon' src={iconURL} />&nbsp;<Link to={searchLink(linkparams)}>{kv}&nbsp;({complete}/{count})</Link></div>
     );
   }
 
