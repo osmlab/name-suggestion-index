@@ -209,9 +209,9 @@ function buildFields(t: string, preset: Preset & { originalFields?: string[] }, 
   const fields = preset.originalFields || preset.fields || [];
 
   if (!preserveTags.some(s => s === '^name')) return fields;
-  if (t === 'brands')    return ['name', 'brand', ...fields];
-  if (t === 'operators') return ['name', 'operator', ...fields];
-  return fields;
+  if (t === 'brands')    fields.unshift('name', 'brand');
+  if (t === 'operators') fields.unshift('name', 'operator');
+  return [...new Set(fields)];
 }
 
 
@@ -356,14 +356,15 @@ export function buildIDPresets(data: NsiData, opts: BuildIDPresetsOptions): Buil
       const logoURL = pickLogoURL(qid, wikidata);
 
       const preserveTags = item.preserveTags || properties.preserveTags || [];
+      const presetFields = buildFields(t, preset, preserveTags);
 
       const targetPreset: IDPreset = {
         name:         item.displayName,
         locationSet:  item.locationSet as {} & IDPreset['locationSet'],
         icon:         preset.icon!,
         geometry:     preset.geometry,
-        fields:       buildFields(t, preset, preserveTags),
-        moreFields:   preset.moreFields || [],
+        fields:       presetFields,
+        moreFields:   (preset.moreFields || []).filter(field => !presetFields.includes(field)),
         tags:         sortObject(targetTags),
         matchScore:   2
       };
