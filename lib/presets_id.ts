@@ -207,11 +207,11 @@ function buildFields(t: string, preset: Preset & { originalFields?: string[] }, 
   // We'll prefer it over `fields` to be backwards compatible with old versions
   // of iD (released between May 2026 and July 2026). This can eventually be
   // removed once there is no one using these old versions of iD.
-  const fields = preset.originalFields || preset.fields || [];
+  let fields = preset.originalFields || preset.fields || [];
 
   if (!preserveTags.some(s => s === '^name')) return fields;
-  if (t === 'brands')    fields.unshift('name', 'brand');
-  if (t === 'operators') fields.unshift('name', 'operator');
+  if (t === 'brands')         fields = ['name', 'brand', ...fields];
+  else if (t === 'operators') fields = ['name', 'operator', ...fields];
   return [...new Set(fields)];
 }
 
