@@ -209,14 +209,29 @@ function buildFields(nsiTags: OsmTags, t: string, preset: Preset & { originalFie
   // removed once there is no one using these old versions of iD.
   const fields = preset.originalFields || preset.fields || [];
 
+  if (!preserveTags.some(s => s === '^name')) return fields;
+
   // The 'name' field is enforced if:
   // 1. 'name' is present in the NSI preset
   // 2. The corresponding "preserveTags" value is present
   // See https://github.com/openstreetmap/iD/issues/12893
-  const enforceNameField = nsiTags.name && preserveTags.some(s => s === '^name')
 
-  if (enforceNameField && t === 'brands')    return ['name', 'brand', ...fields];
-  if (enforceNameField && t === 'operators') return ['name', 'operator', ...fields];
+  if (t === 'brands') {
+    if (nsiTags.name) {
+      return ['name', 'brand', ...fields];
+    } else {
+      return ['brand', ...fields];
+    }
+  }
+
+  if (t === 'operators') {
+    if (nsiTags.name) {
+      return ['name', 'operator', ...fields];
+    } else {
+      return ['operator', ...fields];
+    }
+  }
+
   return fields;
 }
 
