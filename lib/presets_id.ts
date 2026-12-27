@@ -51,7 +51,8 @@ const presetPathOverrides: Record<string, string> = {
   'amenity/prep_school':     'education/prep_school',
   'amenity/school':          'education/school',
   'amenity/university':      'education/university',
-  'emergency/water_rescue':  'emergency/lifeboat_station'
+  'emergency/water_rescue':  'emergency/lifeboat_station',
+  'healthcare/dialysis':     'amenity/clinic/dialysis'
 };
 
 // Tags that NSI allows to process as multi-valued
