@@ -11,14 +11,14 @@ Find the bugs in the current batch of work before anyone else does. You are look
 
 If the user gave a scope or focus with the prompt, use it. Otherwise the batch of work is the current branch compared with the default branch (or, on the default branch, the commits since the last release tag, plus anything uncommitted).
 
-This is the most expensive skill in the set: it runs several agents in parallel, and it should. A bug a tester finds costs far more than the tokens spent finding it first.
+This is the most expensive skill in the set: on all but small batches it runs several agents in parallel, and it should. A bug a tester finds costs far more than the tokens spent finding it first.
 
 ## 1. Understand the batch
 
 1. Read `AGENTS.md` (and any folder-level `AGENTS.md`) for the project's structure, test commands, and rules.
 2. List what changed: `git log --oneline <base>..HEAD` and `git diff --stat <base>...HEAD`. Note the most-changed files and the systems they belong to.
 3. Read the design docs, working notes, and commit messages for this work, so you know what the code is *meant* to do. A bug is a gap between intent and behavior; you need the intent.
-4. Split the batch into 3–6 **areas** that can be reviewed independently (e.g. "core data model", "selection and modes", "save and sync", "services and rendering"). Pick the area with the most interlocking state (the core) for yourself. Each area should be about one system and its callers.
+4. **If the batch is small** (a few files in one system), don't split it: skip section 2, and treat the whole batch as your own area. Otherwise, split it into 2–6 **areas** that can be reviewed independently (e.g. "core data model", "selection and modes", "save and sync", "services and rendering"). Pick the area with the most interlocking state (the core) for yourself. Each area should be about one system and its callers.
 
 ## 2. Hand the other areas to fresh reviewers, in parallel
 
@@ -45,7 +45,7 @@ Reading finds some bugs; experiments find the ones nobody would think of. Build 
 - **Stop each seed at the first broken step** and print the seed, the step, and the last ~8 operations.
 - **Distrust your harness first.** Most early failures are harness bugs: an operation real code never performs (a raw low-level call where the app uses a higher-level action), comparing by identity where value equality is the contract, key order in objects, a wrong model of what a listener does. Fix the harness until every remaining failure is something the app could really do.
 - **Once a bug is confirmed, tolerate it and keep going:** record it once per seed, exclude what it breaks from the other checks, and run more seeds, so it doesn't hide the next bug. Check that later failures aren't just downstream of it.
-- Scale up when it's clean: hundreds of seeds, longer histories.
+- **Scale up when it's clean, then stop:** a few hundred seeds with longer histories. If that finds a new bug, record it and run again. Stop at the first scaled-up run that finds nothing new, or after three. If the third still found something, say in the report that there are probably more.
 
 If the project has a way to drive the real app (see `AGENTS.md`), also do a **live soak** on real data: a few hundred random real operations with the same invariant checks and an error listener. Undo or discard everything afterwards, and don't touch the user's saved state.
 

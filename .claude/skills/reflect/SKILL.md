@@ -1,10 +1,10 @@
 ---
 name: reflect
-description: Reflect on recent work and bring all project documentation up to date. Use after landing a chunk of work, or when asked to update docs, agent instructions, or project knowledge.
+description: Reflect on recent work and bring the documentation it affected up to date. Use after landing a chunk of work, or when asked to update docs, agent instructions, or project knowledge.
 argument-hint: additional optional context
 ---
 
-Update all project documentation to match the current state of the code. Fix gaps, stale content, spelling mistakes, and anything unclear. Make all edits — do not just list findings. Do not commit; the user will review first.
+Update the documentation that the recent work affected, so it matches the current state of the code. Fix gaps, stale content, spelling mistakes, and anything unclear in the parts you're updating. Don't survey unrelated docs unless the user asks (e.g. "all docs"); if you notice a problem in one, list it at the end. Make the edits — do not just list findings. Do not commit; the user will review first.
 
 If the user provided additional context with the prompt, treat it as a focus area (e.g. "only README", "check AGENTS.md is accurate").
 
@@ -17,7 +17,7 @@ If the user provided additional context with the prompt, treat it as a focus are
 
 ## What to update
 
-- Inline documentation (JSDoc, comments)
+- Inline documentation (JSDoc, comments) that no longer matches the code. Correct it, but don't add new comments.
 - Markdown files (`README`, design docs, contributing guides)
 - Agent instructions and skills (`AGENTS.md`, `.claude/skills/`, `copilot-instructions`, etc.)
 - Project knowledge in `knowledge/` (or whatever convention this project uses, see `AGENTS.md`)
@@ -37,7 +37,7 @@ Some projects also keep docs in a GitHub wiki. Its pages go stale when commands,
 
 ## Pruning project knowledge
 
-Follow the conventions in `knowledge/README.md`. In particular:
+This covers the whole `knowledge/` folder, not just the notes about recent work. Follow the conventions in `knowledge/README.md`. In particular:
 - Move finished work out of `current.md`: a summary to `completed.md`, the "why" to `decisions.md`, anything learned to `lessons.md`. Delete the rest.
 - Remove entries about code or files that no longer exist.
 - Check sizes with `wc -c knowledge/*.md`. Condense files that are over the size budgets, oldest entries first, and split a file by topic once pruning isn't enough.
