@@ -4,7 +4,7 @@
     "exclude": {
       "generic": [
         "^((public local|ordinary) )?bus$",
-        "^(campus|city|international|mtb|municipal|national|rail|regional|urban|urbano|yellow buses|interurbana)$",
+        "^(campus|city|international|mtb|municipal|national|rail|regional|urban|urbano|yellow buses|interurbana|intermunicipal urbano)$",
         "^(local|helyi)",
         "^(mzk|pks)$",
         "^(ordinary|ordinaire)$",
@@ -400,15 +400,6 @@
       },
       "tags": {
         "network": "Ales'y",
-        "route": "bus"
-      }
-    },
-    {
-      "displayName": "Alimentadora (Brasil)",
-      "id": "alimentadora-2ef076",
-      "locationSet": {"include": ["br"]},
-      "tags": {
-        "network": "Alimentadora",
         "route": "bus"
       }
     },
@@ -2680,16 +2671,6 @@
       }
     },
     {
-      "displayName": "BRT (Brasil)",
-      "id": "brt-2ef076",
-      "locationSet": {"include": ["br"]},
-      "tags": {
-        "network": "BRT",
-        "network:wikidata": "Q18195872",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "BRT (Lagos, Nigeria)",
       "id": "lagosbusrapidtransitsystem-85801e",
       "locationSet": {"include": ["ng"]},
@@ -2707,6 +2688,20 @@
       "tags": {
         "network": "BRT",
         "network:wikidata": "Q16255640",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "BRT (Rio de Janeiro)",
+      "id": "brt-6c36d5",
+      "locationSet": {
+        "include": ["br-rj.geojson"]
+      },
+      "tags": {
+        "network": "BRT",
+        "network:wikidata": "Q18195872",
+        "operator": "MOBI-Rio",
+        "operator:wikidata": "Q142554692",
         "route": "bus"
       }
     },
@@ -8232,15 +8227,6 @@
       }
     },
     {
-      "displayName": "Intermunicipal Urbano",
-      "id": "intermunicipalurbano-2ef076",
-      "locationSet": {"include": ["br"]},
-      "tags": {
-        "network": "Intermunicipal Urbano",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "Internorte (Rio de Janeiro)",
       "id": "internorte-6c36d5",
       "locationSet": {
@@ -8254,8 +8240,10 @@
     },
     {
       "displayName": "Intersul",
-      "id": "intersul-2ef076",
-      "locationSet": {"include": ["br"]},
+      "id": "intersul-6c36d5",
+      "locationSet": {
+        "include": ["br-rj.geojson"]
+      },
       "tags": {
         "network": "Intersul",
         "network:wikidata": "Q18480916",
@@ -16888,10 +16876,13 @@
     },
     {
       "displayName": "Santa Cruz",
-      "id": "santacruz-2ef076",
-      "locationSet": {"include": ["br"]},
+      "id": "santacruz-6c36d5",
+      "locationSet": {
+        "include": ["br-rj.geojson"]
+      },
       "tags": {
         "network": "Santa Cruz",
+        "network:wikidata": "Q142555066",
         "route": "bus"
       }
     },
@@ -20382,11 +20373,13 @@
     },
     {
       "displayName": "Transcarioca",
-      "id": "transcarioca-2ef076",
-      "locationSet": {"include": ["br"]},
+      "id": "transcarioca-6c36d5",
+      "locationSet": {
+        "include": ["br-rj.geojson"]
+      },
       "tags": {
         "network": "Transcarioca",
-        "network:wikidata": "Q7833610",
+        "network:wikidata": "Q142555049",
         "route": "bus"
       }
     },
