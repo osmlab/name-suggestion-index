@@ -359,13 +359,17 @@ export function buildIDPresets(data: NsiData, opts: BuildIDPresetsOptions): Buil
       const preserveTags = item.preserveTags || properties.preserveTags || [];
       const presetFields = buildFields(t, preset, preserveTags);
 
+      // Prefer `originalMoreFields` for the same reason as `originalFields`, see `buildFields`
+      const { originalMoreFields } = preset as Preset & { originalMoreFields?: string[] };
+      const presetMoreFields = originalMoreFields || preset.moreFields || [];
+
       const targetPreset: IDPreset = {
         name:         item.displayName,
         locationSet:  item.locationSet as {} & IDPreset['locationSet'],
         icon:         preset.icon!,
         geometry:     preset.geometry,
         fields:       presetFields,
-        moreFields:   (preset.moreFields || []).filter(field => !presetFields.includes(field)),
+        moreFields:   presetMoreFields.filter(field => !presetFields.includes(field)),
         tags:         sortObject(targetTags),
         matchScore:   2
       };

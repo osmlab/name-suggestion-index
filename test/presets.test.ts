@@ -357,6 +357,37 @@ describe('buildIDPresets', () => {
     assert.deepEqual(preset.fields, ['name', 'operator', 'c', 'd']);
   });
 
+  it('does not duplicate fields when preserving the ^name tag', () => {
+    const preserved = {
+      'brands/amenity/post_office': {
+        properties: { path: 'brands/amenity/post_office', exclude: {} },
+        items: [{
+          id: 'localbrand-666666',
+          displayName: 'Local Brand',
+          locationSet: { include: ['001'] },
+          preserveTags: ['^name'],
+          tags: { amenity: 'post_office', brand: 'Local Brand', 'brand:wikidata': 'Q6666666' }
+        }]
+      }
+    };
+    const result = buildIDPresets(preserved, {
+      sourcePresets: {
+        'amenity/post_office': {
+          name: 'Post Office',
+          icon: 'maki-post',
+          geometry: ['point', 'area'],
+          tags: { amenity: 'post_office' },
+          fields: ['a', 'name', 'b'],
+          moreFields: ['brand', 'b', 'c'],
+        }
+      }
+    });
+    const preset = result.presets['amenity/post_office/localbrand-666666'];
+    assert.ok(preset);
+    assert.deepEqual(preset.fields, ['name', 'brand', 'a', 'b']);
+    assert.deepEqual(preset.moreFields, ['c']);
+  });
+
   it('falls back to wikidata logo when no facebook logo is present', () => {
     const wikidata = {
       Q7771029: { logos: { wikidata: 'https://commons/ups.svg' } }
@@ -527,11 +558,15 @@ describe('buildJOSMPresets', () => {
           // @ts-expect-error -- this is intentionally wrong, to mimic what iD an RapiD do
           fields: () => { throw new Error('this function should not be claled by NSI'); },
           originalFields: ['e', 'f'],
+          // @ts-expect-error -- same as above
+          moreFields: () => { throw new Error('this function should not be called by NSI'); },
+          originalMoreFields: ['operator', 'g'],
         }
       }
     });
     const preset = result.presets['amenity/post_office/localop-555555'];
     assert.ok(preset);
     assert.deepEqual(preset.fields, ['name', 'operator', 'e', 'f']);
+    assert.deepEqual(preset.moreFields, ['g']);
   });
 });
