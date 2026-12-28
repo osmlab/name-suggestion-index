@@ -48,6 +48,8 @@ const _collected: Record<CollectedTag, CollectedCounts> = {
 const _discard: Partial<Record<NsiTree, CollectedCounts>> = {};
 const _keep: Partial<Record<NsiTree, CollectedCounts>> = {};
 
+const educationValues = ['college', 'dancing_school', 'driving_school', 'kindergarten', 'language_school', 'music_school', 'prep_school', 'school', 'university'];
+
 let _loco: LocationConflation;
 let _trees: NsiTreesJSON['trees'];
 let _replacements: NsiReplacementsJSON['replacements'];
@@ -620,6 +622,8 @@ function mergeItems() {
           if (!tags.healthcare)  tags.healthcare = 'hospital';
         } else if (kv === 'amenity/pharmacy') {
           if (!tags.healthcare)  tags.healthcare = 'pharmacy';
+        } else if (k === 'amenity' && educationValues.includes(v)) {
+          if (!tags.education)   tags.education = v;
         }
 
         // Perform tree-specific tag cleanups here..
