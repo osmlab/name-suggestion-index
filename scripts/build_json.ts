@@ -18,6 +18,7 @@ import { simplify } from '../lib/simplify.ts';
 import { sortObject } from '../lib/sort_object.ts';
 // import { stemmer } from '../lib/stemmer.ts';
 import { validate } from '../lib/validate.ts';
+import { isValidPolygonGeometry } from '../lib/geojson_valid.ts';
 
 import type {
   NsiCache,
@@ -145,8 +146,9 @@ async function loadFeatures(): Promise<GeoJSON.Feature[]> {
     }
 
     // Note: geojson-precision's types only allow `Geometry`, but it actually accepts any GeoJSON object.
+    const rewound = geojsonRewind(parsed as GeoJSON.GeoJSON, true) as unknown as GeoJSON.Feature | GeoJSON.FeatureCollection;
     let feature = geojsonPrecision(
-      geojsonRewind(parsed as GeoJSON.GeoJSON, true) as unknown as GeoJSON.Geometry,
+      structuredClone(rewound) as unknown as GeoJSON.Geometry,
       5
     ) as unknown as GeoJSON.Feature | GeoJSON.FeatureCollection;
     const fc = (feature as GeoJSON.FeatureCollection).features;
@@ -155,6 +157,10 @@ async function loadFeatures(): Promise<GeoJSON.Feature[]> {
     if (feature.type === 'FeatureCollection' && Array.isArray(fc) && fc.length === 1 && fc[0]) {
       feature = fc[0];
     }
+
+    const rewoundFeature = rewound.type === 'FeatureCollection' && rewound.features.length === 1 && rewound.features[0]
+      ? rewound.features[0]
+      : rewound as GeoJSON.Feature;
 
 //    // Warn if this feature is so small it would better be represented as a circular area.
 //    let area = geojsonArea.geometry(feature.geometry) / 1e6;   // m² to km²
@@ -187,6 +193,15 @@ async function loadFeatures(): Promise<GeoJSON.Feature[]> {
     }
     if (!feature.geometry?.coordinates) {
       console.error(styleText('red', 'Error - Feature missing coordinates in:'));
+      console.error('  ' + styleText('yellow', filepath));
+      process.exit(1);
+    }
+
+    const rewoundGeometry = rewoundFeature.geometry;
+    if ((rewoundGeometry?.type === 'Polygon' || rewoundGeometry?.type === 'MultiPolygon') &&
+      isValidPolygonGeometry(rewoundGeometry) &&
+      !isValidPolygonGeometry(feature.geometry)) {
+      console.error(styleText('red', 'Error - Coordinate rounding made the geometry invalid in:'));
       console.error('  ' + styleText('yellow', filepath));
       process.exit(1);
     }
