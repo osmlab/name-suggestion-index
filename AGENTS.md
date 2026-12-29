@@ -2,7 +2,9 @@
 
 This file contains agent-specific guidance only.
 
-At session start, skim [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for general project information.
+For general project information, see [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+**Don't add a `CLAUDE.md` or `CLAUDE.local.md` to this project.** By default, either one makes Claude Code skip this file without saying so. Shared instructions go here, and personal ones go in `PRIVATE.md` (see "Private notes" below) or your own `~/.claude/CLAUDE.md`.
 
 ---
 
@@ -11,6 +13,8 @@ At session start, skim [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBU
 The [`knowledge/`](knowledge/README.md) folder holds notes for agents and people working on this project: work in progress, the backlog, completed work, decisions, lessons, and quirks. It's committed to git and public.
 
 At session start, read `knowledge/current.md` if it exists, and pull in the other files when they're relevant. Update them as you work. [`knowledge/README.md`](knowledge/README.md) says what goes where, and how to prune.
+
+Session-start reading, here and in "Private notes" below, is for the main session. A subagent reads only what its brief needs.
 
 ### Design docs
 
@@ -33,12 +37,12 @@ Files named `PRIVATE.*` (e.g. `PRIVATE.md`, `PRIVATE.json`) are gitignored, and 
 
 ## Skills
 
-This project has reusable agent skills in `.claude/skills/`: one folder per skill, each with a `SKILL.md` in the open Agent Skills format. Claude Code and VS Code Copilot both find them there and list them in the `/` menu (or equivalent). When a task matches an existing skill, prefer invoking it over improvising — the skills encode project-specific conventions.
+This project has reusable agent skills in `.claude/skills/`: one folder per skill, each with a `SKILL.md` in the open Agent Skills format. Claude Code and VS Code Copilot both find them there and list them in the `/` menu (or equivalent). When a task matches an existing skill, prefer invoking it over improvising — the skills encode project-specific conventions. Some skills run only when the user types the command (`disable-model-invocation: true`). If one of those fits, suggest it to the user.
 
 ## Shared playbooks and lessons
 
 [agent-practices](https://github.com/rapideditor/agent-practices) also keeps knowledge that applies across projects. It's written for agents, and isn't synced here, so fetch it:
-- **Lessons**, gotchas with the tools we use (Bun, TypeScript, packaging, git): `https://raw.githubusercontent.com/rapideditor/agent-practices/main/lessons/README.md`. **At session start**, read the index, then the lesson files for the tools this project uses. They're short, and they apply to everyday work, not just upgrades.
+- **Lessons**, gotchas with the tools we use (e.g. Bun, TypeScript, git, the shell): `https://raw.githubusercontent.com/rapideditor/agent-practices/main/lessons/README.md`. **Before your first change to code, build or packaging in a session**, read the index, then the lesson files for the tools this project uses. They're short, and they apply to everyday work, not just upgrades.
 - **Playbooks** for one-time upgrades (e.g. ESLint → oxlint, TypeScript 7): `https://raw.githubusercontent.com/rapideditor/agent-practices/main/playbooks/README.md`. Read the index before an upgrade, a tooling change or packaging work, then only the playbooks that apply.
 
 Fetch the raw files with `curl -fsSL` (or `gh api`), so you get the exact text. A web-fetch tool that summarizes pages can drop the details that matter. This project's own conventions win where they differ. If you learn something that would help other projects, say so; `/reflect` can draft it for agent-practices.
@@ -46,20 +50,22 @@ Fetch the raw files with `curl -fsSL` (or `gh api`), so you get the exact text. 
 ## General Guidelines
 
 ### Communication style
+These are for issues, PRs and commit messages:
 - Be concise. Maintainers review many contributions — get to the point.
 - Plain language over formal structure. A sentence or two beats a page of headings.
 - Don't explain things the maintainer already knows (project context, how Git works, etc.).
 - If a PR does one thing, describe that one thing.
 
 ### Constructive Pushback
-- **Don't just implement what's asked** — briefly flag if you see a concern. The user values a 1-2 sentence heads-up over silent compliance.
+- **Do what was asked, and flag concerns in a sentence or two.** The user values a heads-up over silent compliance.
 - This includes: unnecessary abstractions, deprecated patterns, simpler alternatives, or potential footguns.
 - When the user proposes a solution, briefly evaluate whether a more elegant solution exists.
 - Keep it proportional: a heads-up is a sentence, not a paragraph. Skip it entirely for trivial changes.
+- If you notice other work worth doing, list it at the end instead of doing it.
 
 ### Secrets hygiene
-- Before making any edit or commit, ask: **could this write a secret in plaintext somewhere it shouldn't be?**
-- Never put tokens, keys, or passwords in plaintext in any unencrypted file.
+- **Never write a token, key or password to a file in plaintext.**
+- Before an edit or a commit, check that it won't expose a secret in a less obvious place, such as a test fixture, a log, a code comment or the commit message.
 
 ### Comments
 - **Never remove comments** when modifying files unless:
@@ -75,7 +81,5 @@ Fetch the raw files with `curl -fsSL` (or `gh api`), so you get the exact text. 
 - If your change introduces a new lint warning, mention it; don't silently suppress it.
 
 ### File Operations
-- **Edit files using the structured file-editing operations exposed by your host environment** — e.g. the `create_file` / `replace_string_in_file` / `multi_replace_string_in_file` tools in VS Code Copilot, the equivalent `Edit` / `Write` tools in Claude Code, Cursor's edit tools, an MCP filesystem server, or whatever your runtime offers. These show changes in a reviewable diff and (where applicable) require exact-match context, which prevents silent damage that regex-based tools can cause.
-- For bulk/repetitive edits across multiple files, prefer a multi-edit operation (e.g. `multi_replace_string_in_file`) over many separate calls when your environment supports it.
-- **Do not** mutate files via shell stream-editing tools like `sed`, `perl -i`, `awk -i`, or inline `python -c` / `node -e` scripts. Greedy regexes (especially around whitespace and line boundaries) can collapse or corrupt code in ways that are hard to spot without a full re-read. If an edit feels too repetitive for the structured edit tools, that's a signal to slow down, not to reach for a script.
-- Avoid `cat` with heredoc or other terminal-based file writing.
+- **Prefer your file-editing tools** (e.g. `Edit` / `Write` in Claude Code, `replace_string_in_file` in VS Code Copilot). They show a reviewable diff, and most need an exact match, so they don't change text you didn't mean to.
+- For a mechanical change across many files, such as a rename, a script or `perl -pi -e` is fine. Read `git diff` afterwards: a greedy regex can damage code without an error.

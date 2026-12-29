@@ -51,7 +51,8 @@ const presetPathOverrides: Record<string, string> = {
   'amenity/prep_school':     'education/prep_school',
   'amenity/school':          'education/school',
   'amenity/university':      'education/university',
-  'emergency/water_rescue':  'emergency/lifeboat_station'
+  'emergency/water_rescue':  'emergency/lifeboat_station',
+  'healthcare/dialysis':     'amenity/clinic/dialysis'
 };
 
 // Tags that NSI allows to process as multi-valued
@@ -207,7 +208,7 @@ function buildFields(nsiTags: OsmTags, t: string, preset: Preset & { originalFie
   // We'll prefer it over `fields` to be backwards compatible with old versions
   // of iD (released between May 2026 and July 2026). This can eventually be
   // removed once there is no one using these old versions of iD.
-  const fields = preset.originalFields || preset.fields || [];
+  let fields = preset.originalFields || preset.fields || [];
 
   if (!preserveTags.some(s => s === '^name')) return fields;
 
@@ -217,22 +218,14 @@ function buildFields(nsiTags: OsmTags, t: string, preset: Preset & { originalFie
   // See https://github.com/openstreetmap/iD/issues/12893
 
   if (t === 'brands') {
-    if (nsiTags.name) {
-      return ['name', 'brand', ...fields];
-    } else {
-      return ['brand', ...fields];
-    }
+    if (nsiTags.name) fields = ['name', 'brand', ...fields];
+    else              fields = ['brand', ...fields];
+  } else if (t === 'operators') {
+    if (nsiTags.name) fields = ['name', 'operator', ...fields];
+    else              fields = ['operator', ...fields];
   }
 
-  if (t === 'operators') {
-    if (nsiTags.name) {
-      return ['name', 'operator', ...fields];
-    } else {
-      return ['operator', ...fields];
-    }
-  }
-
-  return fields;
+  return [...new Set(fields)];
 }
 
 
@@ -377,14 +370,19 @@ export function buildIDPresets(data: NsiData, opts: BuildIDPresetsOptions): Buil
       const logoURL = pickLogoURL(qid, wikidata);
 
       const preserveTags = item.preserveTags || properties.preserveTags || [];
+      const presetFields = buildFields(item.tags, t, preset, preserveTags);
+
+      // Prefer `originalMoreFields` for the same reason as `originalFields`, see `buildFields`
+      const { originalMoreFields } = preset as Preset & { originalMoreFields?: string[] };
+      const presetMoreFields = originalMoreFields || preset.moreFields || [];
 
       const targetPreset: IDPreset = {
         name:         item.displayName,
         locationSet:  item.locationSet as {} & IDPreset['locationSet'],
         icon:         preset.icon!,
         geometry:     preset.geometry,
-        fields:       buildFields(item.tags, t, preset, preserveTags),
-        moreFields:   preset.moreFields || [],
+        fields:       presetFields,
+        moreFields:   presetMoreFields.filter(field => !presetFields.includes(field)),
         tags:         sortObject(targetTags),
         matchScore:   2
       };
