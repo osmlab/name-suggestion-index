@@ -10,6 +10,18 @@
   },
   "items": [
     {
+      "displayName": "Agra Metro",
+      "id": "agrametro-81fd80",
+      "locationSet": {
+        "include": ["in-up.geojson"]
+      },
+      "tags": {
+        "network": "Agra Metro",
+        "network:wikidata": "Q24088780",
+        "route": "subway"
+      }
+    },
+    {
       "displayName": "Ahmedabad Metro",
       "id": "ahmedabadmetro-8f0e69",
       "locationSet": {"include": ["in"]},
@@ -322,11 +334,15 @@
       "displayName": "Métro d'Alger",
       "id": "metrodalger-a8b2a7",
       "locationSet": {"include": ["dz"]},
-      "matchNames": ["ratp"],
       "tags": {
         "network": "Métro d'Alger",
+        "network:ar": "مترو الجزائر",
+        "network:fr": "Métro d'Alger",
         "network:wikidata": "Q728045",
-        "operator": "RATP El Djazaïr",
+        "operator": "Métro El Djazaïr",
+        "operator:ar": "مترو الجزائر",
+        "operator:fr": "Métro El Djazaïr",
+        "operator:wikidata": "Q109315002",
         "route": "subway"
       }
     },
@@ -503,13 +519,16 @@
       }
     },
     {
-      "displayName": "Münchner Verkehrs- und Tarifverbund",
-      "id": "munchnerverkehrsundtarifverbund-a279e4",
+      "displayName": "Münchner VerkehrsVerbund",
+      "id": "munchnerverkehrsverbund-a279e4",
       "locationSet": {
         "include": ["de-by.geojson"]
       },
+      "matchNames": [
+        "münchner verkehrs- und tarifverbund"
+      ],
       "tags": {
-        "network": "Münchner Verkehrs- und Tarifverbund",
+        "network": "Münchner VerkehrsVerbund",
         "network:guid": "DE-BY-MVV",
         "network:short": "MVV",
         "network:wikidata": "Q259000",
@@ -1077,6 +1096,17 @@
       }
     },
     {
+      "displayName": "Харківський метрополітен",
+      "id": "df0d20-31a3bb",
+      "locationSet": {"include": ["ua"]},
+      "tags": {
+        "network": "Харківський метрополітен",
+        "network:wikidata": "Q673320",
+        "operator": "Харківський метрополітен",
+        "route": "subway"
+      }
+    },
+    {
       "displayName": "თბილისის მეტროპოლიტენი",
       "id": "tbilisimetro-eb3f06",
       "locationSet": {"include": ["ge"]},
@@ -1119,11 +1149,11 @@
     },
     {
       "displayName": "광주 지하철",
-      "id": "gwangjumetro-fbbcc4",
+      "id": "gwangjusubway-fbbcc4",
       "locationSet": {"include": ["kr"]},
       "tags": {
         "network": "광주 도시철도",
-        "network:en": "Gwangju Metro",
+        "network:en": "Gwangju Subway",
         "network:ko": "광주 도시철도",
         "network:wikidata": "Q495335",
         "operator": "광주교통공사",
@@ -1135,16 +1165,17 @@
       }
     },
     {
-      "displayName": "대구 지하철",
-      "id": "daegumetropolitansubway-fbbcc4",
+      "displayName": "대구 도시철도",
+      "id": "daegumetro-fbbcc4",
       "locationSet": {"include": ["kr"]},
+      "matchNames": ["대구권 전철"],
       "tags": {
         "network": "대구 도시철도",
-        "network:en": "Daegu Metropolitan Subway",
+        "network:en": "Daegu Metro",
         "network:ko": "대구 도시철도",
         "network:wikidata": "Q49458",
         "operator": "대구교통공사",
-        "operator:en": "Daegu Metropolitan Transit Corporation",
+        "operator:en": "Daegu Transportation Corporation",
         "operator:ko": "대구교통공사",
         "operator:type": "public",
         "operator:wikidata": "Q12591271",
@@ -1152,7 +1183,7 @@
       }
     },
     {
-      "displayName": "대전 지하철",
+      "displayName": "대전 도시철도",
       "id": "daejeonmetro-fbbcc4",
       "locationSet": {"include": ["kr"]},
       "tags": {
@@ -1505,6 +1536,31 @@
       }
     },
     {
+      "displayName": "新北捷運",
+      "id": "newtaipeimetro-f540f4",
+      "locationSet": {"include": ["tw"]},
+      "matchNames": ["new taipei mrt", "新北大眾捷運"],
+      "tags": {
+        "network": "新北捷運",
+        "network:en": "New Taipei Metro",
+        "network:nan": "Sin-pak Chia̍t-ūn",
+        "network:nan-Hant": "新北捷運",
+        "network:nan-Latn-pehoeji": "Sin-pak Chia̍t-ūn",
+        "network:nan-Latn-tailo": "Sin-pak Tsia̍t-ūn",
+        "network:wikidata": "Q30950115",
+        "network:zh": "新北捷運",
+        "operator": "新北大眾捷運股份有限公司",
+        "operator:en": "New Taipei Metro Corporation",
+        "operator:nan": "Sin-pak Tāi-chiòng Chia̍t-ūn Kó͘-hūn Iú-hān Kong-si",
+        "operator:nan-Hant": "新北大眾捷運股份有限公司",
+        "operator:nan-Latn-pehoeji": "Sin-pak Tāi-chiòng Chia̍t-ūn Kó͘-hūn Iú-hān Kong-si",
+        "operator:nan-Latn-tailo": "Sin-pak Tāi-tsiòng Tsia̍t-ūn Kóo-hūn Iú-hān Kong-si",
+        "operator:wikidata": "Q30948748",
+        "operator:zh": "新北大眾捷運股份有限公司",
+        "route": "subway"
+      }
+    },
+    {
       "displayName": "无锡地铁",
       "id": "wuximetro-7a104d",
       "locationSet": {"include": ["cn"]},
@@ -1699,12 +1755,13 @@
         "network:zh": "澳門輕軌",
         "network:zh-Hans": "澳门轻轨",
         "network:zh-Hant": "澳門輕軌",
-        "operator": "香港鐵路有限公司 MTR Corporation",
-        "operator:en": "MTR Corporation",
-        "operator:wikidata": "Q1479375",
-        "operator:zh": "香港鐵路有限公司",
-        "operator:zh-Hans": "香港铁路有限公司",
-        "operator:zh-Hant": "香港鐵路有限公司",
+        "operator": "澳門輕軌股份有限公司 Macao Light Rapid Transit Corporation, Limited",
+        "operator:en": "Macao Light Rapid Transit Corporation, Limited",
+        "operator:pt": "Sociedade do Metro Ligeiro de Macau, S.A.",
+        "operator:wikidata": "Q130854672",
+        "operator:zh": "澳門輕軌股份有限公司",
+        "operator:zh-Hans": "澳门轻轨股份有限公司",
+        "operator:zh-Hant": "澳門輕軌股份有限公司",
         "route": "subway"
       }
     },

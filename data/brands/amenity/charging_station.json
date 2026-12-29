@@ -3,12 +3,20 @@
     "path": "brands/amenity/charging_station",
     "skipCollection": true,
     "preserveTags": ["^name"],
-    "exclude": {
-      "generic": ["^charging station$"],
-      "named": ["^tesla, inc.$"]
-    }
+    "exclude": {"generic": ["^charging station$"]}
   },
   "items": [
+    {
+      "displayName": "5 Şarj",
+      "id": "5sarj-e7bbbe",
+      "locationSet": {"include": ["tr"]},
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "5 Şarj",
+        "brand:wikidata": "Q135753392",
+        "name": "5 Şarj"
+      }
+    },
     {
       "displayName": "7-Eleven",
       "id": "7eleven-5598dd",
@@ -139,10 +147,7 @@
       "tags": {
         "amenity": "charging_station",
         "brand": "bike-energy",
-        "brand:wikidata": "Q67770877",
-        "name": "bike-energy",
-        "operator": "bike-energy",
-        "operator:wikidata": "Q67770877"
+        "brand:wikidata": "Q67770877"
       }
     },
     {
@@ -220,8 +225,7 @@
       "tags": {
         "amenity": "charging_station",
         "brand": "ChargeOne",
-        "brand:wikidata": "Q136273643",
-        "name": "ChargeOne"
+        "brand:wikidata": "Q136273643"
       }
     },
     {
@@ -333,6 +337,21 @@
       }
     },
     {
+      "displayName": "econec",
+      "id": "econec-391bca",
+      "locationSet": {"include": ["cz", "sk"]},
+      "matchNames": [
+        "ebike box",
+        "ebike point",
+        "econec.eu"
+      ],
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "econec",
+        "brand:wikidata": "Q131407536"
+      }
+    },
+    {
       "displayName": "ejoin",
       "id": "ejoin-8610f2",
       "locationSet": {"include": ["sk"]},
@@ -342,6 +361,19 @@
         "brand:wikidata": "Q116737637",
         "operator": "ejoin",
         "operator:wikidata": "Q116737637"
+      }
+    },
+    {
+      "displayName": "EKO Charge&Go",
+      "id": "ekochargeandgo-5f334c",
+      "locationSet": {"include": ["gr"]},
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "EKO Charge&Go",
+        "brand:wikidata": "Q140818770",
+        "name": "EKO Charge&Go",
+        "operator": "HELLENiQ ENERGY",
+        "operator:wikidata": "Q903198"
       }
     },
     {
@@ -451,7 +483,7 @@
     },
     {
       "displayName": "eMotion",
-      "id": "emotion-d44228",
+      "id": "emotion-abc49e",
       "locationSet": {
         "include": [
           "at",
@@ -459,15 +491,44 @@
           "cz",
           "hu",
           "ro",
-          "rs",
-          "sk"
+          "rs"
         ]
       },
       "matchNames": ["omv emotion"],
       "tags": {
         "amenity": "charging_station",
         "brand": "eMotion",
-        "brand:wikidata": "Q139071415"
+        "brand:wikidata": "Q139071415",
+        "operator": "OMV",
+        "operator:wikidata": "Q168238"
+      }
+    },
+    {
+      "displayName": "eMotion (Slovensko)",
+      "id": "emotion-8610f2",
+      "locationSet": {"include": ["sk"]},
+      "matchNames": ["omv emotion"],
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "eMotion",
+        "brand:wikidata": "Q139071415",
+        "operator": "OMV Slovensko",
+        "operator:wikidata": "Q168238"
+      }
+    },
+    {
+      "displayName": "Endolla Barcelona",
+      "id": "endollabarcelona-000947",
+      "locationSet": {
+        "include": ["es-b.geojson"]
+      },
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "Endolla Barcelona",
+        "brand:wikidata": "Q129811747",
+        "operator": "Barcelona de Serveis Municipals",
+        "operator:short": "BSM",
+        "operator:wikidata": "Q11908177"
       }
     },
     {
@@ -503,6 +564,21 @@
       }
     },
     {
+      "displayName": "Energie Südbayern",
+      "id": "energiesudbayern-4d480f",
+      "locationSet": {
+        "include": ["de-by.geojson"]
+      },
+      "matchNames": ["esb"],
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "Energie Südbayern",
+        "brand:wikidata": "Q1341223",
+        "operator": "Energie Südbayern",
+        "operator:wikidata": "Q1341223"
+      }
+    },
+    {
       "displayName": "ENGIE Vianeo",
       "id": "engievianeo-b625d6",
       "locationSet": {"include": ["150"]},
@@ -514,11 +590,14 @@
     },
     {
       "displayName": "ESB ecars",
-      "id": "esbecars-e9c107",
-      "locationSet": {
-        "include": ["gb-nir", "ie"]
-      },
-      "matchNames": ["ecarni", "esb"],
+      "id": "esbecars-23c50d",
+      "locationSet": {"include": ["gb", "ie"]},
+      "matchNames": [
+        "ecarni",
+        "esb",
+        "esb energy",
+        "esb ev solutions"
+      ],
       "tags": {
         "amenity": "charging_station",
         "brand": "ESB ecars",
@@ -563,6 +642,17 @@
         "brand:wikidata": "Q138339918",
         "name": "EV Power",
         "name:en": "EV Power"
+      }
+    },
+    {
+      "displayName": "EVChaja",
+      "id": "evchaja-002e1b",
+      "locationSet": {"include": ["ke"]},
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "EVChaja",
+        "brand:wikidata": "Q140930713",
+        "name": "EVChaja"
       }
     },
     {
@@ -614,9 +704,17 @@
       "tags": {
         "amenity": "charging_station",
         "brand": "evmapa",
-        "brand:wikidata": "Q136929506",
-        "network": "evmapa",
-        "network:wikidata": "Q136929506"
+        "brand:wikidata": "Q136929506"
+      }
+    },
+    {
+      "displayName": "EVPoint",
+      "id": "evpoint-59a92d",
+      "locationSet": {"include": ["bg"]},
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "EVPoint",
+        "brand:wikidata": "Q130044600"
       }
     },
     {
@@ -817,7 +915,19 @@
       }
     },
     {
-      "displayName": "Innogy",
+      "displayName": "Innogy (Česko)",
+      "id": "innogy-52c83f",
+      "locationSet": {"include": ["cz"]},
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "Innogy",
+        "brand:wikidata": "Q28920338",
+        "operator": "Innogy Energo",
+        "operator:wikidata": "Q54968106"
+      }
+    },
+    {
+      "displayName": "Innogy (Deutschland)",
       "id": "innogy-190c99",
       "locationSet": {"include": ["de"]},
       "matchNames": [
@@ -923,6 +1033,16 @@
       }
     },
     {
+      "displayName": "MELIB",
+      "id": "melib-db8bbb",
+      "locationSet": {"include": ["es-ib"]},
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "MELIB",
+        "brand:wikidata": "Q142595459"
+      }
+    },
+    {
       "displayName": "Mer",
       "id": "mer-36d5f6",
       "locationSet": {
@@ -959,7 +1079,7 @@
     },
     {
       "displayName": "Milence",
-      "id": "milence-1903ef",
+      "id": "milencecharginghub-1903ef",
       "locationSet": {
         "include": [
           "at",
@@ -982,7 +1102,8 @@
         "brand:wikidata": "Q131904416",
         "hgv": "designated",
         "motorcar": "no",
-        "motorcycle": "no"
+        "motorcycle": "no",
+        "name": "Milence Charging Hub"
       }
     },
     {
@@ -1027,9 +1148,7 @@
       "tags": {
         "amenity": "charging_station",
         "brand": "NabiBajk",
-        "brand:wikidata": "Q131407297",
-        "network": "Powerbox.one",
-        "network:wikidata": "Q131535492"
+        "brand:wikidata": "Q131407297"
       }
     },
     {
@@ -1100,6 +1219,19 @@
       }
     },
     {
+      "displayName": "nrg incharge",
+      "id": "nrgincharge-5f334c",
+      "locationSet": {"include": ["gr"]},
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "nrg incharge",
+        "brand:wikidata": "Q140817704",
+        "name": "nrg incharge",
+        "operator": "Motor Oil Hellas",
+        "operator:wikidata": "Q6918149"
+      }
+    },
+    {
       "displayName": "Olife Energy",
       "id": "olifeenergy-52c83f",
       "locationSet": {"include": ["cz"]},
@@ -1129,9 +1261,7 @@
       "tags": {
         "amenity": "charging_station",
         "brand": "OpenLoop",
-        "brand:wikidata": "Q113289213",
-        "network": "OpenLoop",
-        "network:wikidata": "Q113289213"
+        "brand:wikidata": "Q113289213"
       }
     },
     {
@@ -1168,6 +1298,17 @@
       }
     },
     {
+      "displayName": "PlugQ",
+      "id": "plugq-5f334c",
+      "locationSet": {"include": ["gr"]},
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "PlugQ",
+        "brand:wikidata": "Q140818570",
+        "name": "PlugQ"
+      }
+    },
+    {
       "displayName": "Pod Point",
       "id": "podpoint-cc3397",
       "locationSet": {"include": ["gb"]},
@@ -1201,9 +1342,7 @@
       "tags": {
         "amenity": "charging_station",
         "brand": "Powerbox.one",
-        "brand:wikidata": "Q131535492",
-        "network": "Powerbox.one",
-        "network:wikidata": "Q131535492"
+        "brand:wikidata": "Q131535492"
       }
     },
     {
@@ -1393,34 +1532,25 @@
       }
     },
     {
-      "displayName": "Tesla Destination Charger",
-      "id": "tesladestinationcharger-4bd82e",
-      "locationSet": {"include": ["001"]},
-      "matchNames": ["tesla wall connector"],
-      "tags": {
-        "amenity": "charging_station",
-        "brand": "Tesla",
-        "brand:wikidata": "Q478214",
-        "name": "Tesla Destination Charger"
-      }
-    },
-    {
-      "displayName": "Tesla Supercharger",
-      "id": "teslasupercharger-4bd82e",
+      "displayName": "Tesla",
+      "id": "tesla-4bd82e",
       "locationSet": {"include": ["001"]},
       "matchNames": [
+        "tesla destination charger",
+        "tesla france sarl",
+        "tesla germany gmbh",
+        "tesla inc",
         "tesla motors",
         "tesla motors inc",
+        "tesla supercharger",
+        "tesla wall connector",
         "特斯拉超级充电桩",
         "特斯拉超级充电站"
       ],
       "tags": {
         "amenity": "charging_station",
-        "brand": "Tesla Supercharger",
-        "brand:wikidata": "Q17089620",
-        "name": "Tesla Supercharger",
-        "operator": "Tesla",
-        "operator:wikidata": "Q478214"
+        "brand": "Tesla",
+        "brand:wikidata": "Q478214"
       }
     },
     {
@@ -1517,6 +1647,17 @@
       }
     },
     {
+      "displayName": "Walmart Energy",
+      "id": "walmartenergy-5598dd",
+      "locationSet": {"include": ["us"]},
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "Walmart Energy",
+        "brand:wikidata": "Q140482254",
+        "name": "Walmart Energy"
+      }
+    },
+    {
       "displayName": "We Drive Solar",
       "id": "wedrivesolar-2a8f9b",
       "locationSet": {"include": ["nl"]},
@@ -1536,6 +1677,18 @@
         "amenity": "charging_station",
         "brand": "Wink Charging",
         "brand:wikidata": "Q117706556"
+      }
+    },
+    {
+      "displayName": "Witty",
+      "id": "witty-5f334c",
+      "locationSet": {"include": ["gr"]},
+      "matchNames": ["witty by hager hellas"],
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "Witty",
+        "brand:wikidata": "Q140818696",
+        "name": "Witty"
       }
     },
     {
@@ -1577,6 +1730,20 @@
       }
     },
     {
+      "displayName": "ΔΕΗ blue",
+      "id": "3ef695-5f334c",
+      "locationSet": {"include": ["gr"]},
+      "matchNames": ["dei", "dei blue"],
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "ΔΕΗ blue",
+        "brand:wikidata": "Q140818654",
+        "name": "ΔΕΗ blue",
+        "operator": "ΔΕΗ",
+        "operator:wikidata": "Q326345"
+      }
+    },
+    {
       "displayName": "Белоруснефть Malanka",
       "id": "malanka-f2a4c9",
       "locationSet": {"include": ["by"]},
@@ -1596,6 +1763,20 @@
       }
     },
     {
+      "displayName": "Электрохаб",
+      "id": "electrohab-012f44",
+      "locationSet": {"include": ["ru"]},
+      "tags": {
+        "amenity": "charging_station",
+        "brand": "Электрохаб",
+        "brand:en": "Electrohab",
+        "brand:ru": "Электрохаб",
+        "brand:wikidata": "Q140627893",
+        "operator": "Электрохаб",
+        "operator:wikidata": "Q140627893"
+      }
+    },
+    {
       "displayName": "Энергия Москвы",
       "id": "energyofmoscow-012f44",
       "locationSet": {"include": ["ru"]},
@@ -1605,11 +1786,7 @@
         "brand": "Энергия Москвы",
         "brand:en": "Energy of Moscow",
         "brand:ru": "Энергия Москвы",
-        "brand:wikidata": "Q125346046",
-        "network": "Энергия Москвы",
-        "network:en": "Energy of Moscow",
-        "network:ru": "Энергия Москвы",
-        "network:wikidata": "Q125346046"
+        "brand:wikidata": "Q125346046"
       }
     },
     {

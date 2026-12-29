@@ -32,6 +32,12 @@ describe('simplify', () => {
     assert.equal(simplify('K+K Schuh-Center'), 'kkschuhcenter');
   });
 
+  it('removes fullwidth punctuation', () => {
+    assert.equal(simplify('中國人壽（海外）'), '中國人壽海外');   // fullwidth parentheses
+    assert.equal(simplify('セブン－イレブン'), 'セブンイレブン');   // fullwidth hyphen-minus
+    assert.equal(simplify('［Ａ］｛Ｂ｝＿Ｃ'), simplify('[A]{B}_C'));
+  });
+
   it('replaces & with and', () => {
     assert.equal(simplify('Johnston & Murphy'), 'johnstonandmurphy');
   });
@@ -47,8 +53,10 @@ describe('simplify', () => {
 
   it('returns empty string if no input', () => {
     assert.equal(simplify(), '');
-    assert.equal(simplify(null as unknown as string), '');
-    assert.equal(simplify({} as unknown as string), '');
+    // @ts-expect-error -- testing invalid input
+    assert.equal(simplify(null), '');
+    // @ts-expect-error -- testing invalid input
+    assert.equal(simplify({}), '');
   });
 
 });

@@ -24,7 +24,7 @@
         "^(centrum|farm[aá]cia (central(e)?|comunale))$",
         "^(marien|markt|mohren|neue|park|rathaus|rats|rosen|schloss|sonnen|stadt|stern)[- ]?apotheke$",
         "^(айболит|арніка|фармация|фармація)$",
-        "^pharmacie (centrale|comunale|de\\s(l'hôtel de ville|l'église|l'europe|la (gare|mairie|poste))|du (centre|marché|parc))$",
+        "^pharmacie (centrale|comunale|de\\s(l'hôtel de ville|l'église|l'europe|la (gare|mairie|poste))|du (centre|marché|parc|ch(a|â)teau|soleil))$",
         "^punkt apteczny$",
         "^здоровье$",
         "^семейная аптека$",
@@ -546,9 +546,11 @@
     },
     {
       "displayName": "Benu",
-      "id": "benu-1cd44c",
+      "id": "benu-c1f9dd",
       "locationSet": {
         "include": [
+          "be",
+          "bg",
           "ch",
           "cz",
           "ee",
@@ -571,20 +573,6 @@
         "amenity": "pharmacy",
         "brand": "Benu",
         "brand:wikidata": "Q62562792",
-        "healthcare": "pharmacy",
-        "name": "Benu"
-      }
-    },
-    {
-      "displayName": "Benu България",
-      "id": "benu-768624",
-      "locationSet": {"include": ["bg"]},
-      "tags": {
-        "amenity": "pharmacy",
-        "brand": "Benu",
-        "brand:bg": "Бену",
-        "brand:en": "Benu",
-        "brand:wikidata": "Q123669148",
         "healthcare": "pharmacy",
         "name": "Benu"
       }
@@ -642,6 +630,18 @@
         "brand:wikidata": "Q6123139",
         "healthcare": "pharmacy",
         "name": "Boots"
+      }
+    },
+    {
+      "displayName": "Boticas Perú",
+      "id": "boticasperu-141e89",
+      "locationSet": {"include": ["pe"]},
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "Boticas Perú",
+        "brand:wikidata": "Q142189162",
+        "healthcare": "pharmacy",
+        "name": "Boticas Perú"
       }
     },
     {
@@ -809,8 +809,10 @@
     },
     {
       "displayName": "Chemist Warehouse",
-      "id": "chemistwarehouse-382a5b",
-      "locationSet": {"include": ["au", "nz"]},
+      "id": "chemistwarehouse-25c811",
+      "locationSet": {
+        "include": ["ae", "au", "gb", "ie", "nz"]
+      },
       "tags": {
         "amenity": "pharmacy",
         "brand": "Chemist Warehouse",
@@ -1367,6 +1369,18 @@
       }
     },
     {
+      "displayName": "Elsie Santé",
+      "id": "elsiesante-4ed69f",
+      "locationSet": {"include": ["fr"]},
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "Elsie Santé",
+        "brand:wikidata": "Q127603214",
+        "healthcare": "pharmacy",
+        "name": "Elsie Santé"
+      }
+    },
+    {
       "displayName": "Eskulap",
       "id": "eskulap-cf61fb",
       "locationSet": {"include": ["pl"]},
@@ -1616,6 +1630,7 @@
       "tags": {
         "amenity": "pharmacy",
         "brand": "Farmacia ni Dok",
+        "brand:wikidata": "Q136099273",
         "healthcare": "pharmacy",
         "name": "Farmacia ni Dok"
       }
@@ -1878,6 +1893,23 @@
       }
     },
     {
+      "displayName": "Fascino",
+      "id": "fascino-f98a60",
+      "locationSet": {"include": ["th"]},
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "Fascino",
+        "brand:en": "Fascino",
+        "brand:th": "ฟาสซิโน",
+        "brand:wikidata": "Q140999529",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Fascino",
+        "name:en": "Fascino",
+        "name:th": "ฟาสซิโน"
+      }
+    },
+    {
       "displayName": "Fatih Eczanesi",
       "id": "fatiheczanesi-ba5564",
       "locationSet": {"include": ["tr"]},
@@ -2057,6 +2089,18 @@
         "brand:wikidata": "Q15857801",
         "healthcare": "pharmacy",
         "name": "Gintarinė vaistinė"
+      }
+    },
+    {
+      "displayName": "Giphar",
+      "id": "giphar-4ed69f",
+      "locationSet": {"include": ["fr"]},
+      "preserveTags": ["^name"],
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "Giphar",
+        "brand:wikidata": "Q3107556",
+        "healthcare": "pharmacy"
       }
     },
     {
@@ -2299,6 +2343,18 @@
       }
     },
     {
+      "displayName": "Hipermaxi",
+      "id": "hipermaxi-552afd",
+      "locationSet": {"include": ["bo"]},
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "Hipermaxi",
+        "brand:wikidata": "Q81968262",
+        "healthcare": "pharmacy",
+        "name": "Hipermaxi"
+      }
+    },
+    {
       "displayName": "Hippocrates",
       "id": "hippocrates-52cb11",
       "locationSet": {"include": ["md"]},
@@ -2319,6 +2375,17 @@
         "brand:wikidata": "Q1639719",
         "healthcare": "pharmacy",
         "name": "Hy-Vee Pharmacy"
+      }
+    },
+    {
+      "displayName": "Hygieia",
+      "id": "hygieia-cf61fb",
+      "locationSet": {"include": ["pl"]},
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "Hygieia",
+        "brand:wikidata": "Q122906354",
+        "healthcare": "pharmacy"
       }
     },
     {
@@ -2607,6 +2674,20 @@
         "operator": "CVS Pharmacy",
         "operator:wikidata": "Q2078880",
         "short_name": "Longs"
+      }
+    },
+    {
+      "displayName": "Maelia",
+      "id": "maelia-72c291",
+      "locationSet": {"include": ["rs"]},
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "Maelia",
+        "brand:wikidata": "Q141550454",
+        "healthcare": "pharmacy",
+        "name": "Maelia",
+        "name:sr": "Маелиа",
+        "name:sr-Latn": "Maelia"
       }
     },
     {
@@ -3086,28 +3167,6 @@
       }
     },
     {
-      "displayName": "Pharmacie du Château",
-      "id": "pharmacieduchateau-f887ab",
-      "locationSet": {"include": ["fx"]},
-      "tags": {
-        "amenity": "pharmacy",
-        "brand": "Pharmacie du Château",
-        "healthcare": "pharmacy",
-        "name": "Pharmacie du Château"
-      }
-    },
-    {
-      "displayName": "Pharmacie du Soleil",
-      "id": "pharmaciedusoleil-4ed69f",
-      "locationSet": {"include": ["fr"]},
-      "tags": {
-        "amenity": "pharmacy",
-        "brand": "Pharmacie du Soleil",
-        "healthcare": "pharmacy",
-        "name": "Pharmacie du Soleil"
-      }
-    },
-    {
       "displayName": "Pharmacie Populaire",
       "id": "pharmaciepopulaire-7092c5",
       "locationSet": {"include": ["ch"]},
@@ -3322,7 +3381,9 @@
         "brand": "Proxim",
         "brand:wikidata": "Q3408523",
         "healthcare": "pharmacy",
-        "name": "Proxim"
+        "name": "Proxim",
+        "operator": "Corporation Groupe Pharmessor",
+        "operator:wikidata": "Q139621965"
       }
     },
     {
@@ -4490,8 +4551,8 @@
     },
     {
       "displayName": "Ваша № 1",
-      "id": "fc4890-288c27",
-      "locationSet": {"include": ["ru"]},
+      "id": "fc4890-f5140f",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "amenity": "pharmacy",
         "brand": "Ваша № 1",
@@ -5240,6 +5301,19 @@
       }
     },
     {
+      "displayName": "ПроФарма",
+      "id": "a376b9-768624",
+      "locationSet": {"include": ["bg"]},
+      "matchNames": ["profarma"],
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "ПроФарма",
+        "brand:wikidata": "Q108852096",
+        "healthcare": "pharmacy",
+        "name": "ПроФарма"
+      }
+    },
+    {
       "displayName": "Пульс",
       "id": "e4475d-8786f0",
       "locationSet": {"include": ["kz", "ru"]},
@@ -5413,6 +5487,19 @@
         "healthcare": "pharmacy",
         "name": "Столичные аптеки",
         "name:en": "Stolichnye Apteki"
+      }
+    },
+    {
+      "displayName": "Таблетка.ру",
+      "id": "tabletkaru-288c27",
+      "locationSet": {"include": ["ru"]},
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "Таблетка.ру",
+        "brand:wikidata": "Q131346617",
+        "healthcare": "pharmacy",
+        "name": "Таблетка.ру",
+        "name:en": "Tabletka.ru"
       }
     },
     {
@@ -5823,6 +5910,29 @@
         "name": "מכבי פארם",
         "name:en": "Macabi Pharm",
         "name:he": "מכבי פארם"
+      }
+    },
+    {
+      "displayName": "صيدلية الدواء",
+      "id": "aldawaapharmacy-af10e9",
+      "locationSet": {"include": ["sa"]},
+      "matchNames": [
+        "al dawaa",
+        "dawaa",
+        "dawaa pharmacy",
+        "الدواء",
+        "صيدليات الدواء"
+      ],
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "صيدلية الدواء",
+        "brand:ar": "صيدلية الدواء",
+        "brand:en": "Al-Dawaa Pharmacy",
+        "brand:wikidata": "Q76964865",
+        "healthcare": "pharmacy",
+        "name": "صيدلية الدواء",
+        "name:ar": "صيدلية الدواء",
+        "name:en": "Al-Dawaa Pharmacy"
       }
     },
     {

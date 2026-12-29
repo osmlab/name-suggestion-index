@@ -1,5 +1,6 @@
 import { describe, it } from 'bun:test';
 import assert from 'node:assert/strict';
+import type { Presets } from '@openstreetmap/id-tagging-schema';
 import { buildIDPresets, buildJOSMPresets } from '../src/nsi.ts';
 import * as sample from './matcher.sample.ts';
 
@@ -10,21 +11,24 @@ const sourcePresets = {
     name: 'Amenity',
     icon: 'maki-marker',
     geometry: ['point', 'area'],
-    tags: { amenity: '*' }
+    tags: { amenity: '*' },
+    fields: ['a', 'b'],
   },
   'amenity/post_office': {
     name: 'Post Office',
     icon: 'maki-post',
     geometry: ['point', 'area'],
-    tags: { amenity: 'post_office' }
+    tags: { amenity: 'post_office' },
+    fields: ['c', 'd'],
   },
   'amenity/fast_food': {
     name: 'Fast Food',
     icon: 'maki-fast-food',
     geometry: ['point', 'area'],
-    tags: { amenity: 'fast_food' }
+    tags: { amenity: 'fast_food' },
+    fields: ['e', 'f'],
   }
-};
+} satisfies Presets;
 
 
 describe('buildIDPresets', () => {
@@ -38,6 +42,7 @@ describe('buildIDPresets', () => {
   it('populates name, icon, geometry, locationSet, and matchScore', () => {
     const result = buildIDPresets(sample.data, { sourcePresets });
     const preset = result.presets['amenity/post_office/theupsstore-d4e3fc'];
+    assert.ok(preset);
     assert.equal(preset.name, 'The UPS Store');
     assert.equal(preset.icon, 'maki-post');
     assert.deepEqual(preset.geometry, ['point', 'area']);
@@ -48,6 +53,7 @@ describe('buildIDPresets', () => {
   it('adds the *:wikidata tag to `tags` and carries through source tags', () => {
     const result = buildIDPresets(sample.data, { sourcePresets });
     const preset = result.presets['amenity/post_office/theupsstore-d4e3fc'];
+    assert.ok(preset);
     assert.equal(preset.tags['brand:wikidata'], 'Q7771029');
     assert.equal(preset.tags.amenity, 'post_office');
   });
@@ -55,6 +61,7 @@ describe('buildIDPresets', () => {
   it('collects lowercased brand/short_name values into `terms`', () => {
     const result = buildIDPresets(sample.data, { sourcePresets });
     const preset = result.presets['amenity/post_office/theupsstore-d4e3fc'];
+    assert.ok(preset);
     assert.ok(preset.terms);
     assert.ok(preset.terms.includes('the ups store'));
     assert.ok(preset.terms.includes('ups'));
@@ -63,6 +70,7 @@ describe('buildIDPresets', () => {
   it('includes matchNames in `terms`', () => {
     const result = buildIDPresets(sample.data, { sourcePresets });
     const preset = result.presets['amenity/fast_food/honeybakedham-4d2ff4'];
+    assert.ok(preset);
     assert.ok(preset.terms);
     assert.ok(preset.terms.includes('honey baked ham company'));
   });
@@ -71,6 +79,7 @@ describe('buildIDPresets', () => {
     const dissolved = { 'theupsstore-d4e3fc': [{ date: '2099-01-01' }] };
     const result = buildIDPresets(sample.data, { sourcePresets, dissolved });
     const preset = result.presets['amenity/post_office/theupsstore-d4e3fc'];
+    assert.ok(preset);
     assert.equal(preset.searchable, false);
   });
 
@@ -80,6 +89,7 @@ describe('buildIDPresets', () => {
     };
     const result = buildIDPresets(sample.data, { sourcePresets, wikidata });
     const preset = result.presets['amenity/post_office/theupsstore-d4e3fc'];
+    assert.ok(preset);
     assert.equal(preset.imageURL, 'https://fb/ups.png');
   });
 
@@ -105,6 +115,7 @@ describe('buildIDPresets', () => {
     };
     const result = buildIDPresets(mcdata, { sourcePresets, wikidata });
     const preset = result.presets['amenity/fast_food/mcdonalds-abc123'];
+    assert.ok(preset);
     assert.equal(preset.imageURL, 'https://commons/mcd.svg');
   });
 
@@ -138,7 +149,7 @@ describe('buildIDPresets', () => {
 
   it('chooses the most specific child preset when multiple match', () => {
     // Source presets where `amenity/fast_food/chicken` is more specific than `amenity/fast_food`.
-    const presets = {
+    const presets: Presets = {
       ...sourcePresets,
       'amenity/fast_food/chicken': {
         name: 'Chicken Fast Food',
@@ -156,7 +167,7 @@ describe('buildIDPresets', () => {
   });
 
   it('handles semicolon-separated multi-value tags (e.g. cuisine)', () => {
-    const presets = {
+    const presets: Presets = {
       ...sourcePresets,
       'amenity/fast_food/burger': {
         name: 'Burger Fast Food', icon: 'maki-burger', geometry: ['point', 'area'],
@@ -192,7 +203,7 @@ describe('buildIDPresets', () => {
     // Two specific child presets exist under `amenity/fast_food`, but neither matches
     // the item's `cuisine=pizza` - pickBestChildPreset returns no match, so we fall
     // back to the generic `amenity` preset.
-    const presets = {
+    const presets: Presets = {
       amenity: sourcePresets.amenity,
       'amenity/fast_food/chicken': {
         name: 'Chicken Fast Food', icon: 'temaki-chicken', geometry: ['point', 'area'],
@@ -249,7 +260,7 @@ describe('buildIDPresets', () => {
         }]
       }
     };
-    const presets = {
+    const presets: Presets = {
       'education/college': {
         name: 'College', icon: 'maki-college', geometry: ['point', 'area'],
         tags: { amenity: 'college' }
@@ -271,7 +282,7 @@ describe('buildIDPresets', () => {
         }]
       }
     };
-    const presets = {
+    const presets: Presets = {
       'type/route/bus': {
         name: 'Bus Route', icon: 'maki-bus', geometry: ['line'],
         tags: { type: 'route', route: 'bus' }
@@ -293,7 +304,7 @@ describe('buildIDPresets', () => {
         }]
       }
     };
-    const presets = {
+    const presets: Presets = {
       'type/route/ferry': {
         name: 'Ferry Route', icon: 'maki-ferry', geometry: ['line'],
         tags: { type: 'route', route: 'ferry' }
@@ -322,7 +333,8 @@ describe('buildIDPresets', () => {
     };
     const result = buildIDPresets(preserved, { sourcePresets });
     const preset = result.presets['amenity/post_office/localpost-444444'];
-    assert.deepEqual(preset.fields, ['name', 'brand', '{amenity/post_office}']);
+    assert.ok(preset);
+    assert.deepEqual(preset.fields, ['name', 'brand', 'c', 'd']);
     assert.deepEqual(preset.preserveTags, ['^name']);
   });
 
@@ -341,7 +353,39 @@ describe('buildIDPresets', () => {
     };
     const result = buildIDPresets(preserved, { sourcePresets });
     const preset = result.presets['amenity/post_office/localop-555555'];
-    assert.deepEqual(preset.fields, ['name', 'operator', '{amenity/post_office}']);
+    assert.ok(preset);
+    assert.deepEqual(preset.fields, ['name', 'operator', 'c', 'd']);
+  });
+
+  it('does not duplicate fields when preserving the ^name tag', () => {
+    const preserved = {
+      'brands/amenity/post_office': {
+        properties: { path: 'brands/amenity/post_office', exclude: {} },
+        items: [{
+          id: 'localbrand-666666',
+          displayName: 'Local Brand',
+          locationSet: { include: ['001'] },
+          preserveTags: ['^name'],
+          tags: { amenity: 'post_office', brand: 'Local Brand', 'brand:wikidata': 'Q6666666' }
+        }]
+      }
+    };
+    const result = buildIDPresets(preserved, {
+      sourcePresets: {
+        'amenity/post_office': {
+          name: 'Post Office',
+          icon: 'maki-post',
+          geometry: ['point', 'area'],
+          tags: { amenity: 'post_office' },
+          fields: ['a', 'name', 'b'],
+          moreFields: ['brand', 'b', 'c'],
+        }
+      }
+    });
+    const preset = result.presets['amenity/post_office/localbrand-666666'];
+    assert.ok(preset);
+    assert.deepEqual(preset.fields, ['name', 'brand', 'a', 'b']);
+    assert.deepEqual(preset.moreFields, ['c']);
   });
 
   it('falls back to wikidata logo when no facebook logo is present', () => {
@@ -350,6 +394,7 @@ describe('buildIDPresets', () => {
     };
     const result = buildIDPresets(sample.data, { sourcePresets, wikidata });
     const preset = result.presets['amenity/post_office/theupsstore-d4e3fc'];
+    assert.ok(preset);
     assert.equal(preset.imageURL, 'https://commons/ups.svg');
   });
 
@@ -357,6 +402,7 @@ describe('buildIDPresets', () => {
     const wikidata = { Q7771029: {} };
     const result = buildIDPresets(sample.data, { sourcePresets, wikidata });
     const preset = result.presets['amenity/post_office/theupsstore-d4e3fc'];
+    assert.ok(preset);
     assert.equal(preset.imageURL, undefined);
   });
 });
@@ -487,5 +533,40 @@ describe('buildJOSMPresets', () => {
     const snapshot = JSON.stringify(sample.data);
     buildJOSMPresets(sample.data, { version: '1', description: 'd' });
     assert.equal(JSON.stringify(sample.data), snapshot);
+  });
+
+  it('allows downstream users to supply a preset class instead of a object', () => {
+    const preserved = {
+      'operators/amenity/post_office': {
+        properties: { path: 'operators/amenity/post_office', exclude: {} },
+        items: [{
+          id: 'localop-555555',
+          displayName: 'Local Op',
+          locationSet: { include: ['001'] },
+          preserveTags: ['^name'],
+          tags: { amenity: 'post_office', operator: 'Local Op', 'operator:wikidata': 'Q5555555' }
+        }]
+      }
+    };
+    const result = buildIDPresets(preserved, {
+      sourcePresets: {
+        'amenity/post_office': {
+          name: 'Post Office',
+          icon: 'maki-post',
+          geometry: ['point', 'area'],
+          tags: { amenity: 'post_office' },
+          // @ts-expect-error -- this is intentionally wrong, to mimic what iD an RapiD do
+          fields: () => { throw new Error('this function should not be claled by NSI'); },
+          originalFields: ['e', 'f'],
+          // @ts-expect-error -- same as above
+          moreFields: () => { throw new Error('this function should not be called by NSI'); },
+          originalMoreFields: ['operator', 'g'],
+        }
+      }
+    });
+    const preset = result.presets['amenity/post_office/localop-555555'];
+    assert.ok(preset);
+    assert.deepEqual(preset.fields, ['name', 'operator', 'e', 'f']);
+    assert.deepEqual(preset.moreFields, ['g']);
   });
 });

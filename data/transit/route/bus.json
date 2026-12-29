@@ -4,7 +4,7 @@
     "exclude": {
       "generic": [
         "^((public local|ordinary) )?bus$",
-        "^(campus|city|international|mtb|municipal|national|rail|regional|urban|urbano|yellow buses|interurbana)$",
+        "^(campus|city|international|mtb|municipal|national|rail|regional|urban|urbano|yellow buses|interurbana|intermunicipal urbano)$",
         "^(local|helyi)",
         "^(mzk|pks)$",
         "^(ordinary|ordinaire)$",
@@ -404,15 +404,6 @@
       }
     },
     {
-      "displayName": "Alimentadora (Brasil)",
-      "id": "alimentadora-2ef076",
-      "locationSet": {"include": ["br"]},
-      "tags": {
-        "network": "Alimentadora",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "Alimentadora (Cuba)",
       "id": "alimentadora-9a18b3",
       "locationSet": {"include": ["cu"]},
@@ -457,8 +448,8 @@
     },
     {
       "displayName": "ALSA City",
-      "id": "alsacity-cbced8",
-      "locationSet": {"include": ["es"]},
+      "id": "alsacity-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "ALSA City",
         "route": "bus"
@@ -722,23 +713,16 @@
     {
       "displayName": "AMTS (Catania)",
       "id": "amts-31915b",
+      "issues": [12456],
       "locationSet": {"include": [[15.1, 37.5]]},
-      "matchNames": ["amt"],
+      "matchNames": [
+        "amt",
+        "amts servizio urbano catania (within the area: it-82.geojson)"
+      ],
       "note": "Catania, Sicilia, Italy",
       "tags": {
         "network": "AMTS",
         "network:wikidata": "Q3601036",
-        "route": "bus"
-      }
-    },
-    {
-      "displayName": "AMTS servizio urbano Catania",
-      "id": "amtsserviziourbanocatania-a7eaa9",
-      "locationSet": {
-        "include": ["it-82.geojson"]
-      },
-      "tags": {
-        "network": "AMTS servizio urbano Catania",
         "route": "bus"
       }
     },
@@ -1245,24 +1229,6 @@
       "tags": {"network": "ATI", "route": "bus"}
     },
     {
-      "displayName": "ATM (Barcelona)",
-      "id": "autoritatdeltransportmetropolitadelareadebarcelona-b0a08c",
-      "locationSet": {
-        "include": ["es-b.geojson"]
-      },
-      "matchNames": [
-        "amt (barcelona)",
-        "atm (autoritat del transport metropolità de l'àrea de barcelona)"
-      ],
-      "note": "Barcelona, Spain",
-      "tags": {
-        "network": "Autoritat del Transport Metropolità de l'Àrea de Barcelona",
-        "network:short": "ATM",
-        "network:wikidata": "Q1845633",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "ATM (Milano)",
       "id": "atm-176f0c",
       "locationSet": {
@@ -1275,15 +1241,61 @@
       }
     },
     {
-      "displayName": "ATM Lleida",
+      "displayName": "ATM Àrea de Barcelona",
+      "id": "autoritatdeltransportmetropolitadelareadebarcelona-b0a08c",
+      "locationSet": {
+        "include": ["es-b.geojson"]
+      },
+      "matchNames": [
+        "atm (autoritat del transport metropolità de l'àrea de barcelona)",
+        "atm (barcelona)"
+      ],
+      "tags": {
+        "network": "Autoritat del Transport Metropolità de l'Àrea de Barcelona",
+        "network:short": "ATM Àrea de Barcelona",
+        "network:wikidata": "Q1845633",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "ATM Àrea de Girona",
+      "id": "autoritatterritorialdelamobilitatdelareadegirona-6d5c7a",
+      "locationSet": {
+        "include": ["es-gi.geojson"]
+      },
+      "matchNames": ["atm girona"],
+      "tags": {
+        "network": "Autoritat Territorial de la Mobilitat de l'Àrea de Girona",
+        "network:short": "ATM Àrea de Girona",
+        "network:wikidata": "Q4826951",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "ATM Àrea de Lleida",
       "id": "autoritatterritorialdelamobilitatdelareadelleida-b81807",
       "locationSet": {
         "include": ["es-l.geojson"]
       },
+      "matchNames": ["atm lleida"],
       "tags": {
         "network": "Autoritat Territorial de la Mobilitat de l'Àrea de Lleida",
-        "network:short": "ATM Lleida",
+        "network:short": "ATM Àrea de Lleida",
         "network:wikidata": "Q4826953",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "ATM Camp de Tarragona",
+      "id": "autoritatterritorialdelamobilitatdelcampdetarragona-305dee",
+      "locationSet": {
+        "include": ["es-t.geojson"]
+      },
+      "matchNames": ["atm tarragona"],
+      "tags": {
+        "network": "Autoritat Territorial de la Mobilitat del Camp de Tarragona",
+        "network:short": "ATM Camp de Tarragona",
+        "network:wikidata": "Q4826954",
         "route": "bus"
       }
     },
@@ -1361,17 +1373,6 @@
         "network": "Augusta Transit",
         "network:short": "APT",
         "network:wikidata": "Q4820957",
-        "route": "bus"
-      }
-    },
-    {
-      "displayName": "Autobuses Interurbanos de Madrid",
-      "id": "autobusesinterurbanosdemadrid-178a9c",
-      "locationSet": {
-        "include": ["es-m.geojson"]
-      },
-      "tags": {
-        "network": "Autobuses Interurbanos de Madrid",
         "route": "bus"
       }
     },
@@ -2670,16 +2671,6 @@
       }
     },
     {
-      "displayName": "BRT (Brasil)",
-      "id": "brt-2ef076",
-      "locationSet": {"include": ["br"]},
-      "tags": {
-        "network": "BRT",
-        "network:wikidata": "Q18195872",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "BRT (Lagos, Nigeria)",
       "id": "lagosbusrapidtransitsystem-85801e",
       "locationSet": {"include": ["ng"]},
@@ -2697,6 +2688,20 @@
       "tags": {
         "network": "BRT",
         "network:wikidata": "Q16255640",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "BRT (Rio de Janeiro)",
+      "id": "brt-6c36d5",
+      "locationSet": {
+        "include": ["br-rj.geojson"]
+      },
+      "tags": {
+        "network": "BRT",
+        "network:wikidata": "Q18195872",
+        "operator": "MOBI-Rio",
+        "operator:wikidata": "Q142554692",
         "route": "bus"
       }
     },
@@ -2895,6 +2900,28 @@
         "network": "Autobuses de España",
         "network:short": "bus.es",
         "network:wikidata": "Q108443913",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "Buscyl",
+      "id": "buscyl-b4458c",
+      "locationSet": {
+        "include": [
+          "es-av.geojson",
+          "es-bu.geojson",
+          "es-le.geojson",
+          "es-p.geojson",
+          "es-sa.geojson",
+          "es-sg.geojson",
+          "es-so.geojson",
+          "es-va.geojson",
+          "es-za.geojson"
+        ]
+      },
+      "tags": {
+        "network": "Buscyl",
+        "network:wikidata": "Q142798566",
         "route": "bus"
       }
     },
@@ -4654,7 +4681,6 @@
       },
       "tags": {
         "network": "Consorcio de Transportes del Área de Zaragoza",
-        "network:guid": "ES-AR-Z-CTAZ",
         "network:short": "CTAZ",
         "network:wikidata": "Q5784328",
         "route": "bus"
@@ -4679,7 +4705,11 @@
       "locationSet": {
         "include": ["es-m.geojson"]
       },
-      "matchNames": ["crt madrid", "es:m"],
+      "matchNames": [
+        "autobuses interurbanos de madrid",
+        "crt madrid",
+        "es:m"
+      ],
       "tags": {
         "network": "Consorcio Regional de Transportes de Madrid",
         "network:short": "CRTM",
@@ -4957,7 +4987,6 @@
       "id": "compagniedestransportsstrasbourgeois-e5fe57",
       "locationSet": {"include": [[7.75, 48.58]]},
       "tags": {
-        "gtfs:feed": "FR-GES-CTS",
         "network": "Compagnie des Transports Strasbourgeois",
         "network:short": "CTS",
         "network:wikidata": "Q2990068",
@@ -6659,6 +6688,17 @@
       }
     },
     {
+      "displayName": "Foyle Metro",
+      "id": "foylemetro-36d7b1",
+      "locationSet": {"include": ["gb-nir"]},
+      "matchNames": ["translink foyle metro"],
+      "tags": {
+        "network": "Foyle Metro",
+        "network:wikidata": "Q117466823",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "FRAM",
       "id": "fram-b52e0f",
       "locationSet": {"include": ["no"]},
@@ -6895,6 +6935,17 @@
       }
     },
     {
+      "displayName": "Glider",
+      "id": "glider-36d7b1",
+      "locationSet": {"include": ["gb-nir"]},
+      "matchNames": ["translink glider"],
+      "tags": {
+        "network": "Glider",
+        "network:wikidata": "Q48770518",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "Gloversville Transit System",
       "id": "gloversvilletransitsystem-361a78",
       "locationSet": {
@@ -6996,7 +7047,10 @@
           "ie-u.geojson"
         ]
       },
-      "matchNames": ["goldline"],
+      "matchNames": [
+        "goldline",
+        "translink goldliner"
+      ],
       "note": "boundaries of the Ulster (IE-U) feature include Northern Ireland (GB-NIR)",
       "tags": {
         "network": "Goldliner",
@@ -7026,7 +7080,7 @@
         "network": "Gooi- en Vechtstreek",
         "network:wikidata": "Q108723753",
         "operator": "Transdev",
-        "operator:wikidata": "Q442637",
+        "operator:wikidata": "Q131179812",
         "route": "bus"
       }
     },
@@ -7840,6 +7894,34 @@
       }
     },
     {
+      "displayName": "IDESKA",
+      "id": "ideska-f0f35e",
+      "locationSet": {
+        "include": ["cz-31.geojson"]
+      },
+      "matchNames": [
+        "integrovany dopravni system jihoceskeho kraje"
+      ],
+      "tags": {
+        "network": "IDESKA",
+        "network:wikidata": "Q138862649",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "IDOK",
+      "id": "integrovanadopravakarlovarskehokraje-1fa2ec",
+      "locationSet": {
+        "include": ["cz-41.geojson"]
+      },
+      "tags": {
+        "network": "Integrovaná doprava Karlovarského kraje",
+        "network:short": "IDOK",
+        "network:wikidata": "Q12021681",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "IDOL",
       "id": "integrovanadopravalibereckehokraje-d65ed1",
       "locationSet": {
@@ -7879,7 +7961,7 @@
     },
     {
       "displayName": "IDS BK",
-      "id": "idsbk-c89aa8",
+      "id": "integrovanydopravnysystemvbratislavskomkraji-c89aa8",
       "locationSet": {
         "include": [
           "at-3.geojson",
@@ -7889,7 +7971,8 @@
       },
       "note": "ISO 3166-2 SK-BL, SK-TA",
       "tags": {
-        "network": "IDS BK",
+        "network": "Integrovaný dopravný systém v Bratislavskom kraji",
+        "network:short": "IDS BK",
         "network:wikidata": "Q4241634",
         "route": "bus"
       }
@@ -7923,23 +8006,23 @@
     },
     {
       "displayName": "IDS TA",
-      "id": "idsta-f0f35e",
-      "locationSet": {
-        "include": ["cz-31.geojson"]
-      },
+      "id": "idsta-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "IDS TA",
-        "network:wikidata": "Q12021690",
         "route": "bus"
       }
     },
     {
       "displayName": "IDS Východ",
-      "id": "integrovanydopravnysystemidsvychod-51c51c",
+      "id": "integrovanydopravnysystemvychod-51c51c",
       "locationSet": {"include": ["sk"]},
+      "matchNames": [
+        "integrovany dopravny system ids vychod"
+      ],
       "note": "ISO 3166-2 SK-KI, SK-PV",
       "tags": {
-        "network": "Integrovaný dopravný systém IDS Východ",
+        "network": "Integrovaný dopravný systém Východ",
         "network:short": "IDS Východ",
         "network:wikidata": "Q105226836",
         "route": "bus"
@@ -8169,15 +8252,6 @@
       }
     },
     {
-      "displayName": "Intermunicipal Urbano",
-      "id": "intermunicipalurbano-2ef076",
-      "locationSet": {"include": ["br"]},
-      "tags": {
-        "network": "Intermunicipal Urbano",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "Internorte (Rio de Janeiro)",
       "id": "internorte-6c36d5",
       "locationSet": {
@@ -8191,8 +8265,10 @@
     },
     {
       "displayName": "Intersul",
-      "id": "intersul-2ef076",
-      "locationSet": {"include": ["br"]},
+      "id": "intersul-6c36d5",
+      "locationSet": {
+        "include": ["br-rj.geojson"]
+      },
       "tags": {
         "network": "Intersul",
         "network:wikidata": "Q18480916",
@@ -8485,16 +8561,50 @@
       }
     },
     {
-      "displayName": "JRバス関東",
-      "id": "jrbuskanto-54d9ea",
+      "displayName": "JRバス中国",
+      "id": "jrbuschugoku-e15532",
       "locationSet": {
-        "include": ["jp-12.geojson"]
+        "include": ["jp-chugoku.geojson"]
       },
+      "matchNames": [
+        "jr中国バス",
+        "ジェイ・アール中国バス",
+        "ジェイアールバス中国",
+        "中国ジェイアールバス"
+      ],
       "tags": {
-        "network": "JRバス関東",
-        "network:en": "JR Bus Kanto",
-        "network:ja": "JRバス関東",
-        "network:wikidata": "Q10851155",
+        "network": "JRバス中国",
+        "network:en": "JR Bus Chugoku",
+        "network:ja": "JRバス中国",
+        "network:wikidata": "Q10874403",
+        "operator": "JRバス中国",
+        "operator:en": "JR Bus Chugoku",
+        "operator:ja": "JRバス中国",
+        "operator:wikidata": "Q10874403",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "JR九州バス",
+      "id": "jrkyushubus-e2dacd",
+      "locationSet": {
+        "include": ["jp-kyushu.geojson"]
+      },
+      "matchNames": [
+        "jrバス九州",
+        "ジェイアールバス九州",
+        "ジェイアール九州バス",
+        "九州ジェイアールバス"
+      ],
+      "tags": {
+        "network": "JR九州バス",
+        "network:en": "JR Kyushu Bus",
+        "network:ja": "JR九州バス",
+        "network:wikidata": "Q10851153",
+        "operator": "JR九州バス",
+        "operator:en": "JR Kyushu Bus",
+        "operator:ja": "JR九州バス",
+        "operator:wikidata": "Q10851153",
         "route": "bus"
       }
     },
@@ -8887,17 +8997,6 @@
       }
     },
     {
-      "displayName": "KMK",
-      "id": "kmk-9340cc",
-      "locationSet": {"include": ["pl"]},
-      "note": "ISO 3166-2 PL-12",
-      "tags": {
-        "network": "KMK",
-        "network:wikidata": "Q11687034",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "Kocaeli Otobüsleri",
       "id": "kocaeliotobusleri-8150d4",
       "locationSet": {"include": ["tr"]},
@@ -9020,6 +9119,8 @@
       "note": "ISO 3166-2 PL-12",
       "tags": {
         "network": "Komunikacja Miejska w Krakowie",
+        "network:short": "KMK",
+        "network:wikidata": "Q141244075",
         "route": "bus"
       }
     },
@@ -9667,10 +9768,9 @@
           "li"
         ]
       },
-      "matchNames": ["liemobil"],
+      "matchNames": ["liemobil", "vlm"],
       "tags": {
         "network": "Liechtenstein Bus",
-        "network:short": "VLM",
         "network:wikidata": "Q172652",
         "route": "bus"
       }
@@ -10328,14 +10428,56 @@
       "tags": {"network": "Macau", "route": "bus"}
     },
     {
+      "displayName": "MAD Malacky",
+      "id": "mestskaautobusovadopravamalacky-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "matchNames": ["mhd malacky"],
+      "note": "ISO 3166-2 SK-BL",
+      "tags": {
+        "network": "Mestská autobusová doprava Malacky",
+        "network:short": "MAD Malacky",
+        "network:wikidata": "Q135493343",
+        "operator": "AZ-Lines",
+        "operator:wikidata": "Q135477871",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "MAD Pezinok",
+      "id": "mestskaautobusovadopravapezinok-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "matchNames": ["mhd pezinok"],
+      "note": "ISO 3166-2 SK-BL",
+      "tags": {
+        "network": "Mestská autobusová doprava Pezinok",
+        "network:short": "MAD Pezinok",
+        "network:wikidata": "Q110889235",
+        "operator": "AZ-Lines",
+        "operator:wikidata": "Q135477871",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "MAD Piešťany",
+      "id": "mestskaautobusovadopravapiestany-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "matchNames": ["mhd piestany"],
+      "note": "ISO 3166-2 SK-TA",
+      "tags": {
+        "network": "Mestská autobusová doprava Piešťany",
+        "network:short": "MAD Piešťany",
+        "network:wikidata": "Q110521796",
+        "operator": "Arriva Trnava",
+        "operator:wikidata": "Q131698585",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "MAD Třebíč",
-      "id": "madtrebic-7409c5",
-      "locationSet": {
-        "include": ["cz-63.geojson"]
-      },
+      "id": "madtrebic-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "MAD Třebíč",
-        "network:wikidata": "Q12039369",
         "route": "bus"
       }
     },
@@ -10930,6 +11072,7 @@
       "displayName": "Metro (Belfast)",
       "id": "metro-36d7b1",
       "locationSet": {"include": ["gb-nir"]},
+      "matchNames": ["translink metro"],
       "tags": {
         "network": "Metro",
         "network:wikidata": "Q6824449",
@@ -11250,15 +11393,12 @@
       "locationSet": {
         "include": [[-95.93, 36.12]]
       },
-      "matchNames": [
-        "metropolitan tulsa transit authority",
-        "tulsa transit"
-      ],
+      "matchNames": ["tulsa transit"],
       "tags": {
         "network": "MetroLink Tulsa",
-        "network:short": "MTTA",
         "network:wikidata": "Q6825293",
-        "operator": "MetroLink Tulsa",
+        "operator": "Metropolitan Tulsa Transit Authority",
+        "operator:short": "MTTA",
         "operator:wikidata": "Q6825293",
         "route": "bus"
       }
@@ -11336,26 +11476,23 @@
     },
     {
       "displayName": "MHD Bratislava",
-      "id": "mhdbratislava-ce8ad1",
+      "id": "mhdbratislava-55fe1b",
       "locationSet": {
-        "include": [
-          "at-3.geojson",
-          "hu",
-          "sk-bl.geojson"
-        ]
+        "include": ["sk-bl.geojson"]
       },
       "tags": {
         "network": "MHD Bratislava",
         "network:wikidata": "Q7258005",
+        "operator": "Dopravný podnik Bratislava",
+        "operator:short": "DPB",
+        "operator:wikidata": "Q685601",
         "route": "bus"
       }
     },
     {
       "displayName": "MHD Česká Lípa",
-      "id": "mhdceskalipa-d65ed1",
-      "locationSet": {
-        "include": ["cz-51.geojson"]
-      },
+      "id": "mhdceskalipa-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "MHD Česká Lípa",
         "route": "bus"
@@ -11371,12 +11508,29 @@
       }
     },
     {
+      "displayName": "MHD Dunajská Streda",
+      "id": "mhddunajskastreda-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "note": "ISO 3166-2 SK-TA",
+      "tags": {
+        "network": "MHD Dunajská Streda",
+        "network:wikidata": "Q110276457",
+        "operator": "Municipal Real Estate Dunajská Streda",
+        "operator:wikidata": "Q130558485",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "MHD Galanta",
       "id": "mhdgalanta-51c51c",
       "locationSet": {"include": ["sk"]},
       "note": "ISO 3166-2 SK-TA",
       "tags": {
         "network": "MHD Galanta",
+        "network:wikidata": "Q110521789",
+        "operator": "Slovenská autobusová doprava Dunajská Streda",
+        "operator:short": "SAD Dunajská Streda",
+        "operator:wikidata": "Q135113563",
         "route": "bus"
       }
     },
@@ -11409,10 +11563,8 @@
     },
     {
       "displayName": "MHD Jablonec Nad Nisou",
-      "id": "mhdjablonecnadnisou-d65ed1",
-      "locationSet": {
-        "include": ["cz-51.geojson"]
-      },
+      "id": "mhdjablonecnadnisou-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "MHD Jablonec Nad Nisou",
         "route": "bus"
@@ -11420,10 +11572,8 @@
     },
     {
       "displayName": "MHD Jihlava",
-      "id": "mhdjihlava-7409c5",
-      "locationSet": {
-        "include": ["cz-63.geojson"]
-      },
+      "id": "mhdjihlava-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "MHD Jihlava",
         "route": "bus"
@@ -11451,6 +11601,10 @@
       },
       "tags": {
         "network": "MHD Kolín",
+        "network:wikidata": "Q140092099",
+        "operator": "Okresní autobusová doprava Kolín",
+        "operator:short": "OAD Kolín",
+        "operator:wikidata": "Q14324218",
         "route": "bus"
       }
     },
@@ -11461,6 +11615,9 @@
       "note": "ISO 3166-2 SK-NI",
       "tags": {
         "network": "MHD Komárno",
+        "network:wikidata": "Q110521791",
+        "operator": "Arriva Nové Zámky",
+        "operator:wikidata": "Q102542886",
         "route": "bus"
       }
     },
@@ -11494,10 +11651,8 @@
     },
     {
       "displayName": "MHD Liberec",
-      "id": "mhdliberec-d65ed1",
-      "locationSet": {
-        "include": ["cz-51.geojson"]
-      },
+      "id": "mhdliberec-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "MHD Liberec",
         "route": "bus"
@@ -11507,9 +11662,13 @@
       "displayName": "MHD Martin",
       "id": "mhdmartin-51c51c",
       "locationSet": {"include": ["sk"]},
-      "note": "ISO 3166-2 SK-ZI, SK-TC",
+      "note": "ISO 3166-2 SK-ZI",
       "tags": {
         "network": "MHD Martin",
+        "network:wikidata": "Q110276459",
+        "operator": "Dopravný podnik mesta Martin",
+        "operator:short": "DPMM",
+        "operator:wikidata": "Q110270814",
         "route": "bus"
       }
     },
@@ -11550,20 +11709,30 @@
       "tags": {
         "network": "MHD Nitra",
         "network:wikidata": "Q12771415",
-        "operator": "Transdev",
+        "operator": "TD Transport",
         "operator:wikidata": "Q135073012",
         "route": "bus"
       }
     },
     {
+      "displayName": "MHD Nové Zámky",
+      "id": "mhdnovezamky-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "note": "ISO 3166-2 SK-NI",
+      "tags": {
+        "network": "MHD Nové Zámky",
+        "network:wikidata": "Q110521795",
+        "operator": "Arriva Nové Zámky",
+        "operator:wikidata": "Q102542886",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "MHD Opava",
-      "id": "mhdopava-f6645c",
-      "locationSet": {
-        "include": ["cz-80.geojson"]
-      },
+      "id": "mhdopava-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "MHD Opava",
-        "network:wikidata": "Q12043044",
         "route": "bus"
       }
     },
@@ -11583,24 +11752,9 @@
       }
     },
     {
-      "displayName": "MHD Piešťany",
-      "id": "mhdpiestany-51c51c",
-      "locationSet": {"include": ["sk"]},
-      "note": "ISO 3166-2 SK-TA",
-      "tags": {
-        "network": "MHD Piešťany",
-        "network:wikidata": "Q110521796",
-        "operator": "Arriva Trnava",
-        "operator:wikidata": "Q131698585",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "MHD Písek",
-      "id": "mhdpisek-f0f35e",
-      "locationSet": {
-        "include": ["cz-31.geojson"]
-      },
+      "id": "mhdpisek-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "MHD Písek",
         "route": "bus"
@@ -11656,15 +11810,16 @@
       "note": "ISO 3166-2 SK-TC",
       "tags": {
         "network": "MHD Prievidza",
+        "network:wikidata": "Q140247578",
+        "operator": "SAD Prievidza",
+        "operator:wikidata": "Q96138967",
         "route": "bus"
       }
     },
     {
       "displayName": "MHD Prostějov",
-      "id": "mhdprostejov-655c18",
-      "locationSet": {
-        "include": ["cz-71.geojson"]
-      },
+      "id": "mhdprostejov-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "MHD Prostějov",
         "route": "bus"
@@ -11681,6 +11836,22 @@
       },
       "tags": {
         "network": "MHD Říčany",
+        "network:wikidata": "Q140078738",
+        "operator": "ČSAD Benešov",
+        "operator:wikidata": "Q58875637",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "MHD Šahy",
+      "id": "mhdsahy-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "note": "ISO 3166-2 SK-NI",
+      "tags": {
+        "network": "MHD Šahy",
+        "network:wikidata": "Q110521807",
+        "operator": "Arriva Nové Zámky",
+        "operator:wikidata": "Q102542886",
         "route": "bus"
       }
     },
@@ -11691,6 +11862,9 @@
       "note": "ISO 3166-2 SK-NI",
       "tags": {
         "network": "MHD Šaľa",
+        "network:wikidata": "Q110521809",
+        "operator": "Arriva Nové Zámky",
+        "operator:wikidata": "Q102542886",
         "route": "bus"
       }
     },
@@ -11713,6 +11887,10 @@
       "note": "ISO 3166-2 SK-TA",
       "tags": {
         "network": "MHD Sereď",
+        "network:wikidata": "Q107782594",
+        "operator": "Slovenská autobusová doprava Dunajská Streda",
+        "operator:short": "SAD Dunajská Streda",
+        "operator:wikidata": "Q135113563",
         "route": "bus"
       }
     },
@@ -11731,6 +11909,45 @@
       }
     },
     {
+      "displayName": "MHD Stará Ľubovňa",
+      "id": "mhdstaralubovna-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "note": "ISO 3166-2 SK-PV",
+      "tags": {
+        "network": "MHD Stará Ľubovňa",
+        "network:wikidata": "Q110521802",
+        "operator": "DZS - M.K.Trans",
+        "operator:wikidata": "Q135479224",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "MHD Štúrovo",
+      "id": "mhdsturovo-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "note": "ISO 3166-2 SK-NI",
+      "tags": {
+        "network": "MHD Štúrovo",
+        "network:wikidata": "Q110521810",
+        "operator": "Arriva Nové Zámky",
+        "operator:wikidata": "Q102542886",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "MHD Šurany",
+      "id": "mhdsurany-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "note": "ISO 3166-2 SK-NI",
+      "tags": {
+        "network": "MHD Šurany",
+        "network:wikidata": "Q110521811",
+        "operator": "Arriva Nové Zámky",
+        "operator:wikidata": "Q102542886",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "MHD Teplice",
       "id": "mhdteplice-ea0cc0",
       "locationSet": {
@@ -11745,11 +11962,22 @@
       }
     },
     {
+      "displayName": "MHD Trenčín",
+      "id": "mhdtrencin-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "note": "ISO 3166-2 SK-TC",
+      "tags": {
+        "network": "MHD Trenčín",
+        "network:wikidata": "Q135074301",
+        "operator": "TD Transport",
+        "operator:wikidata": "Q135073012",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "MHD Uherské Hradiště",
-      "id": "mhduherskehradiste-acaf49",
-      "locationSet": {
-        "include": ["cz-72.geojson"]
-      },
+      "id": "mhduherskehradiste-a45453",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "network": "MHD Uherské Hradiště",
         "route": "bus"
@@ -11780,6 +12008,33 @@
       }
     },
     {
+      "displayName": "MHD Valašské Meziříčí",
+      "id": "mhdvalasskemezirici-acaf49",
+      "locationSet": {
+        "include": ["cz-72.geojson"]
+      },
+      "tags": {
+        "network": "MHD Valašské Meziříčí",
+        "network:wikidata": "Q140756384",
+        "operator": "TQM - holding",
+        "operator:wikidata": "Q12058188",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "MHD Vráble",
+      "id": "mhdvrable-51c51c",
+      "locationSet": {"include": ["sk"]},
+      "note": "ISO 3166-2 SK-NI",
+      "tags": {
+        "network": "MHD Vráble",
+        "network:wikidata": "Q110521752",
+        "operator": "Arriva Nitra",
+        "operator:wikidata": "Q14687188",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "MHD Žilina",
       "id": "mhdzilina-51c51c",
       "locationSet": {"include": ["sk"]},
@@ -11800,6 +12055,10 @@
       "note": "ISO 3166-2 SK-BC",
       "tags": {
         "network": "MHD Zvolen",
+        "network:wikidata": "Q20493496",
+        "operator": "Slovenská autobusová doprava Zvolen",
+        "operator:short": "SAD Zvolen",
+        "operator:wikidata": "Q135071010",
         "route": "bus"
       }
     },
@@ -12471,18 +12730,19 @@
       }
     },
     {
-      "displayName": "Münchner Verkehrs- und Tarifverbund",
-      "id": "munchnerverkehrsundtarifverbund-bfc089",
+      "displayName": "Münchner VerkehrsVerbund",
+      "id": "munchnerverkehrsverbund-bfc089",
       "locationSet": {
         "include": ["de-by.geojson"]
       },
       "matchNames": [
+        "münchner verkehrs- und tarifverbund",
         "rosenheimer verkehrsgesellschaft",
         "rovg",
         "stadtverkehr rosenheim"
       ],
       "tags": {
-        "network": "Münchner Verkehrs- und Tarifverbund",
+        "network": "Münchner VerkehrsVerbund",
         "network:guid": "DE-BY-MVV",
         "network:short": "MVV",
         "network:wikidata": "Q259000",
@@ -12608,13 +12868,14 @@
       }
     },
     {
-      "displayName": "MUV",
-      "id": "muv-fdc094",
+      "displayName": "MUV - Mobilidade Urbana de Viseu",
+      "id": "mobilidadeurbanadeviseu-fdc094",
       "locationSet": {
         "include": ["pt-18.geojson"]
       },
       "tags": {
-        "network": "MUV",
+        "network": "Mobilidade Urbana de Viseu",
+        "network:short": "MUV",
         "network:wikidata": "Q63247817",
         "route": "bus"
       }
@@ -12926,6 +13187,21 @@
       }
     },
     {
+      "displayName": "Naolib",
+      "id": "naolib-00e183",
+      "locationSet": {
+        "include": ["fr-pdl.geojson"]
+      },
+      "matchNames": ["tan"],
+      "tags": {
+        "network": "Naolib",
+        "network:wikidata": "Q17519150",
+        "operator": "Semitan",
+        "operator:wikidata": "Q3487840",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "Narva",
       "id": "narva-fca621",
       "locationSet": {"include": ["ee"]},
@@ -13157,8 +13433,8 @@
       }
     },
     {
-      "displayName": "Nomad",
-      "id": "nomad-d3fb63",
+      "displayName": "Nomad Car",
+      "id": "nomadcar-d3fb63",
       "locationSet": {
         "include": [
           "fr-cvl.geojson",
@@ -13166,9 +13442,10 @@
           "fr-pdl.geojson"
         ]
       },
+      "matchNames": ["nomad"],
       "tags": {
-        "network": "Nomad",
-        "network:wikidata": "Q98131290",
+        "network": "Nomad Car",
+        "network:wikidata": "Q142337467",
         "route": "bus"
       }
     },
@@ -13424,7 +13701,7 @@
     },
     {
       "displayName": "ODIS",
-      "id": "odis-028705",
+      "id": "integrovanydopravnisystemmoravskoslezskehokraje-028705",
       "locationSet": {
         "include": [
           "cz-71.geojson",
@@ -13433,7 +13710,8 @@
         ]
       },
       "tags": {
-        "network": "ODIS",
+        "network": "Integrovaný dopravní systém Moravskoslezského kraje",
+        "network:short": "ODIS",
         "network:wikidata": "Q12043044",
         "route": "bus"
       }
@@ -14510,6 +14788,18 @@
       },
       "tags": {
         "network": "Posadas",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "Poulička",
+      "id": "poulicka-acaf49",
+      "locationSet": {
+        "include": ["cz-72.geojson"]
+      },
+      "tags": {
+        "network": "Poulička",
+        "network:wikidata": "Q132080682",
         "route": "bus"
       }
     },
@@ -16317,6 +16607,25 @@
       }
     },
     {
+      "displayName": "Rzeszowski Transport Miejski",
+      "id": "rzeszowskitransportmiejski-a6ea4e",
+      "locationSet": {
+        "include": ["pl-18.geojson"]
+      },
+      "tags": {
+        "network": "Rzeszowski Transport Miejski",
+        "network:short": "RTM",
+        "network:wikidata": "Q141627938",
+        "operator": "Miejskie Przedsiębiorstwo Komunikacyjne w Rzeszowie",
+        "operator:short": "MPK Rzeszów",
+        "operator:wikidata": "Q11780307",
+        "owner": "Zarząd Transportu Miejskiego w Rzeszowie",
+        "owner:short": "ZTM Rzeszów",
+        "owner:wikidata": "Q141755570",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "S.T.P.T.",
       "id": "stpt-9c403a",
       "locationSet": {"include": ["ro"]},
@@ -16590,10 +16899,13 @@
     },
     {
       "displayName": "Santa Cruz",
-      "id": "santacruz-2ef076",
-      "locationSet": {"include": ["br"]},
+      "id": "santacruz-6c36d5",
+      "locationSet": {
+        "include": ["br-rj.geojson"]
+      },
       "tags": {
         "network": "Santa Cruz",
+        "network:wikidata": "Q142555066",
         "route": "bus"
       }
     },
@@ -17037,6 +17349,8 @@
       },
       "tags": {
         "network": "Servizio Urbano Trento",
+        "operator": "Trentino Trasporti",
+        "operator:wikidata": "Q3998389",
         "route": "bus"
       }
     },
@@ -17231,6 +17545,19 @@
       "locationSet": {"include": ["gb"]},
       "tags": {
         "network": "Simplibus Hull",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "Sintra434",
+      "id": "sintra434-b08104",
+      "locationSet": {
+        "include": ["pt-11.geojson"]
+      },
+      "tags": {
+        "network": "Sintra434",
+        "network:wikidata": "Q138752241",
+        "operator": "Viação 434",
         "route": "bus"
       }
     },
@@ -17578,25 +17905,25 @@
       }
     },
     {
-      "displayName": "SN'go",
-      "id": "sngo-6efcc0",
-      "locationSet": {
-        "include": ["fr-nor.geojson"]
-      },
-      "matchNames": ["transcape"],
-      "tags": {
-        "network": "SN'go",
-        "network:wikidata": "Q86669125",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "SNG",
       "id": "sng-d9bf75",
       "locationSet": {
         "include": ["de-th.geojson"]
       },
       "tags": {"network": "SNG", "route": "bus"}
+    },
+    {
+      "displayName": "SNgo!",
+      "id": "sngo-6efcc0",
+      "locationSet": {
+        "include": ["fr-nor.geojson"]
+      },
+      "matchNames": ["transcape"],
+      "tags": {
+        "network": "SNgo!",
+        "network:wikidata": "Q86669125",
+        "route": "bus"
+      }
     },
     {
       "displayName": "Sochaczew",
@@ -18440,6 +18767,19 @@
       }
     },
     {
+      "displayName": "STUV - Serviço de Trasportes Urbanos de Viseu",
+      "id": "servicodetrasportesurbanosdeviseu-fdc094",
+      "locationSet": {
+        "include": ["pt-18.geojson"]
+      },
+      "tags": {
+        "network": "Serviço de Trasportes Urbanos de Viseu",
+        "network:short": "STUV",
+        "network:wikidata": "Q10370644",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "Sub",
       "id": "sub-8203f9",
       "locationSet": {
@@ -18896,20 +19236,6 @@
       "tags": {
         "network": "TAMSE",
         "network:wikidata": "Q6151720",
-        "route": "bus"
-      }
-    },
-    {
-      "displayName": "TAN",
-      "id": "tan-00e183",
-      "locationSet": {
-        "include": ["fr-pdl.geojson"]
-      },
-      "tags": {
-        "network": "TAN",
-        "network:wikidata": "Q17519150",
-        "operator": "SEMITAN",
-        "operator:wikidata": "Q3487840",
         "route": "bus"
       }
     },
@@ -20070,11 +20396,13 @@
     },
     {
       "displayName": "Transcarioca",
-      "id": "transcarioca-2ef076",
-      "locationSet": {"include": ["br"]},
+      "id": "transcarioca-6c36d5",
+      "locationSet": {
+        "include": ["br-rj.geojson"]
+      },
       "tags": {
         "network": "Transcarioca",
-        "network:wikidata": "Q7833610",
+        "network:wikidata": "Q142555049",
         "route": "bus"
       }
     },
@@ -20188,16 +20516,6 @@
       }
     },
     {
-      "displayName": "Translink (Northern Ireland)",
-      "id": "translink-36d7b1",
-      "locationSet": {"include": ["gb-nir"]},
-      "tags": {
-        "network": "Translink",
-        "network:wikidata": "Q180707",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "Translink (Queensland)",
       "id": "translink-322d6c",
       "locationSet": {
@@ -20210,26 +20528,6 @@
       "tags": {
         "network": "Translink",
         "network:wikidata": "Q7833625",
-        "route": "bus"
-      }
-    },
-    {
-      "displayName": "Translink Metro",
-      "id": "translinkmetro-36d7b1",
-      "locationSet": {"include": ["gb-nir"]},
-      "tags": {
-        "network": "Translink Metro",
-        "network:wikidata": "Q6824449",
-        "route": "bus"
-      }
-    },
-    {
-      "displayName": "Translink Ulsterbus",
-      "id": "translinkulsterbus-36d7b1",
-      "locationSet": {"include": ["gb-nir"]},
-      "tags": {
-        "network": "Translink Ulsterbus",
-        "network:wikidata": "Q7880069",
         "route": "bus"
       }
     },
@@ -20474,6 +20772,19 @@
       }
     },
     {
+      "displayName": "Transporte de Cantabria",
+      "id": "transportedecantabria-00c3a9",
+      "locationSet": {
+        "include": ["es-s.geojson"]
+      },
+      "matchNames": ["bus cantabria"],
+      "tags": {
+        "network": "Transporte de Cantabria",
+        "network:wikidata": "Q131395667",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "Transporte de Murcia y Pedanías",
       "id": "transportedemurciaypedanias-143781",
       "locationSet": {
@@ -20674,6 +20985,8 @@
       },
       "tags": {
         "network": "Transportes Urbanos de Santander",
+        "network:short": "TUS",
+        "network:wikidata": "Q142211971",
         "route": "bus"
       }
     },
@@ -21272,18 +21585,6 @@
       }
     },
     {
-      "displayName": "TUS (España)",
-      "id": "transporteurbanodesantander-00c3a9",
-      "locationSet": {
-        "include": ["es-s.geojson"]
-      },
-      "tags": {
-        "network": "Transporte Urbano de Santander",
-        "network:short": "TUS",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "TUS (France)",
       "id": "tus-702558",
       "locationSet": {
@@ -21430,11 +21731,16 @@
       }
     },
     {
-      "displayName": "Ulsterbus Town Services",
-      "id": "ulsterbustownservices-36d7b1",
+      "displayName": "Ulsterbus",
+      "id": "ulsterbus-36d7b1",
       "locationSet": {"include": ["gb-nir"]},
+      "matchNames": [
+        "translink ulsterbus",
+        "ulsterbus town services"
+      ],
       "tags": {
-        "network": "Ulsterbus Town Services",
+        "network": "Ulsterbus",
+        "network:wikidata": "Q7880069",
         "route": "bus"
       }
     },
@@ -21759,6 +22065,8 @@
       "tags": {
         "network": "Utrecht Binnen",
         "network:wikidata": "Q116159424",
+        "operator": "U-OV",
+        "operator:wikidata": "Q15910412",
         "route": "bus"
       }
     },
@@ -21770,6 +22078,8 @@
       "tags": {
         "network": "Utrecht Buiten",
         "network:wikidata": "Q116159423",
+        "operator": "U-OV",
+        "operator:wikidata": "Q15910412",
         "route": "bus"
       }
     },
@@ -24460,6 +24770,7 @@
       },
       "tags": {
         "network": "Związek Powiatowo-Gminny \"SOWIOGÓRSKIE AUTOBUSY\"",
+        "network:wikidata": "Q140249677",
         "route": "bus"
       }
     },
@@ -25461,32 +25772,29 @@
       }
     },
     {
-      "displayName": "서울시 간선버스",
-      "id": "bb220e-776068",
+      "displayName": "바로타",
+      "id": "barota-776068",
       "locationSet": {"include": ["kr"]},
       "tags": {
-        "network": "서울시 간선버스",
-        "network:ko": "서울시 간선버스",
-        "route": "bus"
-      }
-    },
-    {
-      "displayName": "서울특별시 마을버스",
-      "id": "178ee7-776068",
-      "locationSet": {"include": ["kr"]},
-      "note": "Only can found Q12601375 and related wikipedia page is a list, with many operators",
-      "tags": {
-        "network": "서울특별시 마을버스",
-        "network:ko": "서울특별시 마을버스",
+        "network": "바로타",
+        "network:en": "BaRoTa",
+        "network:ko": "바로타",
+        "network:wikidata": "Q16100707",
         "route": "bus"
       }
     },
     {
       "displayName": "서울특별시 시내버스",
-      "id": "38d5af-776068",
+      "id": "seoulbuses-776068",
       "locationSet": {"include": ["kr"]},
+      "matchNames": [
+        "서울시 간선버스",
+        "서울시 지선버스",
+        "서울특별시 마을버스"
+      ],
       "tags": {
         "network": "서울특별시 시내버스",
+        "network:en": "Seoul Buses",
         "network:ko": "서울특별시 시내버스",
         "network:wikidata": "Q3724007",
         "route": "bus"
@@ -25583,6 +25891,12 @@
       "locationSet": {
         "include": ["jp-01.geojson"]
       },
+      "matchNames": [
+        "jrバス北海道",
+        "jr北海道バス",
+        "ジェイアールバス北海道",
+        "北海道ジェイアールバス"
+      ],
       "tags": {
         "network": "ジェイ・アール北海道バス",
         "network:en": "JR Hokkaido Bus",
@@ -25592,6 +25906,102 @@
         "operator:en": "JR Hokkaido Bus",
         "operator:ja": "ジェイ・アール北海道バス",
         "operator:wikidata": "Q6108885",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "ジェイアールバス東北",
+      "id": "jrbustohoku-a73be4",
+      "locationSet": {
+        "include": ["jp-tohoku.geojson"]
+      },
+      "matchNames": [
+        "jrバス東北",
+        "jr東北バス",
+        "ジェイアール東北バス",
+        "東北ジェイアールバス"
+      ],
+      "tags": {
+        "network": "ジェイアールバス東北",
+        "network:en": "JR Bus Tohoku",
+        "network:ja": "ジェイアールバス東北",
+        "network:wikidata": "Q8190558",
+        "operator": "ジェイアールバス東北",
+        "operator:en": "JR Bus Tohoku",
+        "operator:ja": "ジェイアールバス東北",
+        "operator:wikidata": "Q8190558",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "ジェイアールバス関東",
+      "id": "jrbuskanto-5b78ed",
+      "locationSet": {
+        "include": ["jp-kanto.geojson"]
+      },
+      "matchNames": [
+        "jrバス関東",
+        "jr関東バス",
+        "ジェイアール関東バス",
+        "関東ジェイアールバス"
+      ],
+      "tags": {
+        "network": "ジェイアールバス関東",
+        "network:en": "JR Bus Kanto",
+        "network:ja": "ジェイアールバス関東",
+        "network:wikidata": "Q10851155",
+        "operator": "ジェイアールバス関東",
+        "operator:en": "JR Bus Kanto",
+        "operator:ja": "ジェイアールバス関東",
+        "operator:wikidata": "Q10851155",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "ジェイアール四国バス",
+      "id": "jrshikokubus-318dfc",
+      "locationSet": {
+        "include": ["jp-shikoku.geojson"]
+      },
+      "matchNames": [
+        "jrバス四国",
+        "jr四国バス",
+        "ジェイアールバス四国",
+        "四国ジェイアールバス"
+      ],
+      "tags": {
+        "network": "ジェイアール四国バス",
+        "network:en": "JR Shikoku Bus",
+        "network:ja": "ジェイアール四国バス",
+        "network:wikidata": "Q10851154",
+        "operator": "ジェイアール四国バス",
+        "operator:en": "JR Shikoku Bus",
+        "operator:ja": "ジェイアール四国バス",
+        "operator:wikidata": "Q10851154",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "ジェイアール東海バス",
+      "id": "jrtokaibus-cd9692",
+      "locationSet": {
+        "include": ["jp-chubu.geojson"]
+      },
+      "matchNames": [
+        "jrバス東海",
+        "jr東海バス",
+        "ジェイアールバス東海",
+        "東海ジェイアールバス"
+      ],
+      "tags": {
+        "network": "ジェイアール東海バス",
+        "network:en": "JR Tokai Bus",
+        "network:ja": "ジェイアール東海バス",
+        "network:wikidata": "Q10851158",
+        "operator": "ジェイアール東海バス",
+        "operator:en": "JR Tokai Bus",
+        "operator:ja": "ジェイアール東海バス",
+        "operator:wikidata": "Q10851158",
         "route": "bus"
       }
     },
@@ -25708,6 +26118,25 @@
       }
     },
     {
+      "displayName": "ヤサカバス",
+      "id": "yasakabus-c21c87",
+      "locationSet": {
+        "include": ["jp-26.geojson"]
+      },
+      "matchNames": ["ヤサカグループ", "彌榮自動車"],
+      "tags": {
+        "network": "ヤサカバス",
+        "network:en": "Yasaka Bus",
+        "network:ja": "ヤサカバス",
+        "network:wikidata": "Q11345014",
+        "operator": "ヤサカバス",
+        "operator:en": "Yasaka Bus",
+        "operator:ja": "ヤサカバス",
+        "operator:wikidata": "Q11345014",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "上海公交",
       "id": "shanghaibus-af9653",
       "locationSet": {
@@ -25785,20 +26214,6 @@
       }
     },
     {
-      "displayName": "京成トランジットバス",
-      "id": "keiseitransitbus-54d9ea",
-      "locationSet": {
-        "include": ["jp-12.geojson"]
-      },
-      "tags": {
-        "network": "京成トランジットバス",
-        "network:en": "Keisei Transit Bus",
-        "network:ja": "京成トランジットバス",
-        "network:wikidata": "Q11374365",
-        "route": "bus"
-      }
-    },
-    {
       "displayName": "京成バス",
       "id": "keiseibus-a201ad",
       "locationSet": {
@@ -25834,6 +26249,35 @@
       }
     },
     {
+      "displayName": "京成バス千葉ウエスト",
+      "id": "keiseibuschibawest-54d9ea",
+      "locationSet": {
+        "include": ["jp-12.geojson"]
+      },
+      "matchNames": ["京成トランジットバス"],
+      "tags": {
+        "network": "京成バス千葉ウエスト",
+        "network:en": "Keisei Bus Chiba West",
+        "network:ja": "京成バス千葉ウエスト",
+        "network:wikidata": "Q133828192",
+        "route": "bus"
+      }
+    },
+    {
+      "displayName": "京成バス千葉セントラル",
+      "id": "keiseibuschibacentral-54d9ea",
+      "locationSet": {
+        "include": ["jp-12.geojson"]
+      },
+      "tags": {
+        "network": "京成バス千葉セントラル",
+        "network:en": "Keisei Bus Chiba Central",
+        "network:ja": "京成バス千葉セントラル",
+        "network:wikidata": "Q133884523",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "京浜急行バス",
       "id": "keihinkyukobus-e74125",
       "locationSet": {
@@ -25851,6 +26295,23 @@
       }
     },
     {
+      "displayName": "京王バス",
+      "id": "keiobus-e74125",
+      "locationSet": {
+        "include": [
+          "jp-13.geojson",
+          "jp-14.geojson"
+        ]
+      },
+      "tags": {
+        "network": "京王バス",
+        "network:en": "Keio Bus",
+        "network:ja": "京王バス",
+        "network:wikidata": "Q6383783",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "京王電鉄バス",
       "id": "keiodentetsubus-e74125",
       "locationSet": {
@@ -25859,7 +26320,6 @@
           "jp-14.geojson"
         ]
       },
-      "matchNames": ["京王バス"],
       "tags": {
         "network": "京王電鉄バス",
         "network:en": "Keio Dentetsu Bus",
@@ -25869,16 +26329,39 @@
       }
     },
     {
+      "displayName": "京都バス",
+      "id": "kyotobus-c21c87",
+      "locationSet": {
+        "include": ["jp-26.geojson"]
+      },
+      "tags": {
+        "network": "京都バス",
+        "network:en": "Kyoto Bus",
+        "network:ja": "京都バス",
+        "network:wikidata": "Q11374813",
+        "operator": "京都バス",
+        "operator:en": "Kyoto Bus",
+        "operator:ja": "京都バス",
+        "operator:wikidata": "Q11374813",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "京都市営バス",
       "id": "kyotocitybus-c21c87",
       "locationSet": {
         "include": ["jp-26.geojson"]
       },
+      "matchNames": ["京都市バス", "京都市交"],
       "tags": {
         "network": "京都市営バス",
         "network:en": "Kyoto City Bus",
         "network:ja": "京都市営バス",
         "network:wikidata": "Q4858667",
+        "operator": "京都市交通局",
+        "operator:en": "Kyoto Municipal Transportation Bureau",
+        "operator:ja": "京都市交通局",
+        "operator:wikidata": "Q5359594",
         "route": "bus"
       }
     },
@@ -27372,6 +27855,34 @@
       }
     },
     {
+      "displayName": "西日本ジェイアールバス",
+      "id": "westjapanjrbus-ef6a06",
+      "locationSet": {
+        "include": [
+          "jp-hokuriku.geojson",
+          "jp-kinki.geojson"
+        ]
+      },
+      "matchNames": [
+        "jrバス西日本",
+        "jr西日本バス",
+        "ジェイ・アール西日本バス",
+        "ジェイアールバス西日本",
+        "西日本jrバス"
+      ],
+      "tags": {
+        "network": "西日本ジェイアールバス",
+        "network:en": "West Japan JR Bus",
+        "network:ja": "西日本ジェイアールバス",
+        "network:wikidata": "Q11628360",
+        "operator": "西日本ジェイアールバス",
+        "operator:en": "West Japan JR Bus",
+        "operator:ja": "西日本ジェイアールバス",
+        "operator:wikidata": "Q11628360",
+        "route": "bus"
+      }
+    },
+    {
       "displayName": "西条線",
       "id": "saijoline-687fde",
       "locationSet": {
@@ -27697,7 +28208,7 @@
       "tags": {
         "network": "龍運機場巴士 Long Win Bus",
         "network:en": "Long Win Bus",
-        "network:short": "LBW",
+        "network:short": "LWB",
         "network:wikidata": "Q6673423",
         "network:yue": "龍運機場巴士",
         "route": "bus"

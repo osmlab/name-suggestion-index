@@ -14,27 +14,54 @@ _Breaking changes, which may affect downstream projects, are marked with a_ ⚠�
 
 [#xxxxx]: https://github.com/osmlab/name-suggestion-index/issues/xxxxx
 -->
+
+# 9.0.YYYYMMDD
+##### 2026-Nov-21
+  * ⚠️  The package is now ESM-only. The CommonJS build (`dist/js/nsi.cjs`) has been removed. `require('name-suggestion-index')` still works, and loads the ES module, on Node 20.19+ or 22.12+.
+  * ⚠️  Files under `dist/js/` can no longer be imported by subpath (e.g. `name-suggestion-index/dist/js/nsi.iife.js`). Import the package itself instead. Loading these files from a CDN by URL still works, and files elsewhere under `dist/` (e.g. `dist/json/`) can still be imported.
+  * The published TypeScript types no longer import from `@openstreetmap/id-tagging-schema`. NSI now exports its own `Preset`, `Presets` and `RelationSchema` types, which mirror id-tagging-schema v7.
+  * `@types/geojson` and `@types/diacritics` are no longer installed as dependencies, since the published types don't use them.
+  * Internal: switched from ESLint to oxlint ([#13109]), upgraded to TypeScript 7 with stricter checks ([#13110]), and added publint and arethetypeswrong checks of the packed tarball.
+
+[#13109]: https://github.com/osmlab/name-suggestion-index/pull/13109
+[#13110]: https://github.com/osmlab/name-suggestion-index/pull/13110
+
+
+# 8.0.YYYYMMDD
+##### 2026-Jul-28
+  * ⚠️  Bump to [`openstreetmap/id-tagging-schema`](https://github.com/openstreetmap/id-tagging-schema) v7 — downstream consumers must upgrade simultaneously ([#12449])
+  * ⚠️  With the id-tagging-schema v7 release, our generated `nsi-id-presets.json` and `nsi-id-presets.min.json` files have grown too big.  Downstream consumers that need iD presets will need to generate them using the `buildIDPresets()` function. ([#12465])
+
+[#12449]: https://github.com/osmlab/name-suggestion-index/pull/12449
+[#12465]: https://github.com/osmlab/name-suggestion-index/pull/12465
+
+
 # 7.2.YYYYMMDD
+##### 2026-May-15
   * Replaced `xmlbuilder2` with `fast-xml-builder` for XML generation.
   * ⚠️  `buildJOSMPresets` now returns a serializer wrapper instead of an `XMLBuilder` instance
     * `buildJOSMPresets(data: NsiData, opts: BuildJOSMPresetsOptions): JOSMPresetsSerializer` - Generates JOSM presets XML
     * Call `result.serialize({ prettyPrint: true })` for pretty output, `result.serialize()` for minified output.
 
+
 # 7.1.YYYYMMDD
 ##### 2026-Apr-27
-* ⚠️  Bump to [`@rapideditor/location-conflation`](https://github.com/rapideditor/location-conflation) v3 — downstream consumers must upgrade simultaneously
+* ⚠️  Bump to [`@rapideditor/location-conflation`](https://github.com/rapideditor/location-conflation) v3 — downstream consumers must upgrade simultaneously ([#12119])
 * ⚠️ `Matcher.buildLocationIndex(data: NsiData, loco?: LocationConflation)` now expects a `LocationConflation` v3 instance.
   * Consumers who call `matcher.buildLocationIndex(data, loco)` should now pass in their own configured `LocationConflation` instance so indexing and lookups share the same cache
   * This eliminates the need for downstream apps (e.g. Rapid) to monkey-patch the matcher to use a shared `LocationConflation` cache!
   * Removed the `which-polygon` dependency — location lookups are now handled inside `LocationConflation` v3.
   * Note that the `loco` param is optional — if omitted, the `Matcher` can create its own local `LocationConflation` resolver.
-* New: Preset generating functions are now exported from `name-suggestion-index` as pure, in-memory functions
+* New: Preset generating functions are now exported from `name-suggestion-index` as pure, in-memory functions ([#12131])
   * `buildIDPresets(data: NsiData, opts: BuildIDPresetsOptions): BuildIDPresetsResult` - Generates iD presets JSON
   * `buildJOSMPresets(data: NsiData, opts: BuildJOSMPresetsOptions): XMLBuilder` - Generated JOSM presets XML
   * These accept NSI data, source iD presets, wikidata, dissolutions) as arguments — no file I/O, no console output, no input mutation
   * Suitable for downstream apps (e.g. Rapid) that fetch NSI data on-the-fly and want to generate presets in the browser
   * `dist.ts` now wraps these functions for the file-writing CLI behavior (we still provide the presets under `dist/presets/` as before)
 * New: Project now provides a complete set of TypeScript types to cover all data structures and file shapes.
+
+[#12119]: https://github.com/osmlab/name-suggestion-index/pull/12119
+[#12131]: https://github.com/osmlab/name-suggestion-index/pull/12131
 
 
 # 7.0.YYYYMMDD

@@ -15,6 +15,7 @@
         "^genedis - valt$",
         "^hypercharger$",
         "^jernbaneverket$",
+        "^ladenetz.de$",
         "^private?$",
         "polar",
         "rolec"
@@ -224,12 +225,11 @@
     },
     {
       "displayName": "Aldi (Aldi Süd group)",
-      "id": "aldi-141059",
+      "id": "aldi-e049e6",
       "issues": [10738],
       "locationSet": {
         "include": [
           "au",
-          "ch",
           "cn",
           "gb",
           "hu",
@@ -241,7 +241,6 @@
       "matchNames": [
         "aldi australia",
         "aldi süd",
-        "aldi suisse",
         "aldi uk",
         "aldi usa"
       ],
@@ -252,38 +251,13 @@
       }
     },
     {
-      "displayName": "Aldi Nord (Deutschland)",
-      "id": "aldi-de3fd8",
-      "issues": [10738],
-      "locationSet": {
-        "include": ["de"],
-        "exclude": ["aldi-sued.geojson"]
-      },
-      "matchNames": [
-        "aldi gmbh & co. kg",
-        "aldi nord"
-      ],
+      "displayName": "Aldi Suisse",
+      "id": "aldisuisse-086737",
+      "locationSet": {"include": ["ch"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "Aldi",
-        "operator:wikidata": "Q41171373"
-      }
-    },
-    {
-      "displayName": "Aldi Süd (Deutschland)",
-      "id": "aldi-fee10d",
-      "issues": [10738],
-      "locationSet": {
-        "include": ["aldi-sued.geojson"]
-      },
-      "matchNames": [
-        "aldi gmbh & co. kg",
-        "aldi süd"
-      ],
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "Aldi",
-        "operator:wikidata": "Q41171672"
+        "operator": "Aldi Suisse",
+        "operator:wikidata": "Q111030009"
       }
     },
     {
@@ -318,9 +292,25 @@
     },
     {
       "displayName": "Allego",
-      "id": "allego-17c03e",
+      "id": "allego-956632",
       "locationSet": {
-        "include": ["be", "de", "gb", "nl"]
+        "include": [
+          "at",
+          "be",
+          "de",
+          "dk",
+          "es",
+          "fi",
+          "fx",
+          "gb-eng",
+          "gb-sct",
+          "it",
+          "nl",
+          "pl",
+          "se",
+          "si"
+        ],
+        "exclude": ["gl"]
       },
       "matchNames": ["allego gmbh", "allegro"],
       "tags": {
@@ -434,7 +424,8 @@
       "locationSet": {"include": ["tr"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "Astor Enerji"
+        "operator": "Astor Enerji",
+        "operator:wikidata": "Q137204449"
       }
     },
     {
@@ -600,7 +591,8 @@
       "locationSet": {"include": ["dk"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "Base2Charge"
+        "operator": "Base2Charge",
+        "operator:wikidata": "Q130724030"
       }
     },
     {
@@ -969,16 +961,6 @@
       }
     },
     {
-      "displayName": "Cepsa",
-      "id": "cepsa-3948da",
-      "locationSet": {"include": ["es", "pt"]},
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "Cepsa",
-        "operator:wikidata": "Q608819"
-      }
-    },
-    {
       "displayName": "Charge Your Car",
       "id": "chargeyourcar-0793ce",
       "locationSet": {"include": ["gb"]},
@@ -1041,7 +1023,8 @@
       "locationSet": {"include": ["se"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "ChargeNode"
+        "operator": "ChargeNode",
+        "operator:wikidata": "Q137839314"
       }
     },
     {
@@ -1078,7 +1061,8 @@
       "locationSet": {"include": ["pt"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "Charging Together"
+        "operator": "Charging Together",
+        "operator:wikidata": "Q131983342"
       }
     },
     {
@@ -1093,8 +1077,14 @@
     },
     {
       "displayName": "City of Gold Coast",
-      "id": "cityofgoldcoast-bd4e91",
-      "locationSet": {"include": [[153.4, -28]]},
+      "id": "cityofgoldcoast-830192",
+      "locationSet": {
+        "include": ["au-qld.geojson"]
+      },
+      "matchNames": [
+        "gccc",
+        "gold coast city council"
+      ],
       "tags": {
         "amenity": "charging_station",
         "operator": "City of Gold Coast",
@@ -1474,6 +1464,8 @@
       "tags": {
         "amenity": "charging_station",
         "operator": "Dubai Electricity and Water Authority",
+        "operator:ar": "هيئة كهرباء ومياه دبي",
+        "operator:en": "Dubai Electricity and Water Authority",
         "operator:short": "DEWA",
         "operator:wikidata": "Q1262868"
       }
@@ -1650,6 +1642,18 @@
       }
     },
     {
+      "displayName": "EBERwerk",
+      "id": "eberwerk-259ab2",
+      "locationSet": {
+        "include": ["de-by.geojson"]
+      },
+      "tags": {
+        "amenity": "charging_station",
+        "operator": "EBERwerk",
+        "operator:wikidata": "Q140674140"
+      }
+    },
+    {
       "displayName": "eborn",
       "id": "eborn-170e94",
       "locationSet": {"include": ["fx"]},
@@ -1685,31 +1689,6 @@
       "tags": {
         "amenity": "charging_station",
         "operator": "EcoInside"
-      }
-    },
-    {
-      "displayName": "Econec",
-      "id": "econec-b23832",
-      "locationSet": {"include": ["sk"]},
-      "matchNames": [
-        "ebike box",
-        "ebike point",
-        "ebike port"
-      ],
-      "note": "ISO 3166-2 SK-KI, SK-PV",
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "Econec",
-        "operator:wikidata": "Q131407536"
-      }
-    },
-    {
-      "displayName": "econec.eu",
-      "id": "econeceu-c22d3a",
-      "locationSet": {"include": ["001"]},
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "econec.eu"
       }
     },
     {
@@ -2164,18 +2143,6 @@
       }
     },
     {
-      "displayName": "Endolla Barcelona",
-      "id": "endollabarcelona-f58b3e",
-      "locationSet": {
-        "include": ["es-b.geojson"]
-      },
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "Endolla Barcelona",
-        "operator:wikidata": "Q129811747"
-      }
-    },
-    {
       "displayName": "Eneco",
       "id": "eneco-35c01b",
       "locationSet": {
@@ -2245,6 +2212,7 @@
       "displayName": "Energie 360°",
       "id": "7977b1-086737",
       "locationSet": {"include": ["ch"]},
+      "note": "Charging offer folded into JOYA (JOYA Mobility AG) on 2026-10-01. Keep this entry while the on-site name is still Energie 360°. Energie 360° remains the parent company.",
       "tags": {
         "amenity": "charging_station",
         "operator": "Energie 360°",
@@ -2309,18 +2277,6 @@
         "amenity": "charging_station",
         "operator": "Energie Steiermark",
         "operator:wikidata": "Q1341214"
-      }
-    },
-    {
-      "displayName": "Energie Südbayern",
-      "id": "energiesudbayern-259ab2",
-      "locationSet": {
-        "include": ["de-by.geojson"]
-      },
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "Energie Südbayern",
-        "operator:wikidata": "Q1341223"
       }
     },
     {
@@ -2587,17 +2543,6 @@
       }
     },
     {
-      "displayName": "ESB Energy",
-      "id": "esbenergy-0793ce",
-      "locationSet": {"include": ["gb"]},
-      "matchNames": ["esb ev solutions"],
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "ESB Energy",
-        "operator:wikidata": "Q118261834"
-      }
-    },
-    {
       "displayName": "Esso",
       "id": "esso-c22d3a",
       "locationSet": {"include": ["001"]},
@@ -2783,6 +2728,16 @@
       }
     },
     {
+      "displayName": "EVN (България)",
+      "id": "evn-befeeb",
+      "locationSet": {"include": ["bg"]},
+      "tags": {
+        "amenity": "charging_station",
+        "operator": "EVN",
+        "operator:wikidata": "Q20498243"
+      }
+    },
+    {
       "displayName": "EVN (Северна Македонија)",
       "id": "evn-12d20d",
       "locationSet": {"include": ["mk"]},
@@ -2798,7 +2753,8 @@
       "locationSet": {"include": ["nl"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "EVnetNL"
+        "operator": "EVnetNL",
+        "operator:wikidata": "Q134727331"
       }
     },
     {
@@ -2817,7 +2773,8 @@
       "locationSet": {"include": ["gb"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "evolt"
+        "operator": "evolt",
+        "operator:wikidata": "Q137765305"
       }
     },
     {
@@ -3023,7 +2980,8 @@
       "locationSet": {"include": ["it"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "Free to X"
+        "operator": "Free to X",
+        "operator:wikidata": "Q132360687"
       }
     },
     {
@@ -3101,6 +3059,7 @@
       "tags": {
         "amenity": "charging_station",
         "operator": "Gemeente Utrecht",
+        "operator:type": "government",
         "operator:wikidata": "Q803"
       }
     },
@@ -3259,6 +3218,7 @@
       "displayName": "GOFAST",
       "id": "gofast-086737",
       "locationSet": {"include": ["ch"]},
+      "note": "Charging brand folded into JOYA (JOYA Mobility AG) on 2026-10-01. Keep this entry while the on-site name is still GOFAST.",
       "tags": {
         "amenity": "charging_station",
         "operator": "GOFAST",
@@ -3806,6 +3766,16 @@
       }
     },
     {
+      "displayName": "JOYA",
+      "id": "joya-086737",
+      "locationSet": {"include": ["ch"]},
+      "tags": {
+        "amenity": "charging_station",
+        "operator": "JOYA",
+        "operator:wikidata": "Q141712635"
+      }
+    },
+    {
       "displayName": "K-Lataus",
       "id": "klataus-e80d25",
       "locationSet": {"include": ["fi"]},
@@ -3916,21 +3886,13 @@
       }
     },
     {
-      "displayName": "ladenetz.de",
-      "id": "ladenetzde-1299a8",
-      "locationSet": {"include": ["de"]},
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "ladenetz.de"
-      }
-    },
-    {
       "displayName": "Ladeverbund+",
       "id": "ladeverbund-1299a8",
       "locationSet": {"include": ["de"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "Ladeverbund+"
+        "operator": "Ladeverbund+",
+        "operator:wikidata": "Q128304087"
       }
     },
     {
@@ -4144,7 +4106,8 @@
       "locationSet": {"include": ["fr"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "LUMI'IN"
+        "operator": "LUMI'IN",
+        "operator:wikidata": "Q131639361"
       }
     },
     {
@@ -4183,7 +4146,8 @@
       },
       "tags": {
         "amenity": "charging_station",
-        "operator": "Maingau"
+        "operator": "Maingau",
+        "operator:wikidata": "Q28811800"
       }
     },
     {
@@ -4417,10 +4381,21 @@
       }
     },
     {
+      "displayName": "Moeve",
+      "id": "moeve-3948da",
+      "locationSet": {"include": ["es", "pt"]},
+      "matchNames": ["cepsa"],
+      "tags": {
+        "amenity": "charging_station",
+        "operator": "Moeve",
+        "operator:wikidata": "Q608819"
+      }
+    },
+    {
       "displayName": "Monta",
-      "id": "monta-47be25",
+      "id": "monta-72a858",
       "locationSet": {
-        "include": ["de", "gb", "ie", "se"]
+        "include": ["de", "dk", "gb", "ie", "se"]
       },
       "tags": {
         "amenity": "charging_station",
@@ -4492,6 +4467,7 @@
       "displayName": "MOVE",
       "id": "move-086737",
       "locationSet": {"include": ["ch"]},
+      "note": "Charging brand folded into JOYA (JOYA Mobility AG) on 2026-10-01. Keep this entry while the on-site name is still MOVE.",
       "tags": {
         "amenity": "charging_station",
         "operator": "MOVE",
@@ -4721,16 +4697,6 @@
       }
     },
     {
-      "displayName": "OMV eMotion",
-      "id": "omv-c22d3a",
-      "locationSet": {"include": ["001"]},
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "OMV",
-        "operator:wikidata": "Q168238"
-      }
-    },
-    {
       "displayName": "OOO \"TOK BOR\"",
       "id": "oootokbor-5b32c5",
       "locationSet": {"include": ["uz"]},
@@ -4835,7 +4801,8 @@
       "locationSet": {"include": ["fx"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "Ouest Charge"
+        "operator": "Ouest Charge",
+        "operator:wikidata": "Q133444508"
       }
     },
     {
@@ -4940,8 +4907,18 @@
     },
     {
       "displayName": "Plenitude",
-      "id": "plenitude-2c5517",
-      "locationSet": {"include": ["it"]},
+      "id": "plenitude-78f1b4",
+      "locationSet": {
+        "include": [
+          "at",
+          "ch",
+          "de",
+          "es",
+          "fx",
+          "it"
+        ]
+      },
+      "matchNames": ["eni plenitude"],
       "tags": {
         "amenity": "charging_station",
         "operator": "Plenitude",
@@ -5623,7 +5600,8 @@
       "locationSet": {"include": ["tr"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "SHARZ"
+        "operator": "SHARZ",
+        "operator:wikidata": "Q135753785"
       }
     },
     {
@@ -7116,6 +7094,7 @@
       "displayName": "Swisscharge",
       "id": "swisscharge-086737",
       "locationSet": {"include": ["ch"]},
+      "note": "Charging brand folded into JOYA (JOYA Mobility AG) on 2026-10-01. Keep this entry while the on-site name is still Swisscharge.",
       "tags": {
         "amenity": "charging_station",
         "operator": "Swisscharge",
@@ -7307,24 +7286,6 @@
         "amenity": "charging_station",
         "operator": "Teplárny Brno",
         "operator:wikidata": "Q54980987"
-      }
-    },
-    {
-      "displayName": "TESLA France SARL",
-      "id": "teslafrancesarl-170e94",
-      "locationSet": {"include": ["fx"]},
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "TESLA France SARL"
-      }
-    },
-    {
-      "displayName": "Tesla Germany GmbH",
-      "id": "teslagermanygmbh-1299a8",
-      "locationSet": {"include": ["de"]},
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "Tesla Germany GmbH"
       }
     },
     {
@@ -7657,7 +7618,8 @@
       "locationSet": {"include": ["tr"]},
       "tags": {
         "amenity": "charging_station",
-        "operator": "VOLTRUN"
+        "operator": "VOLTRUN",
+        "operator:wikidata": "Q135753789"
       }
     },
     {
@@ -7976,25 +7938,6 @@
         "amenity": "charging_station",
         "operator": "Γαλαξίας",
         "operator:wikidata": "Q5518063"
-      }
-    },
-    {
-      "displayName": "ΔΕΗ",
-      "id": "788cf3-e68869",
-      "locationSet": {"include": ["gr"]},
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "ΔΕΗ",
-        "operator:wikidata": "Q326345"
-      }
-    },
-    {
-      "displayName": "ΔΕΗ blue",
-      "id": "3ef695-e68869",
-      "locationSet": {"include": ["gr"]},
-      "tags": {
-        "amenity": "charging_station",
-        "operator": "ΔΕΗ blue"
       }
     },
     {

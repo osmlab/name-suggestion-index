@@ -1,15 +1,16 @@
 import { $ } from 'bun';
 import LocationConflation from '@rapideditor/location-conflation';
-import XMLBuilder from 'fast-xml-builder';
 import stringify from 'json-stringify-pretty-compact';
 import { styleText } from 'node:util';
+import XMLBuilder from 'fast-xml-builder';
 
 import { fileTree } from '../lib/file_tree.ts';
 import { buildIDPresets } from '../lib/presets_id.ts';
 import { buildJOSMPresets } from '../lib/presets_josm.ts';
 
-import type { XmlBuilderOptions } from 'fast-xml-builder';
+import type { Presets } from '@openstreetmap/id-tagging-schema';
 import type { NsiCache, NsiData, NsiDissolved, NsiJSON, NsiPath, NsiWikidataJSON, TaginfoItem, TaginfoJSON } from '../lib/types.ts';
+import type { XmlBuilderOptions } from 'fast-xml-builder';
 
 const withLocale = new Intl.Collator('en-US').compare;  // specify 'en-US' for stable sorting
 
@@ -42,7 +43,7 @@ const wikidata = wikidataJSON.wikidata;
 
 // iD's presets which we will build on
 const presetsFile = './node_modules/@openstreetmap/id-tagging-schema/dist/presets.json';
-const presetsJSON = await Bun.file(presetsFile).json();
+const presetsJSON: Presets = await Bun.file(presetsFile).json();
 
 // We use LocationConflation for validating and processing the locationSets
 const _loco = new LocationConflation(featureCollectionJSON);
@@ -86,10 +87,9 @@ async function distAll() {
   // Write `nsi.json` as a single file containing everything by path
   // Reverse sort the paths, we want 'brands' to override 'operators'
   // see: https://github.com/osmlab/name-suggestion-index/issues/5693#issuecomment-2819259226
-  const sorted: NsiData = {};
-  Object.keys(_nsi.path).sort((a, b) => withLocale(b, a)).forEach(tkv => {
-    sorted[tkv] = _nsi.path[tkv];
-  });
+  const sorted: NsiData = Object.fromEntries(
+    Object.entries(_nsi.path).sort(([a], [b]) => withLocale(b, a))
+  );
 
   const output: NsiJSON = { nsi: sorted };
   await Bun.write('./dist/json/nsi.json', stringify(output, { maxLength: 800 }) + '\n');
@@ -131,7 +131,7 @@ async function updateVersion() {
  * Build iD editor presets from NSI data and write to `./dist/presets/nsi-id-presets.json`.
  * @see https://github.com/openstreetmap/id-tagging-schema
  */
-async function writeIDPresets() {
+function writeIDPresets() {
   const result = buildIDPresets(_nsi.path, {
     sourcePresets: presetsJSON,
     wikidata: wikidata,
@@ -144,9 +144,9 @@ async function writeIDPresets() {
       console.log(`* no iD source preset found for ${tkv}`);
     }
   }
-
-  const output = { presets: result.presets };
-  await Bun.write('./dist/presets/nsi-id-presets.json', stringify(output) + '\n');
+  // These files have grown too big - see NSI#12465
+  // const output = { presets: result.presets };
+  // await Bun.write('./dist/presets/nsi-id-presets.json', stringify(output) + '\n');
 }
 
 
@@ -214,7 +214,7 @@ async function buildTaginfo() {
     }
   }
 
-  taginfo.tags = Object.keys(tagPairs).sort(withLocale).map(kv => tagPairs[kv]);
+  taginfo.tags = Object.entries(tagPairs).sort(([a], [b]) => withLocale(a, b)).map(([, pair]) => pair);
   await Bun.write('./dist/json/taginfo.json', stringify(taginfo, { maxLength: 9999 }) + '\n');
 }
 

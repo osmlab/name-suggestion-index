@@ -45,9 +45,9 @@ ul {
 .hi { font-size: 20px; margin-right: 10px; }
 .dark .hi { filter: saturate(0); }
 .nav { margin-top: 10px; }
-.instructions { max-width: 1000px; margin-top: 20px; }
+.instructions { max-width: 1000px; margin: 20px 0; }
 pre { font-size: 12px; margin: 0; }
-.hide { display: none; }
+.hide { display: none !important; }
 
 code       { background: #eee; }
 .dark code { background: #444; }
@@ -269,11 +269,17 @@ input:focus {
 
 /* Overview Page */
 div.container {
-  margin-top: 20px;
-  columns: auto 275px;
+  column-width: 300px;
+  column-rule: 1px solid #ccc;
 }
 div.category {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  white-space: nowrap;
   padding: 2px 5px;
+  break-inside: avoid;
 }
 
 

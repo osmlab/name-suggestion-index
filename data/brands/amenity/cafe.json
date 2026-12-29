@@ -20,12 +20,12 @@
         "^((eiscaf[eé] )?(dolomiti|venezia)|kiosque( à)? caf[eé]|caf[eé] express)$",
         "^(bar )?(central|centrale|kafe|roma|sport)?$",
         "^(встреча|рандеву|жемчужина|виктория|бер[её]зка|лакомка|мечта|оазис|парус|сказка|зерно)$",
-        "^caf[eé] de(s)? (la )?(place|sports|gare|mairie|poste|paris)$",
+        "^caf[eé] d(e)?(u)?(s)? (la )?(place|sports|gare|mairie|poste|paris|centre)$",
         "^caffè centrale$",
         "^coffee (bean|break|corner|point)$",
         "^dolce vita$",
         "^lot 1$",
-        "^the coffee shop$",
+        "^the coffee( shop)?$",
         "^гурман$",
         "^домашняя кухня$",
         "^лагуна$",
@@ -147,14 +147,16 @@
         "cuisine": "coffee_shop",
         "drink:coffee": "yes",
         "drive_through": "only",
+        "name": "7 Brew",
         "takeaway": "yes"
       }
     },
     {
       "displayName": "7 Leaves Cafe",
-      "id": "7leavescafe-32992d",
+      "id": "7leavescafe-69c018",
       "locationSet": {
         "include": [
+          "us-az.geojson",
           "us-ca.geojson",
           "us-ga.geojson",
           "us-nv.geojson",
@@ -268,8 +270,10 @@
     },
     {
       "displayName": "Aida",
-      "id": "aida-42834c",
-      "locationSet": {"include": ["at"]},
+      "id": "aida-397d1b",
+      "locationSet": {
+        "include": ["at", "de", "sa"]
+      },
       "tags": {
         "amenity": "cafe",
         "brand": "Aida",
@@ -424,6 +428,26 @@
         "brand:wikidata": "Q786790",
         "cuisine": "sandwich",
         "name": "Autogrill"
+      "displayName": "Auntea Jenny",
+      "id": "aunteajenny-9d6a38",
+      "locationSet": {
+        "include": ["gb", "id", "my", "us"]
+      },
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Auntea Jenny",
+        "brand:en": "Auntea Jenny",
+        "brand:wikidata": "Q108165945",
+        "brand:zh": "沪上阿姨",
+        "brand:zh-Hans": "沪上阿姨",
+        "brand:zh-Hant": "滬上阿姨",
+        "cuisine": "bubble_tea",
+        "name": "Auntea Jenny",
+        "name:en": "Auntea Jenny",
+        "name:zh": "沪上阿姨",
+        "name:zh-Hans": "沪上阿姨",
+        "name:zh-Hant": "滬上阿姨",
+        "takeaway": "yes"
       }
     },
     {
@@ -557,9 +581,14 @@
     },
     {
       "displayName": "Better Buzz Coffee",
-      "id": "betterbuzzcoffee-19c2e6",
+      "id": "betterbuzzcoffee-dad2bd",
       "locationSet": {
-        "include": ["us-ca.geojson"]
+        "include": [
+          "us-az.geojson",
+          "us-ca.geojson",
+          "us-fl.geojson",
+          "us-nv.geojson"
+        ]
       },
       "tags": {
         "alt_name": "Better Buzz Coffee Roasters",
@@ -979,18 +1008,6 @@
       }
     },
     {
-      "displayName": "Café du Centre",
-      "id": "cafeducentre-1bfce4",
-      "locationSet": {"include": ["fx"]},
-      "tags": {
-        "amenity": "cafe",
-        "brand": "Café du Centre",
-        "cuisine": "coffee_shop",
-        "name": "Café du Centre",
-        "takeaway": "yes"
-      }
-    },
-    {
       "displayName": "Café du Monde",
       "id": "cafedumonde-63d1a0",
       "locationSet": {
@@ -1126,6 +1143,29 @@
       }
     },
     {
+      "displayName": "Caffe Bene",
+      "id": "caffebene-f30cc0",
+      "locationSet": {
+        "include": ["kr", "mn", "tw"]
+      },
+      "matchNames": [
+        "cafe bene",
+        "кафе бэнэ",
+        "咖啡伴"
+      ],
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Caffebene",
+        "brand:wikidata": "Q5017149",
+        "cuisine": "coffee_shop",
+        "name": "Caffe Bene",
+        "name:en": "Caffe Bene",
+        "name:ko": "카페베네",
+        "name:zh": "Caffe Bene咖啡伴",
+        "takeaway": "yes"
+      }
+    },
+    {
       "displayName": "Caffè Nero",
       "id": "caffenero-0d98f2",
       "locationSet": {
@@ -1206,26 +1246,6 @@
         "brand:wikidata": "Q3649598",
         "cuisine": "coffee_shop",
         "name": "Caffè Vergnano 1882",
-        "takeaway": "yes"
-      }
-    },
-    {
-      "displayName": "Caffebene咖啡伴",
-      "id": "caffebene-7d270d",
-      "locationSet": {"include": ["tw"]},
-      "matchNames": ["咖啡伴"],
-      "tags": {
-        "amenity": "cafe",
-        "brand": "Caffebene",
-        "brand:en": "Caffé Bene",
-        "brand:ko": "카페베네",
-        "brand:wikidata": "Q5017149",
-        "brand:zh": "Caffebene",
-        "cuisine": "coffee_shop",
-        "name": "Caffebene咖啡伴",
-        "name:en": "Caffé Bene",
-        "name:ko": "카페베네",
-        "name:zh": "Caffebene咖啡伴",
         "takeaway": "yes"
       }
     },
@@ -1327,9 +1347,14 @@
     },
     {
       "displayName": "Chagee",
-      "id": "chagee-c961b9",
+      "id": "chagee-5936ed",
       "locationSet": {
-        "include": ["my", "sg", "us-ca.geojson"]
+        "include": [
+          "my",
+          "ph",
+          "sg",
+          "us-ca.geojson"
+        ]
       },
       "tags": {
         "amenity": "cafe",
@@ -1431,6 +1456,19 @@
         "brand:wikidata": "Q119154445",
         "cuisine": "coffee_shop",
         "name": "ChaTraMue",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "displayName": "Cheirin Bão",
+      "id": "cheirinbao-1d07e0",
+      "locationSet": {"include": ["br"]},
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Cheirin Bão",
+        "brand:wikidata": "Q140672648",
+        "cuisine": "coffee_shop",
+        "name": "Cheirin Bão",
         "takeaway": "yes"
       }
     },
@@ -1622,6 +1660,19 @@
       }
     },
     {
+      "displayName": "Coffee House",
+      "id": "coffeehouse-a89223",
+      "locationSet": {"include": ["gb"]},
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Coffee House",
+        "brand:wikidata": "Q141791435",
+        "cuisine": "coffee_shop",
+        "name": "Coffee House",
+        "takeaway": "yes"
+      }
+    },
+    {
       "displayName": "Coffee House (Suomi)",
       "id": "coffeehouse-7a8d18",
       "locationSet": {"include": ["fi"]},
@@ -1636,8 +1687,23 @@
     },
     {
       "displayName": "Coffee Island",
-      "id": "coffeeisland-7939ef",
-      "locationSet": {"include": ["cy", "gr"]},
+      "id": "coffeeisland-cd80da",
+      "locationSet": {
+        "include": [
+          "ca",
+          "ch",
+          "cy",
+          "eg",
+          "es",
+          "fr",
+          "gb",
+          "gr",
+          "in",
+          "iq",
+          "jo",
+          "ro"
+        ]
+      },
       "tags": {
         "amenity": "cafe",
         "brand": "Coffee Island",
@@ -1679,6 +1745,19 @@
         "brand:wikidata": "Q55662627",
         "cuisine": "coffee_shop",
         "name": "Coffee Like",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "displayName": "Coffee Project",
+      "id": "coffeeproject-054740",
+      "locationSet": {"include": ["ph"]},
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Coffee Project",
+        "brand:wikidata": "Q142194734",
+        "cuisine": "coffee_shop",
+        "name": "Coffee Project",
         "takeaway": "yes"
       }
     },
@@ -1804,8 +1883,8 @@
       }
     },
     {
-      "displayName": "Columbus Café & Co",
-      "id": "columbuscafeandco-d3efe9",
+      "displayName": "Columbus Café",
+      "id": "columbuscafe-d3efe9",
       "locationSet": {
         "include": [
           "be",
@@ -1821,14 +1900,14 @@
         "colombus café",
         "colombus café & co",
         "columbus",
-        "columbus café"
+        "columbus café & co"
       ],
       "tags": {
         "amenity": "cafe",
-        "brand": "Columbus Café & Co",
+        "brand": "Columbus Café",
         "brand:wikidata": "Q2984582",
         "cuisine": "coffee_shop",
-        "name": "Columbus Café & Co",
+        "name": "Columbus Café",
         "takeaway": "yes"
       }
     },
@@ -2118,6 +2197,28 @@
       }
     },
     {
+      "displayName": "Enilive Café",
+      "id": "enilivecafe-aae1ce",
+      "locationSet": {
+        "include": [
+          "at",
+          "ch",
+          "de",
+          "es",
+          "fx",
+          "it"
+        ]
+      },
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Enilive",
+        "brand:wikidata": "Q125246327",
+        "cuisine": "coffee_shop",
+        "name": "Enilive Café",
+        "takeaway": "yes"
+      }
+    },
+    {
       "displayName": "Equatorial Coffee",
       "id": "equatorialcoffee-9d066f",
       "locationSet": {"include": ["za"]},
@@ -2286,6 +2387,19 @@
       }
     },
     {
+      "displayName": "Foam Coffee",
+      "id": "foamcoffee-054740",
+      "locationSet": {"include": ["ph"]},
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Foam Coffee",
+        "brand:wikidata": "Q141592639",
+        "cuisine": "coffee_shop",
+        "name": "Foam Coffee",
+        "takeaway": "yes"
+      }
+    },
+    {
       "displayName": "Fore Coffee",
       "id": "forecoffee-4ccab9",
       "locationSet": {"include": ["id"]},
@@ -2295,6 +2409,19 @@
         "brand:wikidata": "Q66424373",
         "cuisine": "coffee_shop",
         "name": "Fore Coffee",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "displayName": "Foxtail Coffee",
+      "id": "foxtailcoffee-243cad",
+      "locationSet": {"include": ["us"]},
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Foxtail Coffee",
+        "brand:wikidata": "Q142407876",
+        "cuisine": "coffee_shop",
+        "name": "Foxtail Coffee",
         "takeaway": "yes"
       }
     },
@@ -3002,6 +3129,20 @@
       }
     },
     {
+      "displayName": "Kenangan Coffee",
+      "id": "kenangancoffee-054740",
+      "locationSet": {"include": ["ph"]},
+      "preserveTags": ["^takeaway"],
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Kenangan Coffee",
+        "brand:wikidata": "Q97221992",
+        "cuisine": "coffee_shop",
+        "name": "Kenangan Coffee",
+        "takeaway": "yes"
+      }
+    },
+    {
       "displayName": "Kitanda",
       "id": "kitanda-243cad",
       "locationSet": {"include": ["us"]},
@@ -3293,20 +3434,6 @@
       }
     },
     {
-      "displayName": "Manolo Bakes",
-      "id": "manolobakes-4351d9",
-      "issues": [10326],
-      "locationSet": {"include": ["es"]},
-      "tags": {
-        "amenity": "cafe",
-        "brand": "Manolo Bakes",
-        "brand:wikidata": "Q131742432",
-        "cuisine": "coffee_shop",
-        "name": "Manolo Bakes",
-        "takeaway": "yes"
-      }
-    },
-    {
       "displayName": "Matcha Cafe Maiko",
       "id": "matchacafemaiko-005405",
       "locationSet": {
@@ -3323,11 +3450,11 @@
     },
     {
       "displayName": "Matto Espresso",
-      "id": "mattoespresso-df2cdd",
+      "id": "mattoespresso-dd391f",
       "locationSet": {
         "include": [
           "us-nj.geojson",
-          "us-ny-new_york_city.geojson"
+          "us-ny.geojson"
         ]
       },
       "tags": {
@@ -3783,25 +3910,6 @@
       }
     },
     {
-      "displayName": "Pastelería Artesanal Manolo",
-      "id": "pasteleriaartesanalmanolo-4351d9",
-      "issues": [10326],
-      "locationSet": {"include": ["es"]},
-      "matchNames": ["pastelería manolo"],
-      "tags": {
-        "amenity": "cafe",
-        "brand": "Pastelería Artesanal Manolo",
-        "brand:en": "Manolo Artisanal Pastry",
-        "brand:es": "Pastelería Artesanal Manolo",
-        "brand:wikidata": "Q131742395",
-        "cuisine": "coffee_shop",
-        "name": "Pastelería Artesanal Manolo",
-        "name:en": "Manolo Artisanal Pastry",
-        "name:es": "Pastelería Artesanal Manolo",
-        "takeaway": "yes"
-      }
-    },
-    {
       "displayName": "Patisserie Valerie",
       "id": "patisserievalerie-a89223",
       "locationSet": {"include": ["gb"]},
@@ -3929,8 +4037,10 @@
     },
     {
       "displayName": "Plato Coffee",
-      "id": "platocoffee-9d066f",
-      "locationSet": {"include": ["za"]},
+      "id": "platocoffee-6a5271",
+      "locationSet": {
+        "include": ["gb-eng", "za", "zw"]
+      },
       "tags": {
         "amenity": "cafe",
         "brand": "Plato Coffee",
@@ -4038,8 +4148,8 @@
     },
     {
       "displayName": "Real Fruit Bubble Tea",
-      "id": "realfruitbubbletea-aa8067",
-      "locationSet": {"include": ["ca"]},
+      "id": "realfruitbubbletea-6ea26d",
+      "locationSet": {"include": ["ca", "us"]},
       "tags": {
         "amenity": "cafe",
         "brand": "Real Fruit Bubble Tea",
@@ -4231,6 +4341,19 @@
       }
     },
     {
+      "displayName": "Serenitea",
+      "id": "serenitea-054740",
+      "locationSet": {"include": ["ph"]},
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Serenitea",
+        "brand:wikidata": "Q24884997",
+        "cuisine": "bubble_tea",
+        "name": "Serenitea",
+        "takeaway": "yes"
+      }
+    },
+    {
       "displayName": "Shakespeare Coffee & Bistro",
       "id": "shakespeare-fadeed",
       "locationSet": {"include": ["az", "tr"]},
@@ -4364,9 +4487,12 @@
     },
     {
       "displayName": "Stan's Donuts & Coffee",
-      "id": "stansdonutsandcoffee-f14bdc",
+      "id": "stansdonutsandcoffee-bac8d6",
       "locationSet": {
-        "include": ["us-il-cook_county.geojson"]
+        "include": [
+          "us-il.geojson",
+          "us-in.geojson"
+        ]
       },
       "tags": {
         "amenity": "cafe",
@@ -4544,6 +4670,19 @@
       }
     },
     {
+      "displayName": "Sunright Tea Studio",
+      "id": "sunrightteastudio-5ae24e",
+      "locationSet": {"include": ["mx", "us"]},
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Sunright Tea Studio",
+        "brand:wikidata": "Q140197755",
+        "cuisine": "bubble_tea",
+        "name": "Sunright Tea Studio",
+        "takeaway": "yes"
+      }
+    },
+    {
       "displayName": "Surf Coffee",
       "id": "surfcoffee-1c12ef",
       "locationSet": {"include": ["ru"]},
@@ -4620,12 +4759,14 @@
     },
     {
       "displayName": "Tatte Bakery & Cafe",
-      "id": "tattebakeryandcafe-092509",
+      "id": "tattebakeryandcafe-00c4ad",
       "locationSet": {
         "include": [
           "us-dc.geojson",
           "us-ma.geojson",
           "us-md.geojson",
+          "us-nj.geojson",
+          "us-ny.geojson",
           "us-va.geojson"
         ]
       },
@@ -4674,6 +4815,7 @@
       "tags": {
         "amenity": "cafe",
         "brand": "Teapresso Bar",
+        "brand:wikidata": "Q140383803",
         "cuisine": "tea;coffee_shop",
         "name": "Teapresso Bar",
         "takeaway": "yes"
@@ -4720,9 +4862,9 @@
     },
     {
       "displayName": "The Alley",
-      "id": "thealley-f1575c",
+      "id": "thealley-c6a8af",
       "locationSet": {
-        "include": ["hk", "mo", "us"]
+        "include": ["hk", "mo", "ph", "us"]
       },
       "tags": {
         "amenity": "cafe",
@@ -4769,27 +4911,45 @@
     },
     {
       "displayName": "The Coffee",
-      "id": "thecoffee-0a0956",
+      "id": "thecoffee-d1347f",
       "locationSet": {
         "include": [
           "ae",
           "am",
           "at",
           "au",
+          "be",
           "br",
           "ca",
           "cl",
           "co",
+          "cz",
           "es",
           "fr",
+          "ga",
+          "gb",
           "gt",
           "it",
+          "jp",
           "kr",
+          "kz",
+          "lb",
+          "lu",
+          "ma",
           "mx",
           "my",
+          "nl",
           "pe",
+          "ph",
+          "pl",
+          "pr",
           "pt",
-          "th"
+          "rs",
+          "sv",
+          "th",
+          "us",
+          "uz",
+          "ve"
         ]
       },
       "tags": {
@@ -5023,9 +5183,19 @@
     },
     {
       "displayName": "Toby's Estate",
-      "id": "tobysestate-5dc2d4",
+      "id": "tobysestate-033f21",
       "locationSet": {
-        "include": ["au", "id", "kw", "ph", "sg"]
+        "include": [
+          "ae",
+          "au",
+          "id",
+          "kw",
+          "ph",
+          "qa",
+          "sa",
+          "sg",
+          "us"
+        ]
       },
       "tags": {
         "amenity": "cafe",
@@ -5152,6 +5322,19 @@
       }
     },
     {
+      "displayName": "Tucano Coffee",
+      "id": "tucanocoffee-e1ef51",
+      "locationSet": {"include": ["001"]},
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Tucano Coffee",
+        "brand:wikidata": "Q141299641",
+        "cuisine": "coffee_shop",
+        "name": "Tucano Coffee",
+        "takeaway": "yes"
+      }
+    },
+    {
       "displayName": "Urban Baristas",
       "id": "urbanbaristas-eb3447",
       "locationSet": {
@@ -5251,9 +5434,10 @@
     },
     {
       "displayName": "WatchHouse",
-      "id": "watchhouse-289991",
+      "id": "watchhouse-138e70",
       "locationSet": {
         "include": [
+          "ae",
           "gb-eng",
           "us-ny-new_york_city.geojson"
         ]
@@ -5340,6 +5524,21 @@
         "brand:wikidata": "Q105051786",
         "cuisine": "waffle",
         "name": "WonderWaffel",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "displayName": "Wushiland Boba",
+      "id": "wushilandboba-eadda1",
+      "locationSet": {
+        "include": ["au", "ca", "my", "sg", "us"]
+      },
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Wushiland Boba",
+        "brand:wikidata": "Q106926258",
+        "cuisine": "bubble_tea",
+        "name": "Wushiland Boba",
         "takeaway": "yes"
       }
     },
@@ -6133,6 +6332,23 @@
       }
     },
     {
+      "displayName": "กาแฟพันธุ์ไทย",
+      "id": "punthaicoffee-b6dfae",
+      "locationSet": {"include": ["th"]},
+      "tags": {
+        "amenity": "cafe",
+        "brand": "กาแฟพันธุ์ไทย",
+        "brand:en": "Punthai Coffee",
+        "brand:th": "กาแฟพันธุ์ไทย",
+        "brand:wikidata": "Q140377250",
+        "cuisine": "coffee_shop",
+        "name": "กาแฟพันธุ์ไทย",
+        "name:en": "Punthai Coffee",
+        "name:th": "กาแฟพันธุ์ไทย",
+        "takeaway": "yes"
+      }
+    },
+    {
       "displayName": "คาเฟ่ อเมซอน",
       "id": "cafeamazon-b6dfae",
       "locationSet": {"include": ["th"]},
@@ -6358,23 +6574,6 @@
         "name": "카페드롭탑",
         "name:en": "Cafe Droptop",
         "name:ko": "카페드롭탑",
-        "takeaway": "yes"
-      }
-    },
-    {
-      "displayName": "카페베네",
-      "id": "caffebene-77c68b",
-      "locationSet": {"include": ["kr"]},
-      "tags": {
-        "amenity": "cafe",
-        "brand": "카페베네",
-        "brand:en": "Caffé Bene",
-        "brand:ko": "카페베네",
-        "brand:wikidata": "Q5017149",
-        "cuisine": "coffee_shop",
-        "name": "카페베네",
-        "name:en": "Caffé Bene",
-        "name:ko": "카페베네",
         "takeaway": "yes"
       }
     },
@@ -7419,19 +7618,16 @@
     },
     {
       "displayName": "库迪咖啡",
-      "id": "cotticoffee-823e31",
-      "locationSet": {
-        "include": ["cn"],
-        "exclude": ["hk", "mo"]
-      },
+      "id": "cotticoffee-e1ef51",
+      "locationSet": {"include": ["001"]},
       "tags": {
         "amenity": "cafe",
-        "brand": "库迪咖啡",
+        "brand": "Cotti Coffee 库迪咖啡",
         "brand:en": "Cotti Coffee",
         "brand:wikidata": "Q123370986",
         "brand:zh": "库迪咖啡",
         "cuisine": "coffee_shop",
-        "name": "库迪咖啡",
+        "name": "Cotti Coffee 库迪咖啡",
         "name:en": "Cotti Coffee",
         "name:zh": "库迪咖啡",
         "takeaway": "yes"
@@ -7876,6 +8072,30 @@
       }
     },
     {
+      "displayName": "皮爷咖啡",
+      "id": "peetscoffee-823e31",
+      "locationSet": {
+        "include": ["cn"],
+        "exclude": ["hk", "mo"]
+      },
+      "matchNames": [
+        "peets",
+        "peets coffee & tea"
+      ],
+      "tags": {
+        "amenity": "cafe",
+        "brand": "皮爷咖啡",
+        "brand:en": "Peet's Coffee",
+        "brand:wikidata": "Q1094101",
+        "brand:zh": "皮爷咖啡",
+        "cuisine": "coffee_shop",
+        "name": "皮爷咖啡",
+        "name:en": "Peet's Coffee",
+        "name:zh": "皮爷咖啡",
+        "takeaway": "yes"
+      }
+    },
+    {
       "displayName": "益禾堂",
       "id": "yhtang-3300f4",
       "locationSet": {"include": ["cn"]},
@@ -7889,6 +8109,23 @@
         "name": "益禾堂",
         "name:en": "YH.Tang",
         "name:zh": "益禾堂",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "displayName": "老盐季",
+      "id": "laoyanji-3300f4",
+      "locationSet": {"include": ["cn"]},
+      "tags": {
+        "amenity": "cafe",
+        "brand": "老盐季",
+        "brand:en": "Laoyanji",
+        "brand:wikidata": "Q143138525",
+        "brand:zh": "老盐季",
+        "cuisine": "juice",
+        "name": "老盐季",
+        "name:en": "Laoyanji",
+        "name:zh": "老盐季",
         "takeaway": "yes"
       }
     },

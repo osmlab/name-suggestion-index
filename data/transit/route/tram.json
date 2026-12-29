@@ -126,7 +126,6 @@
       "id": "compagniedestransportsstrasbourgeois-19418d",
       "locationSet": {"include": [[7.75, 48.58]]},
       "tags": {
-        "gtfs:feed": "FR-GES-CTS",
         "network": "Compagnie des Transports Strasbourgeois",
         "network:short": "CTS",
         "network:wikidata": "Q2990068",
@@ -240,6 +239,22 @@
       }
     },
     {
+      "displayName": "IDOL",
+      "id": "integrovanadopravalibereckehokraje-564e5b",
+      "locationSet": {
+        "include": ["cz-51.geojson"]
+      },
+      "tags": {
+        "network": "Integrovaná doprava Libereckého kraje",
+        "network:short": "IDOL",
+        "network:wikidata": "Q12021686",
+        "operator": "Dopravní podnik měst Liberce a Jablonce nad Nisou",
+        "operator:short": "DPMLJ",
+        "operator:wikidata": "Q1243534",
+        "route": "tram"
+      }
+    },
+    {
       "displayName": "IDPK",
       "id": "integrovanadopravaplzenskehokraje-520188",
       "locationSet": {
@@ -334,7 +349,8 @@
       "note": "ISO 3166-2 PL-12",
       "tags": {
         "network": "Komunikacja Miejska w Krakowie",
-        "network:wikidata": "Q1784404",
+        "network:short": "KMK",
+        "network:wikidata": "Q141244075",
         "operator": "MPK Kraków",
         "operator:wikidata": "Q11780297",
         "route": "tram"
@@ -493,13 +509,16 @@
       }
     },
     {
-      "displayName": "Münchner Verkehrs- und Tarifverbund",
-      "id": "munchnerverkehrsundtarifverbund-52e12a",
+      "displayName": "Münchner VerkehrsVerbund",
+      "id": "munchnerverkehrsverbund-52e12a",
       "locationSet": {
         "include": ["de-by.geojson"]
       },
+      "matchNames": [
+        "münchner verkehrs- und tarifverbund"
+      ],
       "tags": {
-        "network": "Münchner Verkehrs- und Tarifverbund",
+        "network": "Münchner VerkehrsVerbund",
         "network:guid": "DE-BY-MVV",
         "network:short": "MVV",
         "network:wikidata": "Q259000",
@@ -561,7 +580,7 @@
     },
     {
       "displayName": "ODIS",
-      "id": "odis-ad1f04",
+      "id": "integrovanydopravnisystemmoravskoslezskehokraje-ad1f04",
       "locationSet": {
         "include": [
           "cz-71.geojson",
@@ -570,8 +589,9 @@
         ]
       },
       "tags": {
-        "network": "ODIS",
-        "network:wikidata": "Q1741955",
+        "network": "Integrovaný dopravní systém Moravskoslezského kraje",
+        "network:short": "ODIS",
+        "network:wikidata": "Q12043044",
         "operator": "Dopravní podnik Ostrava",
         "operator:short": "DPO",
         "operator:wikidata": "Q11323689",
@@ -616,6 +636,9 @@
         "network": "Pražská integrovaná doprava",
         "network:short": "PID",
         "network:wikidata": "Q2108171",
+        "operator": "Dopravní podnik hl. m. Prahy",
+        "operator:short": "DPP",
+        "operator:wikidata": "Q381100",
         "route": "tram"
       }
     },
@@ -1007,17 +1030,6 @@
       "tags": {
         "network": "Unireso",
         "network:wikidata": "Q1312883",
-        "route": "tram"
-      }
-    },
-    {
-      "displayName": "Utrecht Binnen",
-      "id": "utrechtbinnen-50b0a0",
-      "locationSet": {"include": ["nl"]},
-      "matchNames": ["regio utrecht"],
-      "tags": {
-        "network": "Utrecht Binnen",
-        "network:wikidata": "Q116159424",
         "route": "tram"
       }
     },

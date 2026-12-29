@@ -9,9 +9,16 @@
         "^production manager$"
       ],
       "named": [
+        "^enercon gmbh$",
+        "^enercon$",
         "^entergy corporation and shell wind corporation$",
+        "^gamesa$",
+        "^ge wind$",
+        "^nordex$",
         "^private?$",
+        "^siemens gamesa$",
         "^une – sen$",
+        "^vestas$",
         "^xcel energy\\/iberdrola renewables$",
         "^xcel\\/sunedison$"
       ]
@@ -29,8 +36,11 @@
     },
     {
       "displayName": "ABO Wind",
-      "id": "abowind-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "abowind-4a4e4f",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["009"]
+      },
       "matchNames": ["abo wind ag"],
       "tags": {
         "operator": "ABO Wind",
@@ -57,13 +67,15 @@
       }
     },
     {
-      "displayName": "Acampo Arias, S.L.",
-      "id": "acampoariassl-4d4c0b",
+      "displayName": "Acampo Arias",
+      "id": "acampoarias-4d4c0b",
       "locationSet": {
         "include": ["es-z.geojson"]
       },
+      "matchNames": ["acampo arias, s.l."],
       "tags": {
-        "operator": "Acampo Arias, S.L.",
+        "operator": "Acampo Arias",
+        "operator:wikidata": "Q141543599",
         "power": "generator"
       }
     },
@@ -138,10 +150,10 @@
     },
     {
       "displayName": "AES Corporation",
-      "id": "aescorporation-f7f223",
+      "id": "aescorporation-6de528",
       "locationSet": {
         "include": ["001"],
-        "exclude": ["ar", "cl"]
+        "exclude": ["ar", "cl", "nz"]
       },
       "tags": {
         "operator": "AES Corporation",
@@ -231,8 +243,11 @@
     },
     {
       "displayName": "Akuo",
-      "id": "akuo-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "akuo-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "matchNames": ["akuo energy"],
       "tags": {
         "operator": "Akuo",
@@ -296,7 +311,6 @@
       "matchNames": [
         "aldi australia",
         "aldi süd",
-        "aldi suisse",
         "aldi uk",
         "aldi usa"
       ],
@@ -335,6 +349,16 @@
       "tags": {
         "operator": "Aldi Süd",
         "operator:wikidata": "Q41171672",
+        "power": "generator"
+      }
+    },
+    {
+      "displayName": "Aldi Suisse",
+      "id": "aldisuisse-b18b84",
+      "locationSet": {"include": ["ch"]},
+      "tags": {
+        "operator": "Aldi Suisse",
+        "operator:wikidata": "Q111030009",
         "power": "generator"
       }
     },
@@ -558,13 +582,14 @@
       }
     },
     {
-      "displayName": "APB - PLZEŇ a.s.",
-      "id": "apbplzenas-392d17",
+      "displayName": "APB - Plzeň",
+      "id": "apbplzen-392d17",
       "locationSet": {
         "include": ["cz-41.geojson"]
       },
+      "matchNames": ["apb - plzen a.s."],
       "tags": {
-        "operator": "APB - PLZEŇ a.s.",
+        "operator": "APB - Plzeň",
         "operator:wikidata": "Q67805339",
         "power": "generator"
       }
@@ -2000,16 +2025,6 @@
       }
     },
     {
-      "displayName": "DeWind",
-      "id": "dewind-19ecba",
-      "locationSet": {"include": ["us"]},
-      "tags": {
-        "operator": "DeWind",
-        "operator:wikidata": "Q5244167",
-        "power": "generator"
-      }
-    },
-    {
       "displayName": "Dezentrale Energie Anlagen Beteiligungs- und Verwaltungsgesellschaft mbH",
       "id": "dezentraleenergieanlagenbeteiligungsundverwaltungsgesellschaftmbh-b8ae25",
       "locationSet": {"include": ["de"]},
@@ -2029,8 +2044,11 @@
     },
     {
       "displayName": "Digital Realty",
-      "id": "digitalrealty-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "digitalrealty-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "tags": {
         "operator": "Digital Realty",
         "operator:wikidata": "Q5275969",
@@ -2154,6 +2172,8 @@
       "locationSet": {"include": ["ae"]},
       "tags": {
         "operator": "Dubai Electricity and Water Authority",
+        "operator:ar": "هيئة كهرباء ومياه دبي",
+        "operator:en": "Dubai Electricity and Water Authority",
         "operator:short": "DEWA",
         "operator:wikidata": "Q1262868",
         "power": "generator"
@@ -2207,8 +2227,11 @@
     },
     {
       "displayName": "E.ON",
-      "id": "eon-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "eon-4a4e4f",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["009"]
+      },
       "tags": {
         "operator": "E.ON",
         "operator:wikidata": "Q270223",
@@ -2217,8 +2240,11 @@
     },
     {
       "displayName": "E.ON Climate and Renewables",
-      "id": "eonclimateandrenewables-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "eonclimateandrenewables-4a4e4f",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["009"]
+      },
       "matchNames": [
         "e.on climate renewables",
         "e.on climate renewables - pico gallo",
@@ -2353,10 +2379,10 @@
     },
     {
       "displayName": "EDF Renewables",
-      "id": "edfrenewables-f15854",
+      "id": "edfrenewables-0557f9",
       "locationSet": {
         "include": ["001"],
-        "exclude": ["ca", "ie"]
+        "exclude": ["ca", "ie", "nz"]
       },
       "matchNames": [
         "edf energy renewables",
@@ -2391,8 +2417,11 @@
     },
     {
       "displayName": "EdgeConneX",
-      "id": "edgeconnex-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "edgeconnex-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "tags": {
         "operator": "EdgeConneX",
         "operator:wikidata": "Q115477226",
@@ -2420,8 +2449,11 @@
     },
     {
       "displayName": "EDP",
-      "id": "edp-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "edp-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "tags": {
         "operator": "EDP",
         "operator:wikidata": "Q1341222",
@@ -2459,10 +2491,10 @@
     },
     {
       "displayName": "EDP Renováveis",
-      "id": "edprenovaveis-ecaffb",
+      "id": "edprenovaveis-2736eb",
       "locationSet": {
         "include": ["001"],
-        "exclude": ["es", "mx", "us"]
+        "exclude": ["es", "mx", "nz", "us"]
       },
       "tags": {
         "operator": "EDP Renováveis",
@@ -2554,8 +2586,11 @@
     },
     {
       "displayName": "Électricité de France",
-      "id": "electricitedefrance-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "electricitedefrance-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "tags": {
         "operator": "Électricité de France",
         "operator:short": "EDF",
@@ -2800,10 +2835,10 @@
     },
     {
       "displayName": "Enel Green Power",
-      "id": "enelgreenpower-885195",
+      "id": "enelgreenpower-9a4a95",
       "locationSet": {
         "include": ["001"],
-        "exclude": ["ca"]
+        "exclude": ["ca", "nz"]
       },
       "matchNames": [
         "enel green power españa sl"
@@ -2842,17 +2877,6 @@
       },
       "tags": {
         "operator": "Enerco Energy",
-        "power": "generator"
-      }
-    },
-    {
-      "displayName": "Enercon",
-      "id": "enercon-b8ae25",
-      "locationSet": {"include": ["de"]},
-      "matchNames": ["enercon gmbh"],
-      "tags": {
-        "operator": "Enercon",
-        "operator:wikidata": "Q508839",
         "power": "generator"
       }
     },
@@ -3414,8 +3438,11 @@
     },
     {
       "displayName": "Equinor",
-      "id": "equinor-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "equinor-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "matchNames": ["equinor asa", "statoil"],
       "tags": {
         "operator": "Equinor",
@@ -3499,8 +3526,11 @@
     },
     {
       "displayName": "Eurus Energy",
-      "id": "eurusenergy-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "eurusenergy-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "tags": {
         "operator": "Eurus Energy",
         "operator:wikidata": "Q5413922",
@@ -3843,8 +3873,10 @@
       "locationSet": {
         "include": ["es-z.geojson"]
       },
+      "matchNames": ["forestalia renovables sl"],
       "tags": {
         "operator": "Forestalia",
+        "operator:wikidata": "Q133854360",
         "power": "generator"
       }
     },
@@ -3869,10 +3901,10 @@
     },
     {
       "displayName": "Fortum",
-      "id": "fortum-cf9247",
+      "id": "fortum-d12dbd",
       "locationSet": {
         "include": ["001"],
-        "exclude": ["cn"]
+        "exclude": ["009", "cn"]
       },
       "tags": {
         "operator": "Fortum",
@@ -4055,17 +4087,6 @@
       "locationSet": {"include": ["de"]},
       "tags": {
         "operator": "GE Green Energy",
-        "power": "generator"
-      }
-    },
-    {
-      "displayName": "GE Wind",
-      "id": "gewind-19ecba",
-      "locationSet": {"include": ["us"]},
-      "matchNames": ["ge wind energy"],
-      "tags": {
-        "operator": "GE Wind",
-        "operator:wikidata": "Q634056",
         "power": "generator"
       }
     },
@@ -4279,17 +4300,6 @@
       "tags": {
         "operator": "Golden Spread Electric Cooperative",
         "operator:wikidata": "Q115691491",
-        "power": "generator"
-      }
-    },
-    {
-      "displayName": "Goldwind",
-      "id": "goldwind-19ecba",
-      "locationSet": {"include": ["us"]},
-      "matchNames": ["goldwind usa nwe"],
-      "tags": {
-        "operator": "Goldwind",
-        "operator:wikidata": "Q1090900",
         "power": "generator"
       }
     },
@@ -4700,8 +4710,11 @@
     },
     {
       "displayName": "Iberdrola",
-      "id": "iberdrola-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "iberdrola-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "matchNames": [
         "iberdrola renovables",
         "iberdrola renovables de aragón s.a.",
@@ -5787,8 +5800,11 @@
     },
     {
       "displayName": "Mainstream Renewable Power",
-      "id": "mainstreamrenewablepower-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "mainstreamrenewablepower-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "tags": {
         "operator": "Mainstream Renewable Power",
         "operator:wikidata": "Q6736765",
@@ -6232,8 +6248,11 @@
     },
     {
       "displayName": "Nextbike",
-      "id": "nextbike-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "nextbike-7da55f",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["au"]
+      },
       "tags": {
         "operator": "Nextbike",
         "operator:wikidata": "Q2351279",
@@ -6291,16 +6310,6 @@
       "locationSet": {"include": ["nl"]},
       "tags": {
         "operator": "NOP Agrowind",
-        "power": "generator"
-      }
-    },
-    {
-      "displayName": "Nordex",
-      "id": "nordex-74685d",
-      "locationSet": {"include": ["001"]},
-      "tags": {
-        "operator": "Nordex",
-        "operator:wikidata": "Q571700",
         "power": "generator"
       }
     },
@@ -7509,10 +7518,10 @@
     },
     {
       "displayName": "RWE Renewables",
-      "id": "rwerenewables-80815a",
+      "id": "rwerenewables-4fb778",
       "locationSet": {
         "include": ["001"],
-        "exclude": ["pl", "se"]
+        "exclude": ["nz", "pl", "se"]
       },
       "matchNames": ["rwe renewables gmbh"],
       "tags": {
@@ -7841,17 +7850,6 @@
       "locationSet": {"include": ["fx"]},
       "tags": {
         "operator": "SIEL",
-        "power": "generator"
-      }
-    },
-    {
-      "displayName": "Siemens Gamesa",
-      "id": "siemensgamesa-8b20a8",
-      "locationSet": {"include": ["es", "fx"]},
-      "matchNames": ["gamesa"],
-      "tags": {
-        "operator": "Siemens Gamesa",
-        "operator:wikidata": "Q1493131",
         "power": "generator"
       }
     },
@@ -8806,8 +8804,9 @@
     },
     {
       "displayName": "Tesla",
-      "id": "tesla-7b0614",
-      "locationSet": {"include": ["nz"]},
+      "id": "tesla-74685d",
+      "locationSet": {"include": ["001"]},
+      "matchNames": ["tesla inc", "tesla motors"],
       "tags": {
         "operator": "Tesla",
         "operator:wikidata": "Q478214",
@@ -8914,8 +8913,11 @@
     },
     {
       "displayName": "TotalEnergies renouvelables",
-      "id": "totalenergiesrenouvelables-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "totalenergiesrenouvelables-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "matchNames": [
         "quadran",
         "quadran énergies libres"
@@ -8928,8 +8930,11 @@
     },
     {
       "displayName": "TransAlta",
-      "id": "transalta-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "transalta-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "tags": {
         "operator": "TransAlta",
         "operator:wikidata": "Q2448801",
@@ -9443,16 +9448,6 @@
       }
     },
     {
-      "displayName": "Vestas",
-      "id": "vestas-74685d",
-      "locationSet": {"include": ["001"]},
-      "tags": {
-        "operator": "Vestas",
-        "operator:wikidata": "Q868259",
-        "power": "generator"
-      }
-    },
-    {
       "displayName": "Viesgo Renovables, S.L.U.",
       "id": "viesgorenovablesslu-4d4c0b",
       "locationSet": {
@@ -9539,8 +9534,11 @@
     },
     {
       "displayName": "Volkswagen",
-      "id": "volkswagen-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "volkswagen-4a4e4f",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["009"]
+      },
       "tags": {
         "operator": "Volkswagen",
         "operator:wikidata": "Q156578",
@@ -9549,10 +9547,10 @@
     },
     {
       "displayName": "Volkswind",
-      "id": "volkswind-94ca4b",
+      "id": "volkswind-72630a",
       "locationSet": {
         "include": ["001"],
-        "exclude": ["fx"]
+        "exclude": ["009", "fx"]
       },
       "tags": {
         "operator": "Volkswind",
@@ -10110,8 +10108,11 @@
     },
     {
       "displayName": "WPD",
-      "id": "wpd-74685d",
-      "locationSet": {"include": ["001"]},
+      "id": "wpd-aa474d",
+      "locationSet": {
+        "include": ["001"],
+        "exclude": ["nz"]
+      },
       "matchNames": ["wpd ag"],
       "tags": {
         "operator": "WPD",

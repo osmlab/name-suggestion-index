@@ -146,6 +146,17 @@
       }
     },
     {
+      "displayName": "Bob Box",
+      "id": "bobbox-6115c3",
+      "locationSet": {"include": ["za"]},
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "Bob Box",
+        "brand:wikidata": "Q141276676",
+        "name": "Bob Box"
+      }
+    },
+    {
       "displayName": "Box Now (Hrvatska)",
       "id": "boxnow-30ebd7",
       "locationSet": {"include": ["hr"]},
@@ -246,17 +257,6 @@
       }
     },
     {
-      "displayName": "Deutsche Post",
-      "id": "deutschepost-83cc4d",
-      "locationSet": {"include": ["de"]},
-      "matchNames": ["deutsche post ag"],
-      "tags": {
-        "amenity": "parcel_locker",
-        "brand": "Deutsche Post",
-        "brand:wikidata": "Q157645"
-      }
-    },
-    {
       "displayName": "DExpress",
       "id": "dexpress-a2bd5c",
       "locationSet": {"include": ["rs"]},
@@ -265,6 +265,17 @@
         "amenity": "parcel_locker",
         "brand": "DExpress",
         "name": "DExpress"
+      }
+    },
+    {
+      "displayName": "DHL",
+      "id": "dhl-476b76",
+      "locationSet": {"include": ["nl"]},
+      "matchNames": ["dhl pakketautomaat"],
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "DHL",
+        "brand:wikidata": "Q489815"
       }
     },
     {
@@ -292,44 +303,48 @@
       "displayName": "DHL Packstation",
       "id": "dhlpackstation-83cc4d",
       "locationSet": {"include": ["de"]},
-      "matchNames": ["packstation"],
+      "matchNames": [
+        "deutsche post packstation",
+        "packstation"
+      ],
       "tags": {
         "amenity": "parcel_locker",
         "brand": "DHL Packstation",
-        "brand:wikidata": "Q1766703"
+        "brand:wikidata": "Q1766703",
+        "operator": "DHL",
+        "operator:wikidata": "Q489815"
       }
     },
     {
       "displayName": "DHL Paketbox",
       "id": "dhlpaketbox-83cc4d",
       "locationSet": {"include": ["de"]},
+      "matchNames": [
+        "deutsche post paketbox",
+        "paketbox"
+      ],
       "tags": {
         "amenity": "parcel_locker",
-        "brand": "Paketbox",
+        "brand": "DHL Paketbox",
         "brand:wikidata": "Q2046604",
-        "name": "DHL Paketbox"
-      }
-    },
-    {
-      "displayName": "DHL Pakketautomaat",
-      "id": "dhlpakketautomaat-476b76",
-      "locationSet": {"include": ["nl"]},
-      "tags": {
-        "amenity": "parcel_locker",
-        "brand": "DHL",
-        "brand:wikidata": "Q132858576",
-        "name": "DHL Pakketautomaat"
+        "operator": "DHL",
+        "operator:wikidata": "Q489815"
       }
     },
     {
       "displayName": "DHL Poststation",
       "id": "dhlpoststation-83cc4d",
       "locationSet": {"include": ["de"]},
-      "matchNames": ["poststation"],
+      "matchNames": [
+        "deutsche post poststation",
+        "poststation"
+      ],
       "tags": {
         "amenity": "parcel_locker",
         "brand": "DHL Poststation",
-        "brand:wikidata": "Q123120984"
+        "brand:wikidata": "Q123120984",
+        "operator": "DHL",
+        "operator:wikidata": "Q489815"
       }
     },
     {
@@ -587,6 +602,28 @@
       }
     },
     {
+      "displayName": "IKEA Pick-up lockers",
+      "id": "ikea-be2881",
+      "locationSet": {
+        "include": ["au", "be", "gb", "nz"]
+      },
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "IKEA",
+        "brand:wikidata": "Q54078"
+      }
+    },
+    {
+      "displayName": "Inboxx",
+      "id": "inboxx-83cc4d",
+      "locationSet": {"include": ["de"]},
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "Inboxx",
+        "brand:wikidata": "Q141392107"
+      }
+    },
+    {
       "displayName": "InPost",
       "id": "inpost-6b37ec",
       "locationSet": {
@@ -649,6 +686,16 @@
       }
     },
     {
+      "displayName": "Kargopark",
+      "id": "kargopark-391183",
+      "locationSet": {"include": ["tr"]},
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "Kargopark",
+        "brand:wikidata": "Q141618371"
+      }
+    },
+    {
       "displayName": "Latvijas Pasts",
       "id": "latvijaspasts-e45cee",
       "locationSet": {"include": ["lv"]},
@@ -680,6 +727,18 @@
       "tags": {
         "amenity": "parcel_locker",
         "brand": "LockerPost"
+      }
+    },
+    {
+      "displayName": "Locky",
+      "id": "locky-eaeb86",
+      "locationSet": {"include": ["pt"]},
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "Locky",
+        "brand:wikidata": "Q127548459",
+        "operator": "CTT",
+        "operator:wikidata": "Q1024518"
       }
     },
     {
@@ -776,14 +835,15 @@
       }
     },
     {
-      "displayName": "Nova Poshta",
-      "id": "novaposhta-abee27",
+      "displayName": "Nova Post",
+      "id": "novapost-abee27",
       "locationSet": {"include": ["md"]},
+      "matchNames": ["nova poshta"],
       "tags": {
         "amenity": "parcel_locker",
-        "brand": "Nova Poshta",
+        "brand": "Nova Post",
         "brand:wikidata": "Q97191085",
-        "name": "Nova Poshta"
+        "name": "Nova Post"
       }
     },
     {
@@ -851,6 +911,18 @@
         "brand:wikidata": "Q137765791",
         "operator": "Overseas Express",
         "operator:wikidata": "Q115972775"
+      }
+    },
+    {
+      "displayName": "OX Point",
+      "id": "oxpoint-48c9bb",
+      "locationSet": {"include": ["cz"]},
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "OX Point",
+        "brand:wikidata": "Q116894862",
+        "operator": "OX Point",
+        "operator:wikidata": "Q116894862"
       }
     },
     {
@@ -922,7 +994,10 @@
       "tags": {
         "amenity": "parcel_locker",
         "brand": "Penguin Box",
-        "brand:wikidata": "Q120022128"
+        "brand:wikidata": "Q120022128",
+        "name": "Penguin Box",
+        "operator": "Penguin Box",
+        "operator:wikidata": "Q120022128"
       }
     },
     {
@@ -1040,16 +1115,14 @@
       }
     },
     {
-      "displayName": "PostNL Pakketautomaat",
-      "id": "postnlpakketautomaat-476b76",
+      "displayName": "PostNL",
+      "id": "postnl-476b76",
       "locationSet": {"include": ["nl"]},
+      "matchNames": ["postnl pakketautomaat"],
       "tags": {
         "amenity": "parcel_locker",
         "brand": "PostNL",
-        "brand:wikidata": "Q5921598",
-        "name": "PostNL Pakketautomaat",
-        "operator": "PostNL",
-        "operator:wikidata": "Q5921598"
+        "brand:wikidata": "Q5921598"
       }
     },
     {
@@ -1088,6 +1161,26 @@
         "name": "PS Paketomat",
         "operator": "Pošta Slovenije",
         "operator:wikidata": "Q6522631"
+      }
+    },
+    {
+      "displayName": "Ptt Kargomat",
+      "id": "pttkargomat-391183",
+      "locationSet": {"include": ["tr"]},
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "Ptt Kargomat",
+        "brand:wikidata": "Q141618126"
+      }
+    },
+    {
+      "displayName": "PUDO Türkiye",
+      "id": "pudo-391183",
+      "locationSet": {"include": ["tr"]},
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "PUDO",
+        "brand:wikidata": "Q131450632"
       }
     },
     {
@@ -1140,6 +1233,21 @@
         "brand": "Rozetka",
         "brand:wikidata": "Q12072279",
         "name": "Rozetka"
+      }
+    },
+    {
+      "displayName": "Shift Collect",
+      "id": "shiftcollect-ad77d0",
+      "locationSet": {"include": ["gb"]},
+      "matchNames": [
+        "shift lockers",
+        "shift platform"
+      ],
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "Shift Collect",
+        "brand:wikidata": "Q142534580",
+        "name": "Shift Collect"
       }
     },
     {
@@ -1216,6 +1324,17 @@
       }
     },
     {
+      "displayName": "Trendyol Kargo Otomatı",
+      "id": "trendyolkargootomati-391183",
+      "locationSet": {"include": ["tr"]},
+      "matchNames": ["trendyol gel al"],
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "Trendyol Kargo Otomatı",
+        "brand:wikidata": "Q141618322"
+      }
+    },
+    {
       "displayName": "Venipak",
       "id": "venipak-b4a3f3",
       "locationSet": {
@@ -1247,6 +1366,17 @@
         "brand": "Yeep",
         "brand:wikidata": "Q123421114",
         "name": "Yeep"
+      }
+    },
+    {
+      "displayName": "YK Plus",
+      "id": "ykplus-391183",
+      "locationSet": {"include": ["tr"]},
+      "matchNames": ["yurtiçi kargo plus"],
+      "tags": {
+        "amenity": "parcel_locker",
+        "brand": "YK Plus",
+        "brand:wikidata": "Q141619256"
       }
     },
     {
@@ -1310,6 +1440,7 @@
       "locationSet": {"include": ["ua"]},
       "matchNames": [
         "epicentr k",
+        "epitzentr",
         "epizentr",
         "епіцентр"
       ],
