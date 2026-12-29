@@ -215,11 +215,6 @@ function buildFields(nsiTags: OsmTags, t: string, preset: Preset & { originalFie
 
   if (!preserveTags.some(s => s === '^name')) return fields;
 
-  // The 'name' field is enforced if:
-  // 1. 'name' is present in the NSI preset
-  // 2. The corresponding "preserveTags" value is present
-  // See https://github.com/openstreetmap/iD/issues/12893
-
   const includeName = nsiTags.name || fields.includes('name');
 
   if (t === 'brands') {
