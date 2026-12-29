@@ -340,8 +340,9 @@ relation['${k}'='${v}']${filter}
     });
 
     /* Add an <hr/> line break only if additional information will be displayed. */
-    if (item.matchNames || item.matchTags || item.note || item.preserveTags || item.issues || item.fromTemplate)
+    if (item.matchNames || item.matchTags || item.note || item.preserveTags || item.issues || item.fromTemplate) {
       result += '<hr/>';
+    }
 
     /* Are the items being drawn from a template? 'item.fromTemplate' is set to true in nsi.json if templated. */
     if (item.fromTemplate) {
