@@ -19,7 +19,7 @@ const sourcePresets = {
     icon: 'maki-post',
     geometry: ['point', 'area'],
     tags: { amenity: 'post_office' },
-    fields: ['c', 'd'],
+    fields: ['name', 'c', 'd'],
   },
   'amenity/fast_food': {
     name: 'Fast Food',
@@ -557,7 +557,7 @@ describe('buildJOSMPresets', () => {
           tags: { amenity: 'post_office' },
           // @ts-expect-error -- this is intentionally wrong, to mimic what iD an RapiD do
           fields: () => { throw new Error('this function should not be claled by NSI'); },
-          originalFields: ['e', 'f'],
+          originalFields: ['name', 'e', 'f'],
           // @ts-expect-error -- same as above
           moreFields: () => { throw new Error('this function should not be called by NSI'); },
           originalMoreFields: ['operator', 'g'],
