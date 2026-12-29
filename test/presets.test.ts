@@ -27,6 +27,13 @@ const sourcePresets = {
     geometry: ['point', 'area'],
     tags: { amenity: 'fast_food' },
     fields: ['e', 'f'],
+  },
+  'amenity/parcel_locker': {
+    name: 'Parcel Locker',
+    icon: 'temaki-vending_lockers',
+    geometry: ['point', 'vertex', 'area'],
+    tags: { amenity: 'parcel_locker' },
+    fields: ['g', 'h'],
   }
 } satisfies Presets;
 
@@ -319,7 +326,7 @@ describe('buildIDPresets', () => {
     assert.ok(result.presets['route/ferry/ferryco-333333']);
   });
 
-  it('adds name+brand fields when brands preserve the ^name tag', () => {
+  it('adds brand field when brands preserve the ^name tag', () => {
     const preserved = {
       'brands/amenity/post_office': {
         properties: { path: 'brands/amenity/post_office', exclude: {}, preserveTags: ['^name'] },
@@ -338,7 +345,7 @@ describe('buildIDPresets', () => {
     assert.deepEqual(preset.preserveTags, ['^name']);
   });
 
-  it('adds name+operator fields when operators preserve the ^name tag (item-level)', () => {
+  it('adds operator field when operators preserve the ^name tag (item-level)', () => {
     const preserved = {
       'operators/amenity/post_office': {
         properties: { path: 'operators/amenity/post_office', exclude: {} },
@@ -355,6 +362,25 @@ describe('buildIDPresets', () => {
     const preset = result.presets['amenity/post_office/localop-555555'];
     assert.ok(preset);
     assert.deepEqual(preset.fields, ['name', 'operator', 'c', 'd']);
+  });
+
+  it('adds name+brand fields when brands preserve the ^name tag (item-level) and contains name field', () => {
+    const preserved = {
+      'brands/amenity/parcel_locker': {
+        properties: { path: 'operators/amenity/parcel_locker', exclude: {} },
+        items: [{
+          id: 'locallock-777777',
+          displayName: 'Local Op',
+          locationSet: { include: ['001'] },
+          preserveTags: ['^name'],
+          tags: { amenity: 'parcel_locker', brand: 'Local Lock', 'brand:wikidata': 'Q5555555', 'name': 'Local Lock' }
+        }]
+      }
+    };
+    const result = buildIDPresets(preserved, { sourcePresets });
+    const preset = result.presets['amenity/parcel_locker/locallock-777777'];
+    assert.ok(preset);
+    assert.deepEqual(preset.fields, ['name', 'brand', 'g', 'h']);
   });
 
   it('does not duplicate fields when preserving the ^name tag', () => {
