@@ -194,9 +194,12 @@ function collectTerms(
 /**
  * Returns the `fields` array for an NSI preset when `^name` is being preserved.
  *
- * If we're preserving the `name` tag, make sure both "name" and "brand"/"operator"
- * fields are shown.  This triggers iD to lock the brand/operator field but allow
- * edits to the "name" field.
+ * If we're preserving the `name` tag, make sure the "brand"/"operator"
+ * fields are always shown, and the "name" field is shown if either the
+ * iD preset or the NSI item includes that tag. This triggers iD to lock
+ * the brand/operator field while allowing the "name" field to remain
+ * editable if it is added.
+ *
  * @param nsiTags - The NSI tags of this item
  * @param t - The NSI tree name (e.g. 'brands', 'operators')
  * @param preset - The source iD preset, optionally carrying an `originalFields` list
@@ -217,12 +220,14 @@ function buildFields(nsiTags: OsmTags, t: string, preset: Preset & { originalFie
   // 2. The corresponding "preserveTags" value is present
   // See https://github.com/openstreetmap/iD/issues/12893
 
+  const includeName = nsiTags.name || fields.includes('name');
+
   if (t === 'brands') {
-    if (nsiTags.name) fields = ['name', 'brand', ...fields];
-    else              fields = ['brand', ...fields];
+    if (includeName) fields = ['name', 'brand', ...fields];
+    else             fields = ['brand', ...fields];
   } else if (t === 'operators') {
-    if (nsiTags.name) fields = ['name', 'operator', ...fields];
-    else              fields = ['operator', ...fields];
+    if (includeName) fields = ['name', 'operator', ...fields];
+    else             fields = ['operator', ...fields];
   }
 
   return [...new Set(fields)];
