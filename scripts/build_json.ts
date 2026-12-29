@@ -676,7 +676,7 @@ function mergeItems() {
           if (!item.locationSet)  item.locationSet = { include: ['mm'] };
           setLanguageTags(tags, 'my');
         } else if (/[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF]/.test(name)) { // Hangul
-          if (!item.locationSet) item.locationSet = { include: ['kr'] };
+          if (!item.locationSet)  item.locationSet = { include: ['kr'] };
           setLanguageTags(tags, 'ko');
         } else if (/[\u1700-\u171F]/.test(name)) {   // Tagalog
           if (!item.locationSet)  item.locationSet = { include: ['ph'] };
