@@ -675,7 +675,7 @@ function mergeItems() {
         } else if (/[\u1000-\u109F]/.test(name)) {   // Myanmar
           if (!item.locationSet)  item.locationSet = { include: ['mm'] };
           setLanguageTags(tags, 'my');
-        } else if (/[\u1100-\u11FF]/.test(name)) {   // Hangul
+        } else if (/[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF]/.test(name)) { // Hangul
           if (!item.locationSet)  item.locationSet = { include: ['kr'] };
           setLanguageTags(tags, 'ko');
         } else if (/[\u1700-\u171F]/.test(name)) {   // Tagalog
@@ -684,15 +684,6 @@ function mergeItems() {
         } else if (/[\u3040-\u30FF]/.test(name)) {   // Hirgana or Katakana
           if (!item.locationSet)  item.locationSet = { include: ['jp'] };
           setLanguageTags(tags, 'ja');
-        } else if (/[\u3130-\u318F]/.test(name)) {   // Hangul
-          if (!item.locationSet)  item.locationSet = { include: ['kr'] };
-          setLanguageTags(tags, 'ko');
-        } else if (/[\uA960-\uA97F]/.test(name)) {   // Hangul
-          if (!item.locationSet)  item.locationSet = { include: ['kr'] };
-          setLanguageTags(tags, 'ko');
-        } else if (/[\uAC00-\uD7AF]/.test(name)) {   // Hangul
-          if (!item.locationSet)  item.locationSet = { include: ['kr'] };
-          setLanguageTags(tags, 'ko');
         } else {
           if (!item.locationSet)  item.locationSet = { include: ['001'] };   // the whole world
         }
