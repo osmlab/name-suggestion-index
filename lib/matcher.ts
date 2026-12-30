@@ -2,7 +2,7 @@ import { LocationConflation } from '@rapideditor/location-conflation';
 import { simplify } from './simplify.ts';
 
 import type { HasLocationSet, HasLocationSetID, LocationSetID, Vec2 } from '@rapideditor/location-conflation';
-import type { MatchHit, MatchIndexBranch, NsiData, NsiMatchGroupsJSON, NsiTree, NsiTreeProperties } from './types.ts';
+import type { MatchHit, NsiData, NsiMatchGroupsJSON, NsiTree, NsiTreeProperties } from './types.ts';
 
 // Imported JSON (will be inlined by bun)
 import matchGroupsJSON from '../config/matchGroups.json' with {type: 'json'};
@@ -14,6 +14,52 @@ const matchGroups: NsiMatchGroupsJSON['matchGroups'] = matchGroupsJSON.matchGrou
 
 /** Tree configuration keyed by tree name (e.g. `brands`, `operators`). */
 const trees: Record<NsiTree, NsiTreeProperties> = treesJSON.trees;
+
+/** For each `key/value` in a match group, the other pairs considered equivalent to it, in the order to try them. */
+const equivalentKVs = new Map<string, string[]>();
+for (const matchGroup of Object.values(matchGroups)) {
+  for (const kv of matchGroup) {
+    const others = matchGroup.filter(otherkv => otherkv !== kv);
+    equivalentKVs.set(kv, (equivalentKVs.get(kv) ?? []).concat(others));
+  }
+}
+
+// There are a few exceptions to the name matching regexes.
+// Usually a tag suffix contains a language code like `name:en`, `name:ru`
+// but we want to exclude things like `operator:type`, `name:etymology`, etc..
+const notName = /:(colou?r|type|forward|backward|left|right|etymology|pronunciation|signed|wikipedia)$/i;
+
+/** Which kind of name a tag holds: `primary` for tags like `name`, `alternate` for tags like `alt_name`, `brand`. */
+type NameKind = 'primary' | 'alternate';
+
+/** Returns the first of the patterns that matches the given name, if any. */
+function findMatch(patterns: Map<string, RegExp>, n: string): RegExp | undefined {
+  for (const regex of patterns.values()) {
+    if (regex.test(n)) return regex;
+  }
+  return undefined;
+}
+
+/** What the match index keeps about an item. */
+interface IndexedItem {
+  id: string;
+  tree: NsiTree;
+  /** The `key/value` pairs that this item can match (items of a category share one Set, if they can) */
+  kvs: Set<string>;
+}
+
+/** The names to exclude for a `key/value` pair, each a Map of pattern string → RegExp. */
+interface MatchExclusions {
+  named: Map<string, RegExp>;
+  generic: Map<string, RegExp>;
+}
+
+/** The match index, see the comment in the {@link Matcher} constructor. */
+interface MatchIndex {
+  primary: Map<string, IndexedItem[]>;
+  alternate: Map<string, IndexedItem[]>;
+  exclude: Map<string, MatchExclusions>;
+}
 
 
 //  This is an unfortunate TypeScript-ism, essentially it does not consider a class instance
@@ -45,8 +91,8 @@ export interface LocationResolver {
  * ```
  */
 export class Matcher {
-  /** Primary match index: `kv → { primary, alternate, excludeGeneric, excludeNamed }`. */
-  private matchIndex: Map<string, MatchIndexBranch> | undefined;
+  /** The names of all the items, and the names to exclude (set by {@link buildMatchIndex}). */
+  private matchIndex: MatchIndex | undefined;
   /** Map of generic-word pattern strings to compiled RegExp objects. */
   private genericWords = new Map<string, RegExp>();
   /** The location resolver used to resolve locationSets (set by {@link buildLocationIndex}). */
@@ -65,40 +111,31 @@ export class Matcher {
     // The `matchIndex` is a specialized structure that allows us to quickly answer
     //   _"Given a [key/value tagpair, name, location], what canonical items (brands etc) can match it?"_
     //
-    // The index contains all valid combinations of k/v tagpairs and names
+    // The index is keyed by simplified name.  Each item under a name has the Set of k/v tagpairs that it can match.
+    // Most names we're asked about aren't in the index, and one lookup is enough to know that.
     // matchIndex:
     // {
-    //   'k/v': {
-    //     'primary':         Map (String 'nsimple' -> Set (itemIDs…),   // matches for tags like `name`, `name:xx`, etc.
-    //     'alternate':       Map (String 'nsimple' -> Set (itemIDs…),   // matches for tags like `alt_name`, `brand`, etc.
-    //     'excludeNamed':    Map (String 'pattern' -> RegExp),
-    //     'excludeGeneric':  Map (String 'pattern' -> RegExp)
-    //   },
+    //   'primary':    Map (String 'nsimple' -> Array [items…]),   // matches for tags like `name`, `name:xx`, etc.
+    //   'alternate':  Map (String 'nsimple' -> Array [items…]),   // matches for tags like `alt_name`, `brand`, etc.
+    //   'exclude':    Map (String 'k/v' -> {
+    //     'named':      Map (String 'pattern' -> RegExp),
+    //     'generic':    Map (String 'pattern' -> RegExp)
+    //   })
     // }
     //
     // {
-    //   'amenity/bank': {
-    //     'primary': {
-    //       'firstbank':              Set ("firstbank-978cca", "firstbank-9794e6", "firstbank-f17495", …),
-    //       …
-    //     },
-    //     'alternate': {
-    //       '1stbank':                Set ("firstbank-f17495"),
-    //       …
-    //     }
+    //   'primary': {
+    //     'firstbank':              [ { id: "firstbank-978cca", kvs: Set ("amenity/bank", "amenity/yes", "building/yes", …) }, … ],
+    //     'coop':                   [ { id: "coop-76454b", kvs: Set ("shop/supermarket", "shop/yes", …) }, … ],
+    //     'coopfood':               [ { id: "coopfood-a8278b", … }, … ],
+    //     …
     //   },
-    //   'shop/supermarket': {
-    //     'primary': {
-    //       'coop':                   Set ("coop-76454b", "coop-ebf2d9", "coop-36e991", …),
-    //       'coopfood':               Set ("coopfood-a8278b", …),
-    //       …
-    //     },
-    //     'alternate': {
-    //       'coop':                   Set ("coopfood-a8278b", …),
-    //       'federatedcooperatives':  Set ("coop-76454b", …),
-    //       'thecooperative':         Set ("coopfood-a8278b", …),
-    //       …
-    //     }
+    //   'alternate': {
+    //     '1stbank':                [ { id: "firstbank-f17495", … } ],
+    //     'coop':                   [ { id: "coopfood-a8278b", … }, … ],
+    //     'federatedcooperatives':  [ { id: "coop-76454b", … }, … ],
+    //     'thecooperative':         [ { id: "coopfood-a8278b", … }, … ],
+    //     …
     //   }
     // }
     //
@@ -140,10 +177,8 @@ export class Matcher {
   buildMatchIndex(data: NsiData): void {
     if (this.matchIndex) return;   // it was built already
 
-    const matchIndex = new Map<string, MatchIndexBranch>();
+    const matchIndex: MatchIndex = { primary: new Map(), alternate: new Map(), exclude: new Map() };
     this.matchIndex = matchIndex;
-
-    const seenTree = new Map();  // warn if the same [k, v, nsimple] appears in multiple trees - #5625
 
     // For certain categories we do not want to match generic KV pairs like `building/yes` or `amenity/yes`
     const skipGenericKVMatches = (t: string, k: string, v: string): boolean => {
@@ -168,66 +203,42 @@ export class Matcher {
     };
 
     // Insert this item into the matchIndex
-    const insertName = (which: 'primary' | 'alternate', t: string, kv: string, nsimple: string, itemID: string) => {
-      if (!nsimple) {
-        this.warnings.push(`Warning: skipping empty ${which} name for item ${t}/${kv}: ${itemID}`);
-        return;
-      }
-
-      let branch = matchIndex.get(kv);
-      if (!branch) {
-        branch = {
-          primary: new Map(),
-          alternate: new Map(),
-          excludeGeneric: new Map(),
-          excludeNamed: new Map()
-        };
-        matchIndex.set(kv, branch);
-      }
-
-      let leaf = branch[which].get(nsimple);
-      if (!leaf) {
-        leaf = new Set();
-        branch[which].set(nsimple, leaf);
-      }
-
-      leaf.add(itemID);   // insert
-
-      // check for duplicates - #5625
-      if (!/yes$/.test(kv)) {  // ignore genericKV like amenity/yes, building/yes, etc
-        const kvnsimple = `${kv}/${nsimple}`;
-        const existing = seenTree.get(kvnsimple);
-        if (existing && existing !== t) {
-          const items = Array.from(leaf);
-          this.warnings.push(`Duplicate cache key "${kvnsimple}" in trees "${t}" and "${existing}", check items: ${items}`);
-          return;
-        }
-        seenTree.set(kvnsimple, t);
+    const insertName = (which: NameKind, nsimple: string, item: IndexedItem) => {
+      const names = matchIndex[which];
+      const indexed = names.get(nsimple);
+      if (!indexed) {
+        names.set(nsimple, [item]);
+      } else if (indexed[indexed.length - 1] !== item) {   // an item's names are inserted together, so it would be last
+        indexed.push(item);
       }
     };
+
+    // Is this the name of the item that we're inserting now?
+    const isInserted = (which: NameKind, nsimple: string, item: IndexedItem): boolean => {
+      const indexed = matchIndex[which].get(nsimple);
+      return indexed !== undefined && indexed[indexed.length - 1] === item;
+    };
+
+    // Which kind of name does each OSM key hold, if any?  (there are only a few hundred different keys)
+    const nameKinds = new Map<NsiTree, Map<string, NameKind | null>>();
 
     for (const [tkv, category] of Object.entries(data)) {
       const [t, k, v] = tkv.split('/', 3) as [NsiTree, string, string];     // tkv = "tree/key/value"
       const thiskv = `${k}/${v}`;
       const tree = trees[t];
 
-      let branch = matchIndex.get(thiskv);
-      if (!branch) {
-        branch = {
-          primary: new Map(),
-          alternate: new Map(),
-          excludeGeneric: new Map(),
-          excludeNamed: new Map()
-        };
-        matchIndex.set(thiskv, branch);
+      let exclusions = matchIndex.exclude.get(thiskv);
+      if (!exclusions) {
+        exclusions = { named: new Map(), generic: new Map() };
+        matchIndex.exclude.set(thiskv, exclusions);
       }
 
       // ADD EXCLUSIONS
       const properties = category.properties || {};
       const exclude = properties.exclude || {};
-      for (const s of (exclude.generic || [])) branch.excludeGeneric.set(s, new RegExp(s, 'i'));
-      for (const s of (exclude.named || []))   branch.excludeNamed.set(s, new RegExp(s, 'i'));
-      const excludeRegexes = [...branch.excludeGeneric.values(), ...branch.excludeNamed.values()];
+      for (const s of (exclude.generic || [])) exclusions.generic.set(s, new RegExp(s, 'i'));
+      for (const s of (exclude.named || []))   exclusions.named.set(s, new RegExp(s, 'i'));
+      const excludeRegexes = [...exclusions.generic.values(), ...exclusions.named.values()];
 
 
       // ADD ITEMS
@@ -243,10 +254,11 @@ export class Matcher {
       //  e.g. `alt_name`, `short_name`, `brand`, `brand:ru`, etc..
       const alternateName = new RegExp(tree.nameTags.alternate, 'i');
 
-      // There are a few exceptions to the name matching regexes.
-      // Usually a tag suffix contains a language code like `name:en`, `name:ru`
-      // but we want to exclude things like `operator:type`, `name:etymology`, etc..
-      const notName = /:(colou?r|type|forward|backward|left|right|etymology|pronunciation|signed|wikipedia)$/i;
+      let kinds = nameKinds.get(t);
+      if (!kinds) {
+        kinds = new Map();
+        nameKinds.set(t, kinds);
+      }
 
       // For certain categories we do not want to match generic KV pairs like `building/yes` or `amenity/yes`
       const skipGenericKV = skipGenericKVMatches(t, k, v);
@@ -256,18 +268,16 @@ export class Matcher {
 
       // Collect alternate tagpairs for this kv category from matchGroups.
       // We might also pick up a few more generic KVs (like `shop/yes`)
-      const matchGroupKV = new Set();
-      for (const matchGroup of Object.values(matchGroups)) {
-        const inGroup = matchGroup.some(otherkv => otherkv === thiskv);
-        if (!inGroup) continue;
+      const matchGroupKV = new Set(equivalentKVs.get(thiskv));
+      for (const otherkv of matchGroupKV) {
+        const otherk = otherkv.split('/', 2)[0];   // we might pick up a `shop/yes`
+        genericKV.add(`${otherk}/yes`);
+      }
 
-        for (const otherkv of matchGroup) {
-          if (otherkv === thiskv) continue;   // skip self
-          matchGroupKV.add(otherkv);
-
-          const otherk = otherkv.split('/', 2)[0];   // we might pick up a `shop/yes`
-          genericKV.add(`${otherk}/yes`);
-        }
+      // key/value tagpairs that every item in this category can match..
+      const categoryKVs = new Set([thiskv]);
+      if (!skipGenericKV) {
+        for (const kv of genericKV) categoryKVs.add(kv);  // #3454 - match some generic tags
       }
 
       // For each item, insert all [key, value, name] combinations into the match index
@@ -284,25 +294,28 @@ export class Matcher {
           if (!item.matchTags.length) delete item.matchTags;
         }
 
-        // key/value tagpairs to insert into the match index..
-        let kvTags = [`${thiskv}`]
-          .concat(item.matchTags || []);
-
-        if (!skipGenericKV) {
-          kvTags = kvTags
-            .concat(Array.from(genericKV));  // #3454 - match some generic tags
-        }
+        // key/value tagpairs that this item can match..
+        const kvs = item.matchTags ? new Set([...categoryKVs, ...item.matchTags]) : categoryKVs;
+        const indexedItem: IndexedItem = { id: item.id, tree: t, kvs: kvs };
 
         // Index all the namelike tag values
-        for (const osmkey of Object.keys(item.tags)) {
-          if (notName.test(osmkey)) continue;   // osmkey is not a namelike tag, skip
-          const osmvalue = item.tags[osmkey];
+        for (const [osmkey, osmvalue] of Object.entries(item.tags)) {
+          let kind = kinds.get(osmkey);
+          if (kind === undefined) {
+            kind = notName.test(osmkey) ? null    // osmkey is not a namelike tag
+              : primaryName.test(osmkey) ? 'primary'
+              : alternateName.test(osmkey) ? 'alternate'
+              : null;
+            kinds.set(osmkey, kind);
+          }
+          if (!kind) continue;
           if (!osmvalue || excludeRegexes.some(regex => regex.test(osmvalue))) continue;   // osmvalue missing or excluded
 
-          if (primaryName.test(osmkey)) {
-            for (const kv of kvTags) insertName('primary', t, kv, simplify(osmvalue), item.id);
-          } else if (alternateName.test(osmkey)) {
-            for (const kv of kvTags) insertName('alternate', t, kv, simplify(osmvalue), item.id);
+          const nsimple = simplify(osmvalue);
+          if (nsimple) {
+            insertName(kind, nsimple, indexedItem);
+          } else {
+            this.warnings.push(`Warning: skipping empty ${kind} name for item ${tkv}: ${item.id}`);
           }
         }
 
@@ -311,17 +324,12 @@ export class Matcher {
         for (const matchName of (item.matchNames || [])) {
           // If this matchname isn't already indexed, add it to the alternate index
           const nsimple = simplify(matchName);
-          for (const kv of kvTags) {
-            const branch = matchIndex.get(kv);
-            const primaryLeaf = branch && branch.primary.get(nsimple);
-            const alternateLeaf = branch && branch.alternate.get(nsimple);
-            const inPrimary = primaryLeaf && primaryLeaf.has(item.id);
-            const inAlternate = alternateLeaf && alternateLeaf.has(item.id);
-
-            if (!inPrimary && !inAlternate) {
-              insertName('alternate', t, kv, nsimple, item.id);
-              keepMatchNames.add(matchName);
-            }
+          if (!nsimple) {
+            this.warnings.push(`Warning: skipping empty alternate name for item ${tkv}: ${item.id}`);
+            keepMatchNames.add(matchName);
+          } else if (!isInserted('primary', nsimple, indexedItem) && !isInserted('alternate', nsimple, indexedItem)) {
+            insertName('alternate', nsimple, indexedItem);
+            keepMatchNames.add(matchName);
           }
         }
 
@@ -366,13 +374,10 @@ export class Matcher {
     const itemLocationSetID = new Map<string, LocationSetID>();
     this.itemLocationSetID = itemLocationSetID;
 
-    for (const category of Object.values(data)) {
-      const items = category.items;
-      if (!Array.isArray(items) || !items.length) continue;
-      const registered = loco.registerLocationSets(items);
-      for (const item of registered) {
-        itemLocationSetID.set(item.id, item.locationSetID);
-      }
+    // Register all the items at once, `registerLocationSets` rebuilds its spatial index at the end of each call.
+    const items = Object.values(data).flatMap(category => category.items ?? []);
+    for (const item of loco.registerLocationSets(items)) {
+      itemLocationSetID.set(item.id, item.locationSetID);
     }
   }
 
@@ -418,14 +423,15 @@ export class Matcher {
 
     // If we were supplied a location, and the location index has been set up,
     // get the locationSetIDs that are valid there so we can filter results.
-    let validHere: Map<LocationSetID, number> | null = null;
-    if (Array.isArray(loc) && loco) {
-      validHere = loco.locationSetsAt(loc);
-    }
+    // (This is slower than the rest of the match, so only do it if there are results to filter.)
+    const checkLocation = Array.isArray(loc) && loco;
+    let validHere: Map<LocationSetID, number> | undefined;
 
+    const kv = `${k}/${v}`;
+    const otherkvs = equivalentKVs.get(kv) ?? [];
     const nsimple = simplify(n);
 
-    const seen = new Set();
+    const seen = new Set<string>();
     const results: Array<MatchHit> = [];
 
     // Sort smaller (more local) locations first.
@@ -437,93 +443,63 @@ export class Matcher {
       return (hitB.area || 0) - (hitA.area || 0);
     };
 
-    const isValidLocation = (hit: MatchHit) => {
-      if (!validHere || !itemLocationSetID) return true;
-      const locationSetID = itemLocationSetID.get(hit.itemID!);
-      return locationSetID ? validHere.has(locationSetID) : false;
-    };
-
-    const tryMatch = (which: 'primary' | 'alternate' | 'exclude', kv: string): boolean => {
-      const branch = matchIndex.get(kv);
-      if (!branch) return false;
-
-      if (which === 'exclude') {  // Test name `n` against named and generic exclude patterns
-        let regex = [...branch.excludeNamed.values()].find(regex => regex.test(n));
-        if (regex) {
-          results.push({ match: 'excludeNamed', pattern: String(regex), kv: kv });
-          return false;
-        }
-        regex = [...branch.excludeGeneric.values()].find(regex => regex.test(n));
-        if (regex) {
-          results.push({ match: 'excludeGeneric', pattern: String(regex), kv: kv });
-          return false;
-        }
-        return false;
-      }
-
-      const leaf = branch[which].get(nsimple);
-      if (!leaf || !leaf.size) return false;
-      if (!(which === 'primary' || which === 'alternate')) return false;
-
-      // If we get here, we matched something..
+    const tryMatch = (which: NameKind, indexed: IndexedItem[], kv: string): boolean => {
       // Prepare the results, calculate areas (if location index was set up)
-      let hits: Array<MatchHit> = [];
-      for (const itemID of [...leaf]) {
-        let area = Infinity;
-        if (loco && itemLocationSetID) {
-          const setID = itemLocationSetID.get(itemID);
-          if (setID) {
-            area = loco.getLocationSetArea(setID) ?? Infinity;
-          }
+      const hits: Array<MatchHit> = [];
+      for (const item of indexed) {
+        if (!item.kvs.has(kv)) continue;
+
+        // If we get here, we matched something..
+        const setID = itemLocationSetID?.get(item.id);
+
+        // Filter the match to include only results valid in the requested `loc`..
+        if (checkLocation) {
+          validHere ??= loco.locationSetsAt(loc);
+          if (!setID || !validHere.has(setID)) continue;
         }
-        hits.push({ match: which, itemID: itemID, area: area, kv: kv, nsimple: nsimple });
-      }
 
-      let sortFn = byAreaDescending;
-
-      // Filter the match to include only results valid in the requested `loc`..
-      if (validHere) {
-        hits = hits.filter(isValidLocation);
-        sortFn = byAreaAscending;
+        const area = setID ? loco?.getLocationSetArea(setID) ?? Infinity : Infinity;
+        hits.push({ match: which, itemID: item.id, area: area, kv: kv, nsimple: nsimple });
       }
 
       if (!hits.length) return false;
 
       // push results
-      for (const hit of hits.sort(sortFn)) {
-        if (seen.has(hit.itemID)) continue;
-        seen.add(hit.itemID);
+      for (const hit of hits.sort(checkLocation ? byAreaAscending : byAreaDescending)) {
+        if (seen.has(hit.itemID!)) continue;
+        seen.add(hit.itemID!);
         results.push(hit);
       }
 
       return true;
     };
 
-    const gatherResults = (which: 'primary' | 'alternate' | 'exclude'): void => {
+    const gatherResults = (which: NameKind): void => {
+      const indexed = matchIndex[which].get(nsimple);
+      if (!indexed) return;
+
       // First try an exact match on k/v
-      const kv = `${k}/${v}`;
-      let didMatch = tryMatch(which, kv);
-      if (didMatch) return;
+      if (tryMatch(which, indexed, kv)) return;
 
       // If that didn't work, look in match groups for other pairs considered equivalent to k/v..
-      for (const matchGroup of Object.values(matchGroups)) {
-        const inGroup = matchGroup.some(otherkv => otherkv === kv);
-        if (!inGroup) continue;
-
-        for (const otherkv of matchGroup) {
-          if (otherkv === kv) continue;  // skip self
-          didMatch = tryMatch(which, otherkv);
-          if (didMatch) return;
-        }
+      for (const otherkv of otherkvs) {
+        if (tryMatch(which, indexed, otherkv)) return;
       }
+    };
 
-      // If finished 'exclude' pass and still haven't matched anything, try the global `genericWords.json` patterns
-      if (which === 'exclude') {
-        const regex = [...this.genericWords.values()].find(regex => regex.test(n));
-        if (regex) {
-          results.push({ match: 'excludeGeneric', pattern: String(regex) });  // note no `branch`, no `kv`
-          return;
-        }
+    // Test name `n` against named and generic exclude patterns
+    const tryExclude = (kv: string): void => {
+      const exclusions = matchIndex.exclude.get(kv);
+      if (!exclusions) return;
+
+      let regex = findMatch(exclusions.named, n);
+      if (regex) {
+        results.push({ match: 'excludeNamed', pattern: String(regex), kv: kv });
+        return;
+      }
+      regex = findMatch(exclusions.generic, n);
+      if (regex) {
+        results.push({ match: 'excludeGeneric', pattern: String(regex), kv: kv });
       }
     };
 
@@ -531,18 +507,49 @@ export class Matcher {
     gatherResults('alternate');
     if (results.length) return results;
 
-    gatherResults('exclude');
+    tryExclude(kv);
+    for (const otherkv of otherkvs) {
+      tryExclude(otherkv);
+    }
+
+    // Also try the global `genericWords.json` patterns
+    const regex = findMatch(this.genericWords, n);
+    if (regex) {
+      results.push({ match: 'excludeGeneric', pattern: String(regex) });  // note no `kv`
+    }
+
     return results.length ? results : null;
   }
 
 
   /**
-   * Returns any warnings discovered while building the match index
-   * (e.g. duplicate cache keys across trees).
+   * Returns any warnings about the names in the match index
+   * (e.g. the same name for the same `key/value` in more than one tree).
    *
    * @returns An array of warning message strings (may be empty).
    */
   getWarnings(): Array<string> {
-    return this.warnings;
+    const warnings = [...this.warnings];
+    if (!this.matchIndex) return warnings;
+
+    // warn if the same [k, v, nsimple] appears in multiple trees - #5625
+    // This is only for people who edit the index, so we check here and not each time an index is built.
+    const { primary, alternate } = this.matchIndex;
+    for (const nsimple of new Set([...primary.keys(), ...alternate.keys()])) {
+      const items = new Set([...(primary.get(nsimple) ?? []), ...(alternate.get(nsimple) ?? [])]);
+      const trees = new Set(Array.from(items, item => item.tree));
+      if (trees.size < 2) continue;
+
+      for (const kv of new Set(Array.from(items, item => [...item.kvs]).flat())) {
+        if (/yes$/.test(kv)) continue;  // ignore genericKV like amenity/yes, building/yes, etc
+
+        const kvItems = [...items].filter(item => item.kvs.has(kv));
+        const kvTrees = new Set(kvItems.map(item => `"${item.tree}"`));
+        if (kvTrees.size < 2) continue;
+        warnings.push(`Duplicate cache key "${kv}/${nsimple}" in trees ${[...kvTrees].join(' and ')}, check items: ${kvItems.map(item => item.id)}`);
+      }
+    }
+
+    return warnings;
   }
 }

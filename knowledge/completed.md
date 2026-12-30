@@ -1,5 +1,9 @@
 # Completed work
 
+## December 2026
+
+- **Matcher indexed by name (NSI#13266).** The match index builds in less than half the time and takes about a third of the memory, and a match takes about a quarter of the time. It was checked against the old matcher on the published data: the same answer for every name under every key/value it was indexed by, for the calls Rapid makes at four places, and for random names. `bun run all` writes the same data files. What's left of a location-aware match, and most of `buildLocationIndex`, is inside LocationConflation (rapideditor/location-conflation#89).
+
 ## November 2026
 
 - **Wikidata script stops managing P8253 references.** After a bulk Wikidata edit stripped them, the script queued ~41,000 edits per run (NSI#13076). It now leaves references alone and matches identifier claims by value, so a normal run makes only the real changes.
