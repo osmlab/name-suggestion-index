@@ -21,6 +21,7 @@ _Breaking changes, which may affect downstream projects, are marked with a_ ⚠�
     * In Chrome, `buildMatchIndex` takes less than half the time, `match` about a quarter, and the index about a third of the memory.
     * `buildLocationIndex` registers all the items in one call to `registerLocationSets`.
     * `getWarnings` looks for duplicate names when it's called, not while the index is built, and reports each one once.
+  * New: `Matcher.addToMatchIndex(data: NsiData)` adds some of the categories to the match index, so that an editor can build it in several short tasks instead of one long one ([#13266])
   * ⚠️  Removed the `MatchIndexBranch` type, which described the old (private) index.
 
 [#13266]: https://github.com/osmlab/name-suggestion-index/issues/13266

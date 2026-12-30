@@ -91,7 +91,7 @@ export interface LocationResolver {
  * ```
  */
 export class Matcher {
-  /** The names of all the items, and the names to exclude (set by {@link buildMatchIndex}). */
+  /** The names of all the items, and the names to exclude (set by {@link addToMatchIndex}). */
   private matchIndex: MatchIndex | undefined;
   /** Map of generic-word pattern strings to compiled RegExp objects. */
   private genericWords = new Map<string, RegExp>();
@@ -176,9 +176,22 @@ export class Matcher {
    */
   buildMatchIndex(data: NsiData): void {
     if (this.matchIndex) return;   // it was built already
+    this.addToMatchIndex(data);
+  }
 
-    const matchIndex: MatchIndex = { primary: new Map(), alternate: new Map(), exclude: new Map() };
-    this.matchIndex = matchIndex;
+
+  /**
+   * Adds some of the NSI categories to the match index.  An editor can call this several times with
+   * a few categories each, instead of calling {@link buildMatchIndex} once with all of them, to
+   * avoid one long task.  The result is the same.
+   *
+   * {@link match} works after the first call, but it only knows about the categories added so far.
+   * Each category should be added once.
+   *
+   * @param data - NSI category data indexed by `tree/key/value` path
+   */
+  addToMatchIndex(data: NsiData): void {
+    const matchIndex = this.matchIndex ??= { primary: new Map(), alternate: new Map(), exclude: new Map() };
 
     // For certain categories we do not want to match generic KV pairs like `building/yes` or `amenity/yes`
     const skipGenericKVMatches = (t: string, k: string, v: string): boolean => {
