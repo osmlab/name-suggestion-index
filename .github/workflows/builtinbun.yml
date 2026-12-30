@@ -1,7 +1,9 @@
 name: Build (with built in Bun checks)
 
 on:
-  workflow_dispatch: 
+  workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
   build-with-bun:
