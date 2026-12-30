@@ -98,6 +98,7 @@
   },
   "scripts": {
     "all": "bun run --sequential clean check build test package",
+    "allbun": "bun run --sequential clean builtinbun build test package",
     "build": "bun run --parallel 'build:*'",
     "build:js": "bun ./scripts/build_js.ts",
     "build:json": "bun ./scripts/build_json.ts",
