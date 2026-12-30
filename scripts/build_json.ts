@@ -1,6 +1,5 @@
 //import geojsonArea from '@mapbox/geojson-area';
 //import geojsonBounds from 'geojson-bounds';
-import geojsonPrecision from 'geojson-precision';
 import geojsonRewind from '@mapbox/geojson-rewind';
 import { Glob } from 'bun';
 import JSON5 from 'json5';
@@ -18,7 +17,7 @@ import { simplify } from '../lib/simplify.ts';
 import { sortObject } from '../lib/sort_object.ts';
 // import { stemmer } from '../lib/stemmer.ts';
 import { validate } from '../lib/validate.ts';
-import { isValidPolygonGeometry } from '../lib/geojson_valid.ts';
+import { roundGeometry } from './round_geometry.ts';
 
 import type {
   NsiCache,
@@ -145,22 +144,13 @@ async function loadFeatures(): Promise<GeoJSON.Feature[]> {
       process.exit(1);
     }
 
-    // Note: geojson-precision's types only allow `Geometry`, but it actually accepts any GeoJSON object.
-    const rewound = geojsonRewind(parsed as GeoJSON.GeoJSON, true) as unknown as GeoJSON.Feature | GeoJSON.FeatureCollection;
-    let feature = geojsonPrecision(
-      structuredClone(rewound) as unknown as GeoJSON.Geometry,
-      5
-    ) as unknown as GeoJSON.Feature | GeoJSON.FeatureCollection;
+    let feature = geojsonRewind(parsed as GeoJSON.Feature | GeoJSON.FeatureCollection, true);
     const fc = (feature as GeoJSON.FeatureCollection).features;
 
     // A FeatureCollection with a single feature inside (geojson.io likes to make these).
     if (feature.type === 'FeatureCollection' && Array.isArray(fc) && fc.length === 1 && fc[0]) {
       feature = fc[0];
     }
-
-    const rewoundFeature = rewound.type === 'FeatureCollection' && rewound.features.length === 1 && rewound.features[0]
-      ? rewound.features[0]
-      : rewound as GeoJSON.Feature;
 
 //    // Warn if this feature is so small it would better be represented as a circular area.
 //    let area = geojsonArea.geometry(feature.geometry) / 1e6;   // m² to km²
@@ -197,18 +187,10 @@ async function loadFeatures(): Promise<GeoJSON.Feature[]> {
       process.exit(1);
     }
 
-    const rewoundGeometry = rewoundFeature.geometry;
-    if ((rewoundGeometry?.type === 'Polygon' || rewoundGeometry?.type === 'MultiPolygon') &&
-      isValidPolygonGeometry(rewoundGeometry) &&
-      !isValidPolygonGeometry(feature.geometry)) {
-      console.error(styleText('red', 'Error - Coordinate rounding made the geometry invalid in:'));
-      console.error('  ' + styleText('yellow', filepath));
-      process.exit(1);
-    }
-    obj.geometry = {
+    obj.geometry = roundGeometry({
       type: feature.geometry.type,
       coordinates: feature.geometry.coordinates
-    } as GeoJSON.Polygon | GeoJSON.MultiPolygon;
+    } as GeoJSON.Polygon | GeoJSON.MultiPolygon, filepath);
 
     feature = obj;
 
