@@ -51,6 +51,7 @@ const presetPathOverrides: Record<string, string> = {
   'amenity/prep_school':     'education/prep_school',
   'amenity/school':          'education/school',
   'amenity/university':      'education/university',
+  'boundary/protected_area': 'type/boundary/protected_area',
   'emergency/water_rescue':  'emergency/lifeboat_station',
   'healthcare/dialysis':     'amenity/clinic/dialysis'
 };
