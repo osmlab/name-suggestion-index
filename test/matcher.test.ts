@@ -74,6 +74,18 @@ describe('index building', () => {
     assert.doesNotThrow(() => _matcher.buildLocationIndex(bad, loco));
   });
 
+  it('addToMatchIndex in batches gives the same index as buildMatchIndex', () => {
+    const [all, batched] = [structuredClone(sample.data), structuredClone(sample.data)];
+    _matcher.buildMatchIndex(all);
+
+    const matcher = new Matcher();
+    for (const [tkv, category] of Object.entries(batched)) {
+      matcher.addToMatchIndex({ [tkv]: category } as NsiData);
+    }
+    assert.deepEqual(matcher, _matcher);
+    assert.deepEqual(batched, all);    // redundant `matchNames` and `matchTags` are removed either way
+  });
+
   it('buildMatchIndex does nothing if the index was built already', () => {
     _matcher.buildMatchIndex({ 'brands/amenity/post_office': sample.data['brands/amenity/post_office']! });
     _matcher.buildMatchIndex(sample.data);
