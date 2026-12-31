@@ -69,3 +69,7 @@ TypeScript already checks for undefined variables, and the linter's version does
 `scripts/wikidata.ts` used to add `stated in` (P248) = `name suggestion index` (Q62108705) to every P8253 claim it managed (NSI#4648). In November 2026 a Wikidata editor removed those references in bulk as redundant on an external identifier, which is the usual Wikidata convention. Re-adding them meant about 36,000 edits per run (NSI#13076) and an edit war, so the script no longer adds or checks references.
 
 The script also matches existing claims to NSI ids by value, not by sorted position, so adding or removing one id is one edit instead of an update to every claim after it.
+
+## JSTS for geometry checks in the build
+
+JSTS does all the build-time geometry work, so we don't need a separate small package for each task. `scripts/round_geometry.ts` rounds feature coordinates with its `GeometryPrecisionReducer`, because plain rounding can turn a valid polygon into an invalid one (NSI#13479). It's a dev dependency only. JSTS hasn't ported the newer JTS reducer (OverlayNG): it repairs with `buffer(0)`, which can silently drop part of a shape, so we also check that the area stays within 1%. The rejected alternative was to fail the build whenever rounding breaks a geometry, which leaves the contributor to fix a file that was valid. `@placemarkio/check-geojson` doesn't check topology, so it missed these problems.

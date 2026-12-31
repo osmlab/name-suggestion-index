@@ -15,20 +15,15 @@
         "@fortawesome/free-solid-svg-icons": "^7.3.1",
         "@fortawesome/react-fontawesome": "^3.5.0",
         "@ideditor/nsi-collector": "1.0.20250817",
-        "@mapbox/geojson-area": "^0.3.0",
-        "@mapbox/geojson-rewind": "^0.6.0",
         "@openstreetmap/id-tagging-schema": "^7.4.0",
         "@types/bun": "^1.5.0",
         "@types/diacritics": "^1.3.3",
         "@types/geojson": "^7946.0.16",
-        "@types/geojson-precision": "^1.0.0",
-        "@types/mapbox__geojson-rewind": "^0.5.0",
         "@types/safe-regex": "^1.1.6",
-        "geojson-bounds": "^1.0.4",
-        "geojson-precision": "^1.0.0",
         "json-stringify-pretty-compact": "^4.0.0",
         "json5": "^2.2.3",
         "jsonschema": "^1.5.0",
+        "jsts": "^2.12.1",
         "oxlint": "^1.100.0",
         "publint": "^0.3.25",
         "react": "^19.3.1",
@@ -65,8 +60,6 @@
     "@loaderkit/resolve": ["@loaderkit/resolve@1.0.7", "", {}, "sha512-+aKYfir2rtx8dJgKEDJvaMKFcLvPhV5Ph0LdRg0GntUvHpa28syhpEKQ4b3ds9JnuuhsiICDnpFfz7uLMrhaiw=="],
 
     "@mapbox/geojson-area": ["@mapbox/geojson-area@0.3.0", "", { "dependencies": { "wgs84": "0.0.0" } }, "sha512-IFGJSoc8f1fFyLxKD0VdQwAqz0rF5rejN+7Reuv0ctybnZCvoqNPgezfwjcUpUJjpvmpIpG4pBATqVY57cHUrA=="],
-
-    "@mapbox/geojson-rewind": ["@mapbox/geojson-rewind@0.6.0", "", { "dependencies": { "get-stream": "^6.0.1", "minimist": "^1.2.7" }, "bin": { "geojson-rewind": "geojson-rewind" } }, "sha512-Czl20jh8AqLKKVZ4nQ5B6sJV3P6NntOhz2MfAjVeNB1oKcAip6EygjD6u8KE+JtwlShU5JO8AE0PjLetKOR+kg=="],
 
     "@openstreetmap/id-tagging-schema": ["@openstreetmap/id-tagging-schema@7.4.0", "", {}, "sha512-xWLCFcleu2A/rJxrC5qtXlm4nmyllbStgffotzNiSsP8yR8ugUk8Qfl87LHiX/kf9mY4aMcW/eQj247EpLIlTg=="],
 
@@ -121,10 +114,6 @@
     "@types/diacritics": ["@types/diacritics@1.3.3", "", {}, "sha512-wt0tBItmBsOUVZ8+MCrkBMoVfH/EUZeTXwYSekVVYilZlGDYssREUR+sX72mHvl2IrbdCKgpYARXKh3awD2how=="],
 
     "@types/geojson": ["@types/geojson@7946.0.16", "", {}, "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg=="],
-
-    "@types/geojson-precision": ["@types/geojson-precision@1.0.0", "", { "dependencies": { "@types/geojson": "*" } }, "sha512-8EXISivztlYyOpgjmWQ4NPWIVjaiEZbhcOjYSl1xMcz8z9JTuHBJFyobPdnxjypbvkUgt7TifyCyEhfgKzqBpg=="],
-
-    "@types/mapbox__geojson-rewind": ["@types/mapbox__geojson-rewind@0.5.0", "", { "dependencies": { "@types/geojson": "*" } }, "sha512-UC/0fV+7WGLYn8fGxZU+f6jWc0xv+wFaa3OtMdGxfVvYb7n+TNtTzRFqdVqdayqKXDQRD5wpBJjCBIzQO5Rbtg=="],
 
     "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
 
@@ -222,15 +211,13 @@
 
     "fast-xml-builder": ["fast-xml-builder@1.3.4", "", { "dependencies": { "path-expression-matcher": "^1.6.2", "xml-naming": "^0.3.0" } }, "sha512-BKUAe8H4sxOXpBILAojILqaAyQnqHvBRajhRAO+in9Qojq/4Moq4X3r8e29XcU+0rbyohDkflx7K4QZHtB9gpg=="],
 
-    "fflate": ["fflate@0.8.4", "", {}, "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ=="],
+    "fastpriorityqueue": ["fastpriorityqueue@0.7.5", "", {}, "sha512-3Pa0n9gwy8yIbEsT3m2j/E9DXgWvvjfiZjjqcJ+AdNKTAlVMIuFYrYG5Y3RHEM8O6cwv9hOpOWY/NaMfywoQVA=="],
 
-    "geojson-bounds": ["geojson-bounds@1.0.4", "", { "dependencies": { "@types/geojson": "^7946.0.7" } }, "sha512-SDODFzmygOUIEHdLoKdo5CLzhrB9mCAqU1blsgN7kQd3HCrtHjxGVWB8Uol6KKLigqIeMZvREwoV3VeMgdJIIA=="],
+    "fflate": ["fflate@0.8.4", "", {}, "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ=="],
 
     "geojson-precision": ["geojson-precision@1.0.0", "", { "dependencies": { "commander": "2.19.0" }, "bin": { "geojson-precision": "./bin/geojson-precision" } }, "sha512-lXK9eCxhZQnZSMtz+xcy16H6In9oGbtYg0A92elUX13QtdrIsngrU2w9ZjkKB2GY1TDIJJ22elzcgRAEmyFoXQ=="],
 
     "get-caller-file": ["get-caller-file@2.0.5", "", {}, "sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg=="],
-
-    "get-stream": ["get-stream@6.0.1", "", {}, "sha512-ts6Wi+2j3jQjqi70w5AlN8DFnkSwC+MqmxEzdEALB2qXZYV3X/b1CTfgPLGJNMeAWxdPfU8FO1ms3NUfaHCPYg=="],
 
     "has-flag": ["has-flag@4.0.0", "", {}, "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ=="],
 
@@ -244,6 +231,8 @@
 
     "jsonschema": ["jsonschema@1.5.0", "", {}, "sha512-K+A9hhqbn0f3pJX17Q/7H6yQfD/5OXgdrR5UE12gMXCiN9D5Xq2o5mddV2QEcX/bjla99ASsAAQUyMCCRWAEhw=="],
 
+    "jsts": ["jsts@2.12.1", "", { "dependencies": { "fastpriorityqueue": "^0.7.5" } }, "sha512-aaiCZeGfeU5o9TbrYF1KF0VvhGGLtG3w7vNynmaTjC8XRmS2v15lq+2Bxa8lMtprsFFJiIpAayJZguLruiHd0w=="],
+
     "lineclip": ["lineclip@1.1.5", "", {}, "sha512-KlA/wRSjpKl7tS9iRUdlG72oQ7qZ1IlVbVgHwoO10TBR/4gQ86uhKow6nlzMAJJhjCWKto8OeoAzzIzKSmN25A=="],
 
     "lodash-es": ["lodash-es@4.18.1", "", {}, "sha512-J8xewKD/Gk22OZbhpOVSwcs60zhd95ESDwezOFuA3/099925PdHJ7OFHNTGtajL3AlZkykD32HykiMo+BIBI8A=="],
@@ -253,8 +242,6 @@
     "marked": ["marked@9.1.6", "", { "bin": { "marked": "bin/marked.js" } }, "sha512-jcByLnIFkd5gSXZmjNvS1TlmRhCXZjIzHYlaGkPlLIekG55JDR2Z4va9tZwCiP+/RDERiNhMOFu01xd6O5ct1Q=="],
 
     "marked-terminal": ["marked-terminal@7.3.1", "", { "dependencies": { "ansi-escapes": "^7.3.0", "ansi-regex": "^6.4.0", "chalk": "^5.6.2", "cli-highlight": "^2.1.11", "cli-table3": "^0.6.5", "node-emoji": "^2.2.0", "supports-hyperlinks": "^3.2.0" }, "peerDependencies": { "marked": ">=1 <19" } }, "sha512-B1eKs5mRiacjHHMlex1zn0zkVomz2/KWjD/dyA8WRQTXk2d15OzVjiK/iuPfvDFB27Gvr8p/u6MYgU0NY/O45w=="],
-
-    "minimist": ["minimist@1.2.8", "", {}, "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA=="],
 
     "mri": ["mri@1.2.0", "", {}, "sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA=="],
 
