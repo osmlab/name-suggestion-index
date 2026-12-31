@@ -16,7 +16,7 @@ _Breaking changes, which may affect downstream projects, are marked with a_ тЪая
 -->
 
 # 9.1.YYYYMMDD
-##### TBD
+##### 2026-12-31
   * The `Matcher` is faster and smaller, and gives the same matches: its index is now keyed by name, instead of storing each item under every key/value pair that it can match ([#13266], [#13567])
     * In Chrome, `buildMatchIndex` takes less than half the time, `match` about a quarter, and the index about a third of the memory.
     * `buildLocationIndex` registers all the items in one call to `registerLocationSets`.
