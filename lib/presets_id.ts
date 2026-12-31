@@ -72,9 +72,9 @@ const preferCommons: Record<string, boolean> = {
 
 
 /**
- * Resolves the iD preset path to search under for a given NSI path.
+ * Resolves the iD preset paths to search under for a given `key/value`.
  * @param kv - The combined `key/value` string
- * @returns The iD preset paths strings to search under
+ * @returns The iD preset paths to search under (usually just one)
  */
 function resolvePresetPaths(kv: string): string[] {
   if (kv.startsWith('route/')) {
