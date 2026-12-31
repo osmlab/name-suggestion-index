@@ -17,17 +17,30 @@ _Breaking changes, which may affect downstream projects, are marked with a_ ⚠�
 
 # 9.1.YYYYMMDD
 ##### TBD
-  * The `Matcher` is faster and smaller, and gives the same matches: its index is now keyed by name, instead of storing each item under every key/value pair that it can match ([#13266])
+  * The `Matcher` is faster and smaller, and gives the same matches: its index is now keyed by name, instead of storing each item under every key/value pair that it can match ([#13266], [#13567])
     * In Chrome, `buildMatchIndex` takes less than half the time, `match` about a quarter, and the index about a third of the memory.
     * `buildLocationIndex` registers all the items in one call to `registerLocationSets`.
     * `getWarnings` looks for duplicate names when it's called, not while the index is built, and reports each one once.
-  * New: `Matcher.addToMatchIndex(data: NsiData)` adds some of the categories to the match index, so that an editor can build it in several short tasks instead of one long one ([#13266])
+  * New: `Matcher.addToMatchIndex(data: NsiData)` adds some of the categories to the match index, so that an editor can build it in several short tasks instead of one long one ([#13266], [#13567])
   * ⚠️  Removed the `MatchIndexBranch` type, which described the old (private) index.
   * Bump to [`@rapideditor/location-conflation`](https://github.com/rapideditor/location-conflation) v5, which makes `locationSetsAt` faster.
     * In the `LocationResolver` type, `locationSetsAt` now returns a `ReadonlyMap`. `Matcher.buildLocationIndex` still accepts a location-conflation v4 instance.
     * The `area` of a match is no longer rounded to 2 decimals.
+  * `buildIDPresets` no longer adds the `name` field to a preset just because its item preserves the `name` tag. The iD preset or the NSI item must also have a name ([#13509])
+    * This removes an empty name field from about 1,600 presets, mostly charging stations and charge points, but also e.g. parcel lockers. Their tags are the same.
+  * `simplify` now also strips fullwidth brackets, dashes and other fullwidth punctuation, so `中國人壽(海外)` matches `中國人壽（海外）` ([#13254])
+  * All the items for schools, colleges, kindergartens etc. now also have an `education=*` tag, e.g. `amenity=school` + `education=school` ([#13544])
+  * Fix: `buildIDPresets` no longer lists the same field twice in a preset's `fields` and `moreFields` ([#13513])
+  * Fix: `featureCollection.json` no longer contains invalid polygons, which rounding the coordinates could cause ([#13479], [#13553])
 
+[#13254]: https://github.com/osmlab/name-suggestion-index/pull/13254
 [#13266]: https://github.com/osmlab/name-suggestion-index/issues/13266
+[#13479]: https://github.com/osmlab/name-suggestion-index/issues/13479
+[#13509]: https://github.com/osmlab/name-suggestion-index/pull/13509
+[#13513]: https://github.com/osmlab/name-suggestion-index/pull/13513
+[#13544]: https://github.com/osmlab/name-suggestion-index/pull/13544
+[#13553]: https://github.com/osmlab/name-suggestion-index/pull/13553
+[#13567]: https://github.com/osmlab/name-suggestion-index/pull/13567
 
 
 # 9.0.YYYYMMDD
