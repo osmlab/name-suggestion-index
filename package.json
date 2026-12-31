@@ -98,10 +98,14 @@
   },
   "scripts": {
     "all": "bun run --sequential clean check build test package",
+    "allbun": "bun run --sequential clean builtinbun build test package",
     "build": "bun run --parallel 'build:*'",
     "build:js": "bun ./scripts/build_js.ts",
     "build:json": "bun ./scripts/build_json.ts",
     "build:ts": "tsc -p tsconfig.build.json",
+    "builtinbun": "bun builtinbun:check && bun builtinbun:lint",
+    "builtinbun:check": "bun check --no-script",
+    "builtinbun:lint": "bun lint  ./lib ./scripts ./src ./test --no-script",
     "check": "bun run --parallel 'check:*'",
     "check:lint": "oxlint ./lib ./scripts ./src ./test",
     "check:types": "tsc --noEmit",
@@ -118,9 +122,9 @@
     "wikidata": "bun ./scripts/wikidata.ts"
   },
   "dependencies": {
-    "@rapideditor/location-conflation": "^4.0.0",
+    "@rapideditor/location-conflation": "^4.1.0",
     "diacritics": "^1.3.0",
-    "fast-xml-builder": "^1.3.2"
+    "fast-xml-builder": "^1.3.4"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
@@ -143,7 +147,7 @@
     "json5": "^2.2.3",
     "jsonschema": "^1.5.0",
     "jsts": "^2.12.1",
-    "oxlint": "^1.99.0",
+    "oxlint": "^1.100.0",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -116,14 +116,6 @@ export interface MatchHit {
   pattern?: string;
 }
 
-/** One branch of the match index (the data stored under a single `key/value` pair). */
-export interface MatchIndexBranch {
-  primary: Map<string, Set<string>>;        // nsimple → Set<itemID>
-  alternate: Map<string, Set<string>>;      // nsimple → Set<itemID>
-  excludeGeneric: Map<string, RegExp>;      // pattern string → RegExp
-  excludeNamed: Map<string, RegExp>;        // pattern string → RegExp
-}
-
 
 //
 // Wikidata / dissolution / warning types

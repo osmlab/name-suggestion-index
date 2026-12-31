@@ -340,8 +340,9 @@ relation['${k}'='${v}']${filter}
     });
 
     /* Add an <hr/> line break only if additional information will be displayed. */
-    if (item.matchNames || item.matchTags || item.note || item.preserveTags || item.issues || item.fromTemplate)
+    if (item.matchNames || item.matchTags || item.note || item.preserveTags || item.issues || item.fromTemplate) {
       result += '<hr/>';
+    }
 
     /* Are the items being drawn from a template? 'item.fromTemplate' is set to true in nsi.json if templated. */
     if (item.fromTemplate) {
@@ -433,14 +434,18 @@ relation['${k}'='${v}']${filter}
       }
     }
 
-    if (item.matchNames)
+    if (item.matchNames) {
       result += '<strong>matchNames</strong>:<br/>' + item.matchNames + '<br/>';
-    if (item.matchTags)
+    }
+    if (item.matchTags) {
       result += '<strong>matchTags</strong>:<br/>' + item.matchTags + '<br/>';
-    if (item.note)
+    }
+    if (item.note) {
       result += '<strong>Note</strong>:<br/>' + item.note + '<br/>';
-    if (item.preserveTags)
+    }
+    if (item.preserveTags) {
       result += '<strong>preserveTags</strong>:<br/>' + item.preserveTags + '<br/>';
+    }
     if (item.issues) {
       result += '<strong>Issues / PR\'s / Discussions</strong>:<br/>';
       item.issues.forEach(issue => {

@@ -8,6 +8,14 @@
 
 The JOSM presets and the sitemap build XML from plain JS objects with `fast-xml-builder`. It replaced `xmlbuilder2`, which is kept out of `dependencies` entirely.
 
+## The match index is keyed by name
+
+An item can match its own key/value, its `matchTags`, and generic pairs like `shop/yes` and `building/yes`. The index used to be keyed by key/value and then by name, so it held each name four or five times: 364,000 `Set`s, nearly all with one item in them, for 80,000 names (December 2026). Now it's keyed by name, and each item under a name has the Set of key/values that it can match, which the items of a category share. The longest list under one name is 46 items. Most names that an editor asks about aren't in the index, and one lookup settles that, for the match groups too.
+
+- **The location is looked up last**, only once a name and key/value match, because `locationSetsAt()` costs more than the rest of the match.
+- **`getWarnings()` does the check for names in more than one tree** (NSI#5625). Only the build script needs it, so editors don't pay for it.
+- **Tried and left out**, each worth under 10 ms of about 80 in Chrome: joining a category's exclude patterns into one RegExp (a pattern with a backreference would break without an error), and shortcuts in `simplify()` for plain ASCII names.
+
 ## Matcher delegates location lookups to LocationConflation
 
 Since LC v3, the matcher registers locationSets with LC (`registerLocationSets()`) and keeps only an item → `locationSetID` map. At match time it asks LC which sets cover a point and how big they are. The rejected alternative was the matcher building and exposing its own resolved polygons and `which-polygon` index. That duplicated LC's work and forced Rapid to monkey-patch the matcher to share a cache.
