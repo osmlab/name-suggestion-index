@@ -1,11 +1,12 @@
-import geojsonRewind from '@mapbox/geojson-rewind';
+import Coordinate from 'jsts/org/locationtech/jts/geom/Coordinate.js';
 import GeoJSONReader from 'jsts/org/locationtech/jts/io/GeoJSONReader.js';
 import GeoJSONWriter from 'jsts/org/locationtech/jts/io/GeoJSONWriter.js';
 import GeometryFactory from 'jsts/org/locationtech/jts/geom/GeometryFactory.js';
 import GeometryPrecisionReducer from 'jsts/org/locationtech/jts/precision/GeometryPrecisionReducer.js';
 import IsValidOp from 'jsts/org/locationtech/jts/operation/valid/IsValidOp.js';
+import Orientation from 'jsts/org/locationtech/jts/algorithm/Orientation.js';
 import PrecisionModel from 'jsts/org/locationtech/jts/geom/PrecisionModel.js';
-import type { Polygon, MultiPolygon } from 'geojson';
+import type { Polygon, MultiPolygon, Position } from 'geojson';
 
 
 const DECIMALS = 5;
@@ -41,5 +42,19 @@ export function roundGeometry(geometry: Polygon | MultiPolygon): Polygon | Multi
     throw new Error('Invalid geometry: repairing it would change its area by more than 1%');
   }
 
-  return geojsonRewind(writer.write(after) as Polygon | MultiPolygon, true);
+  const rounded = writer.write(after) as Polygon | MultiPolygon;
+  const polygons = rounded.type === 'Polygon' ? [rounded.coordinates] : rounded.coordinates;
+  polygons.forEach(rewind);
+  return rounded;
+}
+
+
+// Winds the exterior ring clockwise and the holes counterclockwise.
+// (JSTS's `normalize()` does this too, but it also reorders the points.)
+function rewind(rings: Position[][]): void {
+  rings.forEach((ring, i) => {
+    const isHole = i > 0;
+    const coords = ring.map(([x, y]) => new Coordinate(x, y));
+    if (Orientation.isCCW(coords) !== isHole) ring.reverse();
+  });
 }
