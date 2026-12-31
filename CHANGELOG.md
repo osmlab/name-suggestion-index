@@ -23,6 +23,9 @@ _Breaking changes, which may affect downstream projects, are marked with a_ ⚠�
     * `getWarnings` looks for duplicate names when it's called, not while the index is built, and reports each one once.
   * New: `Matcher.addToMatchIndex(data: NsiData)` adds some of the categories to the match index, so that an editor can build it in several short tasks instead of one long one ([#13266])
   * ⚠️  Removed the `MatchIndexBranch` type, which described the old (private) index.
+  * Bump to [`@rapideditor/location-conflation`](https://github.com/rapideditor/location-conflation) v5, which makes `locationSetsAt` faster.
+    * In the `LocationResolver` type, `locationSetsAt` now returns a `ReadonlyMap`. `Matcher.buildLocationIndex` still accepts a location-conflation v4 instance.
+    * The `area` of a match is no longer rounded to 2 decimals.
 
 [#13266]: https://github.com/osmlab/name-suggestion-index/issues/13266
 
