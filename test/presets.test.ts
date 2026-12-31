@@ -326,7 +326,7 @@ describe('buildIDPresets', () => {
     assert.ok(result.presets['route/ferry/ferryco-333333']);
   });
 
-  it('adds brand field when brands preserve the ^name tag', () => {
+  it('adds name+brand fields when brands preserve the ^name tag', () => {
     const preserved = {
       'brands/amenity/post_office': {
         properties: { path: 'brands/amenity/post_office', exclude: {}, preserveTags: ['^name'] },
@@ -345,7 +345,7 @@ describe('buildIDPresets', () => {
     assert.deepEqual(preset.preserveTags, ['^name']);
   });
 
-  it('adds operator field when operators preserve the ^name tag (item-level)', () => {
+  it('adds name+operator fields when operators preserve the ^name tag (item-level)', () => {
     const preserved = {
       'operators/amenity/post_office': {
         properties: { path: 'operators/amenity/post_office', exclude: {} },
@@ -364,10 +364,10 @@ describe('buildIDPresets', () => {
     assert.deepEqual(preset.fields, ['name', 'operator', 'c', 'd']);
   });
 
-  it('adds name+brand fields when brands preserve the ^name tag (item-level) and contains name field', () => {
+  it('adds the name field when the NSI item has a name, even if the iD preset has no name field', () => {
     const preserved = {
       'brands/amenity/parcel_locker': {
-        properties: { path: 'operators/amenity/parcel_locker', exclude: {} },
+        properties: { path: 'brands/amenity/parcel_locker', exclude: {} },
         items: [{
           id: 'locallock-777777',
           displayName: 'Local Op',
@@ -381,6 +381,37 @@ describe('buildIDPresets', () => {
     const preset = result.presets['amenity/parcel_locker/locallock-777777'];
     assert.ok(preset);
     assert.deepEqual(preset.fields, ['name', 'brand', 'g', 'h']);
+  });
+
+  it('does not add the name field when neither the iD preset nor the NSI item has a name', () => {
+    const preserved = {
+      'brands/amenity/parcel_locker': {
+        properties: { path: 'brands/amenity/parcel_locker', exclude: {}, preserveTags: ['^name'] },
+        items: [{
+          id: 'locallock-777777',
+          displayName: 'Local Lock',
+          locationSet: { include: ['001'] },
+          tags: { amenity: 'parcel_locker', brand: 'Local Lock', 'brand:wikidata': 'Q5555555' }
+        }]
+      },
+      'operators/amenity/parcel_locker': {
+        properties: { path: 'operators/amenity/parcel_locker', exclude: {}, preserveTags: ['^name'] },
+        items: [{
+          id: 'localop-888888',
+          displayName: 'Local Op',
+          locationSet: { include: ['001'] },
+          tags: { amenity: 'parcel_locker', operator: 'Local Op', 'operator:wikidata': 'Q8888888' }
+        }]
+      }
+    };
+    const result = buildIDPresets(preserved, { sourcePresets });
+    const brand = result.presets['amenity/parcel_locker/locallock-777777'];
+    const operator = result.presets['amenity/parcel_locker/localop-888888'];
+    assert.ok(brand);
+    assert.ok(operator);
+    assert.deepEqual(brand.fields, ['brand', 'g', 'h']);
+    assert.deepEqual(operator.fields, ['operator', 'g', 'h']);
+    assert.deepEqual(brand.preserveTags, ['^name']);
   });
 
   it('does not duplicate fields when preserving the ^name tag', () => {
