@@ -9,6 +9,7 @@ import { Overview } from '../nsiguide/Overview';
 
 const item = {
   id: 'bank-1234abcd',
+  tkv: 'brands/amenity/bank',
   displayName: 'Bank',
   tags: { amenity: 'bank', brand: 'Bank', 'brand:wikidata': 'Q123' },
   locationSet: { include: ['001'] },
