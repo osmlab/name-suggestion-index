@@ -73,7 +73,7 @@ interface MatchIndex {
 /** LocationConflation _structural_ type - see name-suggestion-index#12150 **/
 export interface LocationResolver {
   registerLocationSets<T extends HasLocationSet>(objects: T[]): (T & HasLocationSetID)[];
-  locationSetsAt(loc: Vec2): Map<LocationSetID, number>;
+  locationSetsAt(loc: Vec2): ReadonlyMap<LocationSetID, number>;
   getLocationSetArea(locationSetID: LocationSetID): number | undefined;
 }
 
@@ -387,7 +387,7 @@ export class Matcher {
     const itemLocationSetID = new Map<string, LocationSetID>();
     this.itemLocationSetID = itemLocationSetID;
 
-    // Register all the items at once, `registerLocationSets` rebuilds its spatial index at the end of each call.
+    // Register all the items at once. The spatial index is rebuilt later, when `locationSetsAt` next needs it.
     const items = Object.values(data).flatMap(category => category.items ?? []);
     for (const item of loco.registerLocationSets(items)) {
       itemLocationSetID.set(item.id, item.locationSetID);
@@ -438,7 +438,7 @@ export class Matcher {
     // get the locationSetIDs that are valid there so we can filter results.
     // (This is slower than the rest of the match, so only do it if there are results to filter.)
     const checkLocation = Array.isArray(loc) && loco;
-    let validHere: Map<LocationSetID, number> | undefined;
+    let validHere: ReadonlyMap<LocationSetID, number> | undefined;
 
     const kv = `${k}/${v}`;
     const otherkvs = equivalentKVs.get(kv) ?? [];
