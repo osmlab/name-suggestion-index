@@ -196,15 +196,19 @@ function collectTerms(
 /**
  * Returns the `fields` array for an NSI preset when `^name` is being preserved.
  *
- * If we're preserving the `name` tag, make sure both "name" and "brand"/"operator"
- * fields are shown.  This triggers iD to lock the brand/operator field but allow
- * edits to the "name" field.
+ * If we're preserving the `name` tag, make sure the "brand"/"operator"
+ * fields are always shown, and the "name" field is shown if either the
+ * iD preset or the NSI item includes that tag. This triggers iD to lock
+ * the brand/operator field while allowing the "name" field to remain
+ * editable if it is added.
+ *
+ * @param nsiTags - The NSI tags of this item
  * @param t - The NSI tree name (e.g. 'brands', 'operators')
  * @param preset - The source iD preset, optionally carrying an `originalFields` list
  * @param preserveTags - Tag patterns being preserved for this item (e.g. `['^name']`)
  * @returns The `fields` array to use on the generated NSI preset
  */
-function buildFields(t: string, preset: Preset & { originalFields?: string[] }, preserveTags: string[]): string[] {
+function buildFields(nsiTags: OsmTags, t: string, preset: Preset & { originalFields?: string[] }, preserveTags: string[]): string[] {
   // `originalFields` is a workaround for an iD bug, see iD#12610
   // We'll prefer it over `fields` to be backwards compatible with old versions
   // of iD (released between May 2026 and July 2026). This can eventually be
@@ -212,8 +216,17 @@ function buildFields(t: string, preset: Preset & { originalFields?: string[] }, 
   let fields = preset.originalFields || preset.fields || [];
 
   if (!preserveTags.some(s => s === '^name')) return fields;
-  if (t === 'brands')         fields = ['name', 'brand', ...fields];
-  else if (t === 'operators') fields = ['name', 'operator', ...fields];
+
+  const includeName = nsiTags.name || fields.includes('name');
+
+  if (t === 'brands') {
+    if (includeName) fields = ['name', 'brand', ...fields];
+    else             fields = ['brand', ...fields];
+  } else if (t === 'operators') {
+    if (includeName) fields = ['name', 'operator', ...fields];
+    else             fields = ['operator', ...fields];
+  }
+
   return [...new Set(fields)];
 }
 
@@ -348,7 +361,7 @@ export function buildIDPresets(data: NsiData, opts: BuildIDPresetsOptions): Buil
         const logoURL = pickLogoURL(qid, wikidata);
 
         const preserveTags = item.preserveTags || properties.preserveTags || [];
-        const presetFields = buildFields(t, preset, preserveTags);
+        const presetFields = buildFields(item.tags, t, preset, preserveTags);
 
         // Prefer `originalMoreFields` for the same reason as `originalFields`, see `buildFields`
         const { originalMoreFields } = preset as Preset & { originalMoreFields?: string[] };
