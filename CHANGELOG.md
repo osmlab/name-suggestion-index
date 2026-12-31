@@ -15,6 +15,21 @@ _Breaking changes, which may affect downstream projects, are marked with a_ ⚠�
 [#xxxxx]: https://github.com/osmlab/name-suggestion-index/issues/xxxxx
 -->
 
+# 9.1.YYYYMMDD
+##### TBD
+  * The `Matcher` is faster and smaller, and gives the same matches: its index is now keyed by name, instead of storing each item under every key/value pair that it can match ([#13266])
+    * In Chrome, `buildMatchIndex` takes less than half the time, `match` about a quarter, and the index about a third of the memory.
+    * `buildLocationIndex` registers all the items in one call to `registerLocationSets`.
+    * `getWarnings` looks for duplicate names when it's called, not while the index is built, and reports each one once.
+  * New: `Matcher.addToMatchIndex(data: NsiData)` adds some of the categories to the match index, so that an editor can build it in several short tasks instead of one long one ([#13266])
+  * ⚠️  Removed the `MatchIndexBranch` type, which described the old (private) index.
+  * Bump to [`@rapideditor/location-conflation`](https://github.com/rapideditor/location-conflation) v5, which makes `locationSetsAt` faster.
+    * In the `LocationResolver` type, `locationSetsAt` now returns a `ReadonlyMap`. `Matcher.buildLocationIndex` still accepts a location-conflation v4 instance.
+    * The `area` of a match is no longer rounded to 2 decimals.
+
+[#13266]: https://github.com/osmlab/name-suggestion-index/issues/13266
+
+
 # 9.0.YYYYMMDD
 ##### 2026-Nov-21
   * ⚠️  The package is now ESM-only. The CommonJS build (`dist/js/nsi.cjs`) has been removed. `require('name-suggestion-index')` still works, and loads the ES module, on Node 20.19+ or 22.12+.

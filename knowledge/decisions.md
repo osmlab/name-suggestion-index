@@ -8,6 +8,14 @@
 
 The JOSM presets and the sitemap build XML from plain JS objects with `fast-xml-builder`. It replaced `xmlbuilder2`, which is kept out of `dependencies` entirely.
 
+## The match index is keyed by name
+
+An item can match its own key/value, its `matchTags`, and generic pairs like `shop/yes` and `building/yes`. The index used to be keyed by key/value and then by name, so it held each name four or five times: 364,000 `Set`s, nearly all with one item in them, for 80,000 names (December 2026). Now it's keyed by name, and each item under a name has the Set of key/values that it can match, which the items of a category share. The longest list under one name is 46 items. Most names that an editor asks about aren't in the index, and one lookup settles that, for the match groups too.
+
+- **The location is looked up last**, only once a name and key/value match, because `locationSetsAt()` costs more than the rest of the match.
+- **`getWarnings()` does the check for names in more than one tree** (NSI#5625). Only the build script needs it, so editors don't pay for it.
+- **Tried and left out**, each worth under 10 ms of about 80 in Chrome: joining a category's exclude patterns into one RegExp (a pattern with a backreference would break without an error), and shortcuts in `simplify()` for plain ASCII names.
+
 ## Matcher delegates location lookups to LocationConflation
 
 Since LC v3, the matcher registers locationSets with LC (`registerLocationSets()`) and keeps only an item → `locationSetID` map. At match time it asks LC which sets cover a point and how big they are. The rejected alternative was the matcher building and exposing its own resolved polygons and `which-polygon` index. That duplicated LC's work and forced Rapid to monkey-patch the matcher to share a cache.
@@ -61,3 +69,7 @@ TypeScript already checks for undefined variables, and the linter's version does
 `scripts/wikidata.ts` used to add `stated in` (P248) = `name suggestion index` (Q62108705) to every P8253 claim it managed (NSI#4648). In November 2026 a Wikidata editor removed those references in bulk as redundant on an external identifier, which is the usual Wikidata convention. Re-adding them meant about 36,000 edits per run (NSI#13076) and an edit war, so the script no longer adds or checks references.
 
 The script also matches existing claims to NSI ids by value, not by sorted position, so adding or removing one id is one edit instead of an update to every claim after it.
+
+## JSTS for geometry checks in the build
+
+JSTS does all the build-time geometry work, so we don't need a separate small package for each task. `scripts/round_geometry.ts` rounds feature coordinates with its `GeometryPrecisionReducer`, because plain rounding can turn a valid polygon into an invalid one (NSI#13479). It's a dev dependency only. JSTS hasn't ported the newer JTS reducer (OverlayNG): it repairs with `buffer(0)`, which can silently drop part of a shape, so we also check that the area stays within 1%. The rejected alternative was to fail the build whenever rounding breaks a geometry, which leaves the contributor to fix a file that was valid. `@placemarkio/check-geojson` doesn't check topology, so it missed these problems.

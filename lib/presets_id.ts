@@ -51,6 +51,7 @@ const presetPathOverrides: Record<string, string> = {
   'amenity/prep_school':     'education/prep_school',
   'amenity/school':          'education/school',
   'amenity/university':      'education/university',
+  'boundary/protected_area': 'type/boundary/protected_area',
   'emergency/water_rescue':  'emergency/lifeboat_station',
   'healthcare/dialysis':     'amenity/clinic/dialysis'
 };
@@ -71,20 +72,21 @@ const preferCommons: Record<string, boolean> = {
 
 
 /**
- * Resolves the iD preset path to search under for a given NSI path.
- * @param tkv - The NSI `tree/key/value` path
- * @param k - The OSM key
- * @param v - The OSM value
+ * Resolves the iD preset paths to search under for a given `key/value`.
  * @param kv - The combined `key/value` string
- * @param ferryIndex - Counter for the ferry presets: 0 → `type/route/ferry` (relation), 1 → `route/ferry` (way)
- * @returns The iD preset path string to search under
+ * @returns The iD preset paths to search under (usually just one)
  */
-function resolvePresetPath(tkv: NsiPath, k: string, v: string, kv: string, ferryIndex: number): string {
-  if (tkv === 'transit/route/ferry') {
-    return ferryIndex === 0 ? 'type/route/ferry' : 'route/ferry';
+function resolvePresetPaths(kv: string): string[] {
+  if (kv.startsWith('route/')) {
+    if (kv === 'route/ferry') {
+      // These actually exist as 2 iD presets:
+      // `type/route/ferry` - for a Route Relation
+      // `route/ferry` - for a Way
+      return ['type/route/ferry', 'route/ferry'];
+    }
+    return [`type/${kv}`];
   }
-  if (k === 'route') return `type/route/${v}`;
-  return presetPathOverrides[kv] || kv;
+  return [presetPathOverrides[kv] || kv];
 }
 
 
@@ -291,19 +293,9 @@ export function buildIDPresets(data: NsiData, opts: BuildIDPresetsOptions): Buil
 
   const targetPresets: Record<string, Preset> = {};
   const missing = new Set<string>();
-  const paths = Object.keys(data);
+  const paths = Object.keys(data).sort(withLocale);
 
-  // Ferry hack! ⛴
-  // Append a duplicate tkv path for Ferry routes so we can generate them twice..
-  // These actually exist as 2 iD presets:
-  // `type/route/ferry` - for a Route Relation
-  // `route/ferry` - for a Way
-  let ferryCount = 0;
-  if (data['transit/route/ferry']) {
-    paths.push('transit/route/ferry');   // add a duplicate tkv
-  }
-
-  for (const tkv of paths.sort(withLocale)) {
+  for (const tkv of paths) {
     const category = data[tkv];
     if (!category) continue;
     const properties = category.properties || {};
@@ -314,9 +306,7 @@ export function buildIDPresets(data: NsiData, opts: BuildIDPresetsOptions): Buil
     const tree = trees[t];
     const kv = `${k}/${v}`;
 
-    // Ferry hack! ⛴ - duplicated tkv generates `type/route/ferry` then `route/ferry`
-    const ferryIndex = (tkv === 'transit/route/ferry') ? ferryCount++ : 0;
-    const presetPath = resolvePresetPath(tkv, k, v, kv, ferryIndex);
+    const presetPaths = resolvePresetPaths(kv);
 
     // Which wikidata tag is considered the "main" tag for this tree?
     const wdTag = tree.mainTag;
@@ -331,72 +321,74 @@ export function buildIDPresets(data: NsiData, opts: BuildIDPresetsOptions): Buil
     // NOTE: here we intentionally exclude `:wikidata`, in `matcher.ts` we do not.
     const notName = /:(colour|type|left|right|etymology|pronunciation|wikipedia|wikidata)$/i;
 
-    // Look for iD presets that would fit this NSI presetPath.
-    const childPresets = new Map<string, Preset>();
-    for (const [checkPath, checkPreset] of Object.entries(sourcePresets)) {
-      if (checkPath.startsWith(presetPath)) {
-        childPresets.set(checkPath, checkPreset);
-      }
-    }
-
-    for (const item of items) {
-      const tags = item.tags;
-      const qid = tags[wdTag];
-      if (!qid || !/^Q\d+$/.test(qid)) continue;   // wikidata tag missing or looks wrong..
-
-      // Sometimes we can choose a more specific iD preset than `key/value`,
-      // otherwise fall back to a generic like `amenity/yes`, `shop/yes`.
-      let { presetID, preset } = pickBestChildPreset(childPresets, tags);
-      if (!preset) {
-        presetID = k;
-        preset = sourcePresets[presetID];
-        missing.add(tkv);
-      }
-      if (!preset) continue;   // *still* no match - bail out
-
-      // Gather search terms - include all primary/alternate names and matchNames
-      // (There is similar code in lib/matcher.ts)
-      const terms = collectTerms(item, primaryName, alternateName, notName);
-
-      // generate our target preset
-      const targetID = `${presetID}/${item.id}`;
-
-      const targetTags: OsmTags = {};
-      targetTags[wdTag] = qid; // add the `*:wikidata` tag
-      for (const [presetKey, presetValue] of Object.entries(preset.tags)) {  // prioritize NSI tags over iD preset tags (for `vending`, `cuisine`, etc)
-        targetTags[presetKey] = tags[presetKey] || presetValue;
+    for (const presetPath of presetPaths) {
+      // Look for iD presets that would fit this NSI presetPath.
+      const childPresets = new Map<string, Preset>();
+      for (const [checkPath, checkPreset] of Object.entries(sourcePresets)) {
+        if (checkPath.startsWith(presetPath)) {
+          childPresets.set(checkPath, checkPreset);
+        }
       }
 
-      const logoURL = pickLogoURL(qid, wikidata);
+      for (const item of items) {
+        const tags = item.tags;
+        const qid = tags[wdTag];
+        if (!qid || !/^Q\d+$/.test(qid)) continue;   // wikidata tag missing or looks wrong..
 
-      const preserveTags = item.preserveTags || properties.preserveTags || [];
-      const presetFields = buildFields(item.tags, t, preset, preserveTags);
+        // Sometimes we can choose a more specific iD preset than `key/value`,
+        // otherwise fall back to a generic like `amenity/yes`, `shop/yes`.
+        let { presetID, preset } = pickBestChildPreset(childPresets, tags);
+        if (!preset) {
+          presetID = k;
+          preset = sourcePresets[presetID];
+          missing.add(tkv);
+        }
+        if (!preset) continue;   // *still* no match - bail out
 
-      // Prefer `originalMoreFields` for the same reason as `originalFields`, see `buildFields`
-      const { originalMoreFields } = preset as Preset & { originalMoreFields?: string[] };
-      const presetMoreFields = originalMoreFields || preset.moreFields || [];
+        // Gather search terms - include all primary/alternate names and matchNames
+        // (There is similar code in lib/matcher.ts)
+        const terms = collectTerms(item, primaryName, alternateName, notName);
 
-      const targetPreset: IDPreset = {
-        name:         item.displayName,
-        locationSet:  item.locationSet as {} & IDPreset['locationSet'],
-        icon:         preset.icon!,
-        geometry:     preset.geometry,
-        fields:       presetFields,
-        moreFields:   presetMoreFields.filter(field => !presetFields.includes(field)),
-        tags:         sortObject(targetTags),
-        matchScore:   2
-      };
+        // generate our target preset
+        const targetID = `${presetID}/${item.id}`;
 
-      if (logoURL)             targetPreset.imageURL = logoURL;
-      if (terms.size)          targetPreset.terms = Array.from(terms).sort(withLocale);
-      if (preset.reference)    targetPreset.reference = preset.reference;
-      if (preset.relation)     targetPreset.relation = preset.relation;
-      if (dissolved[item.id])  targetPreset.searchable = false;  // dissolved/closed businesses
-      if (preserveTags.length) targetPreset.preserveTags = preserveTags; // see NSI#10083
+        const targetTags: OsmTags = {};
+        targetTags[wdTag] = qid; // add the `*:wikidata` tag
+        for (const [presetKey, presetValue] of Object.entries(preset.tags)) {  // prioritize NSI tags over iD preset tags (for `vending`, `cuisine`, etc)
+          targetTags[presetKey] = tags[presetKey] || presetValue;
+        }
 
-      targetPreset.addTags = sortObject(Object.assign({}, item.tags, targetTags));
+        const logoURL = pickLogoURL(qid, wikidata);
 
-      targetPresets[targetID] = targetPreset;
+        const preserveTags = item.preserveTags || properties.preserveTags || [];
+        const presetFields = buildFields(item.tags, t, preset, preserveTags);
+
+        // Prefer `originalMoreFields` for the same reason as `originalFields`, see `buildFields`
+        const { originalMoreFields } = preset as Preset & { originalMoreFields?: string[] };
+        const presetMoreFields = originalMoreFields || preset.moreFields || [];
+
+        const targetPreset: IDPreset = {
+          name:         item.displayName,
+          locationSet:  item.locationSet as {} & IDPreset['locationSet'],
+          icon:         preset.icon!,
+          geometry:     preset.geometry,
+          fields:       presetFields,
+          moreFields:   presetMoreFields.filter(field => !presetFields.includes(field)),
+          tags:         sortObject(targetTags),
+          matchScore:   2
+        };
+
+        if (logoURL)             targetPreset.imageURL = logoURL;
+        if (terms.size)          targetPreset.terms = Array.from(terms).sort(withLocale);
+        if (preset.reference)    targetPreset.reference = preset.reference;
+        if (preset.relation)     targetPreset.relation = preset.relation;
+        if (dissolved[item.id])  targetPreset.searchable = false;  // dissolved/closed businesses
+        if (preserveTags.length) targetPreset.preserveTags = preserveTags; // see NSI#10083
+
+        targetPreset.addTags = sortObject(Object.assign({}, item.tags, targetTags));
+
+        targetPresets[targetID] = targetPreset;
+      }
     }
   }
 

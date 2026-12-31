@@ -36,6 +36,7 @@ export function CategoryRow(props) {
 
   // setup defaults for this tree..
   let n, kvn, tags, qid, overpassQuery;
+  const searchKey = item.tkv.startsWith('brands/') && item.tags.brand && !item.tags.name ? 'brand' : 'name';
 
   if (t === 'brands') {
     n = item.tags.brand || item.tags.name;
@@ -47,7 +48,7 @@ export function CategoryRow(props) {
     qid = tags['brand:wikidata'];
     let bn = tags['brand'];
     overpassQuery = `[out:json][timeout:100];
-(nwr["name"="${n}"];);
+(nwr["${searchKey}"="${n}"];);
 out center;
 
 {{style:
@@ -153,7 +154,7 @@ relation[${k}=${v}][network:wikidata=${qid}]
       .join('');
 
     overpassQuery = `[out:json][timeout:100];
-(nwr["name"="${n}"];);
+(nwr["${searchKey}"="${n}"];);
 out center;
 
 {{style:
@@ -340,8 +341,9 @@ relation['${k}'='${v}']${filter}
     });
 
     /* Add an <hr/> line break only if additional information will be displayed. */
-    if (item.matchNames || item.matchTags || item.note || item.preserveTags || item.issues || item.fromTemplate)
+    if (item.matchNames || item.matchTags || item.note || item.preserveTags || item.issues || item.fromTemplate) {
       result += '<hr/>';
+    }
 
     /* Are the items being drawn from a template? 'item.fromTemplate' is set to true in nsi.json if templated. */
     if (item.fromTemplate) {
@@ -433,14 +435,18 @@ relation['${k}'='${v}']${filter}
       }
     }
 
-    if (item.matchNames)
+    if (item.matchNames) {
       result += '<strong>matchNames</strong>:<br/>' + item.matchNames + '<br/>';
-    if (item.matchTags)
+    }
+    if (item.matchTags) {
       result += '<strong>matchTags</strong>:<br/>' + item.matchTags + '<br/>';
-    if (item.note)
+    }
+    if (item.note) {
       result += '<strong>Note</strong>:<br/>' + item.note + '<br/>';
-    if (item.preserveTags)
+    }
+    if (item.preserveTags) {
       result += '<strong>preserveTags</strong>:<br/>' + item.preserveTags + '<br/>';
+    }
     if (item.issues) {
       result += '<strong>Issues / PR\'s / Discussions</strong>:<br/>';
       item.issues.forEach(issue => {

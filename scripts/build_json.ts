@@ -1,7 +1,5 @@
 //import geojsonArea from '@mapbox/geojson-area';
 //import geojsonBounds from 'geojson-bounds';
-import geojsonPrecision from 'geojson-precision';
-import geojsonRewind from '@mapbox/geojson-rewind';
 import { Glob } from 'bun';
 import JSON5 from 'json5';
 import LocationConflation from '@rapideditor/location-conflation';
@@ -18,6 +16,7 @@ import { simplify } from '../lib/simplify.ts';
 import { sortObject } from '../lib/sort_object.ts';
 // import { stemmer } from '../lib/stemmer.ts';
 import { validate } from '../lib/validate.ts';
+import { roundGeometry } from './round_geometry.ts';
 
 import type {
   NsiCache,
@@ -144,11 +143,7 @@ async function loadFeatures(): Promise<GeoJSON.Feature[]> {
       process.exit(1);
     }
 
-    // Note: geojson-precision's types only allow `Geometry`, but it actually accepts any GeoJSON object.
-    let feature = geojsonPrecision(
-      geojsonRewind(parsed as GeoJSON.GeoJSON, true) as unknown as GeoJSON.Geometry,
-      5
-    ) as unknown as GeoJSON.Feature | GeoJSON.FeatureCollection;
+    let feature = parsed as GeoJSON.Feature | GeoJSON.FeatureCollection;
     const fc = (feature as GeoJSON.FeatureCollection).features;
 
     // A FeatureCollection with a single feature inside (geojson.io likes to make these).
@@ -190,15 +185,25 @@ async function loadFeatures(): Promise<GeoJSON.Feature[]> {
       console.error('  ' + styleText('yellow', filepath));
       process.exit(1);
     }
-    obj.geometry = {
+    const geometry = {
       type: feature.geometry.type,
       coordinates: feature.geometry.coordinates
     } as GeoJSON.Polygon | GeoJSON.MultiPolygon;
+    obj.geometry = geometry;
 
     feature = obj;
 
     // check JSON schema
     validate(validator, filepath, feature, featureSchemaJSON);
+
+    // round the coordinates, repair the geometry if needed
+    try {
+      feature.geometry = roundGeometry(geometry);
+    } catch (geometryError) {
+      console.error(styleText('red', `Error - ${(geometryError as Error).message} in:`));
+      console.error(styleText('yellow', '  ' + filepath));
+      process.exit(1);
+    }
 
     // prettify file
     const pretty = stringify(feature, { maxLength: 100 }) + '\n';
@@ -675,7 +680,7 @@ function mergeItems() {
         } else if (/[\u1000-\u109F]/.test(name)) {   // Myanmar
           if (!item.locationSet)  item.locationSet = { include: ['mm'] };
           setLanguageTags(tags, 'my');
-        } else if (/[\u1100-\u11FF]/.test(name)) {   // Hangul
+        } else if (/[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF]/.test(name)) { // Hangul
           if (!item.locationSet)  item.locationSet = { include: ['kr'] };
           setLanguageTags(tags, 'ko');
         } else if (/[\u1700-\u171F]/.test(name)) {   // Tagalog
@@ -684,15 +689,6 @@ function mergeItems() {
         } else if (/[\u3040-\u30FF]/.test(name)) {   // Hirgana or Katakana
           if (!item.locationSet)  item.locationSet = { include: ['jp'] };
           setLanguageTags(tags, 'ja');
-        } else if (/[\u3130-\u318F]/.test(name)) {   // Hangul
-          if (!item.locationSet)  item.locationSet = { include: ['kr'] };
-          setLanguageTags(tags, 'ko');
-        } else if (/[\uA960-\uA97F]/.test(name)) {   // Hangul
-          if (!item.locationSet)  item.locationSet = { include: ['kr'] };
-          setLanguageTags(tags, 'ko');
-        } else if (/[\uAC00-\uD7AF]/.test(name)) {   // Hangul
-          if (!item.locationSet)  item.locationSet = { include: ['kr'] };
-          setLanguageTags(tags, 'ko');
         } else {
           if (!item.locationSet)  item.locationSet = { include: ['001'] };   // the whole world
         }

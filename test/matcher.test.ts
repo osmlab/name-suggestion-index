@@ -2,6 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, it } from 'bun:test';
 import assert from 'node:assert/strict';
 import LocationConflation from '@rapideditor/location-conflation';
 import { Matcher } from '../src/nsi.ts';
+import type { LocationResolver } from '../lib/matcher.ts';
 import type { NsiData } from '../src/nsi.ts';
 import * as sample from './matcher.sample.ts';
 
@@ -71,6 +72,81 @@ describe('index building', () => {
       }
     };
     assert.doesNotThrow(() => _matcher.buildLocationIndex(bad, loco));
+  });
+
+  it('addToMatchIndex in batches gives the same index as buildMatchIndex', () => {
+    const [all, batched] = [structuredClone(sample.data), structuredClone(sample.data)];
+    _matcher.buildMatchIndex(all);
+
+    const matcher = new Matcher();
+    for (const [tkv, category] of Object.entries(batched)) {
+      matcher.addToMatchIndex({ [tkv]: category } as NsiData);
+    }
+    assert.deepEqual(matcher, _matcher);
+    assert.deepEqual(batched, all);    // redundant `matchNames` and `matchTags` are removed either way
+  });
+
+  it('buildMatchIndex does nothing if the index was built already', () => {
+    _matcher.buildMatchIndex({ 'brands/amenity/post_office': sample.data['brands/amenity/post_office']! });
+    _matcher.buildMatchIndex(sample.data);
+    assert.ok(_matcher.match('amenity', 'post_office', 'UPS'));
+    assert.equal(_matcher.match('amenity', 'fast_food', 'Honey Baked Ham'), null);
+  });
+
+  it('getWarnings reports names that are empty when simplified', () => {
+    _matcher.buildMatchIndex({
+      'brands/shop/clothes': {
+        properties: { path: 'brands/shop/clothes', exclude: {} },
+        items: [
+          { displayName: '!!!', id: 'a-111111', locationSet: { include: ['001'] }, matchNames: ['???'], tags: { name: '!!!' } }
+        ]
+      }
+    });
+    assert.deepEqual(_matcher.getWarnings(), [
+      'Warning: skipping empty primary name for item brands/shop/clothes: a-111111',
+      'Warning: skipping empty alternate name for item brands/shop/clothes: a-111111'
+    ]);
+  });
+
+  it('getWarnings reports the same name and key/value in more than one tree', () => {   // #5625
+    const locationSet = { include: ['001'] };
+    _matcher.buildMatchIndex({
+      'brands/amenity/clinic': {
+        properties: { path: 'brands/amenity/clinic', exclude: {} },
+        items: [
+          { displayName: 'Acme', id: 'acme-111111', locationSet, tags: { brand: 'Acme', name: 'Acme' } },
+          { displayName: 'Zenith', id: 'zenith-111111', locationSet, tags: { name: 'Zenith' } }
+        ]
+      },
+      'operators/amenity/clinic': {
+        properties: { path: 'operators/amenity/clinic', exclude: {} },
+        items: [{ displayName: 'Acme', id: 'acme-222222', locationSet, tags: { operator: 'ACME' } }]
+      },
+      'operators/amenity/school': {    // shares only `amenity/yes` and `building/yes` with the others
+        properties: { path: 'operators/amenity/school', exclude: {} },
+        items: [{ displayName: 'Zenith', id: 'zenith-222222', locationSet, tags: { operator: 'Zenith' } }]
+      }
+    });
+    assert.deepEqual(_matcher.getWarnings(), [
+      'Duplicate cache key "amenity/clinic/acme" in trees "brands" and "operators", check items: acme-111111,acme-222222'
+    ]);
+  });
+
+  it('buildLocationIndex registers all the items at once, and match only looks up a location if a name matched', () => {
+    let registered = 0, lookups = 0;
+    const resolver: LocationResolver = {
+      registerLocationSets(objects) { registered++; return loco.registerLocationSets(objects); },
+      locationSetsAt(loc) { lookups++; return loco.locationSetsAt(loc); },
+      getLocationSetArea(locationSetID) { return loco.getLocationSetArea(locationSetID); }
+    };
+    _matcher.buildMatchIndex(sample.data);
+    _matcher.buildLocationIndex(sample.data, resolver);
+    assert.equal(registered, 1);
+
+    assert.equal(_matcher.match('amenity', 'fast_food', 'Applebees', USA), null);
+    assert.equal(lookups, 0);
+    assert.ok(_matcher.match('amenity', 'fast_food', 'Honey Baked Ham', USA));
+    assert.equal(lookups, 1);
   });
 
   it('match throws if matchIndex not yet built', () => {

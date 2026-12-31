@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 
-import { AppContext, isItemFiltered, getFilterParams, qsString } from './AppContext';
+import { AppContext, isItemFiltered, getFilterParams, searchLink } from './AppContext';
 import { CategoryInstructions } from './CategoryInstructions';
 import { CategoryRow } from './CategoryRow';
 import { TREES } from './constants';
@@ -49,7 +49,7 @@ export function Category() {
   if (message) {
     return (
       <>
-      <div className='nav'><Link to={'index.html?' + qsString(backparams)}>↑ Back to {t}/</Link></div>
+      <div className='nav'><Link to={searchLink(backparams)}>↑ Back to {t}/</Link></div>
       <CategoryInstructions/>
       <div className='summary'>
       {message}
@@ -105,7 +105,7 @@ export function Category() {
 
   return (
     <>
-    <div className='nav'><Link to={'index.html?' + qsString(backparams)}>↑ Back to {t}/</Link></div>
+    <div className='nav'><Link to={searchLink(backparams)}>↑ Back to {t}/</Link></div>
     <CategoryInstructions/>
     <table className='summary'>
     <thead>
