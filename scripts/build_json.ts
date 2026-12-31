@@ -1,6 +1,5 @@
 //import geojsonArea from '@mapbox/geojson-area';
 //import geojsonBounds from 'geojson-bounds';
-import geojsonRewind from '@mapbox/geojson-rewind';
 import { Glob } from 'bun';
 import JSON5 from 'json5';
 import LocationConflation from '@rapideditor/location-conflation';
@@ -144,7 +143,7 @@ async function loadFeatures(): Promise<GeoJSON.Feature[]> {
       process.exit(1);
     }
 
-    let feature = geojsonRewind(parsed as GeoJSON.Feature | GeoJSON.FeatureCollection, true);
+    let feature = parsed as GeoJSON.Feature | GeoJSON.FeatureCollection;
     const fc = (feature as GeoJSON.FeatureCollection).features;
 
     // A FeatureCollection with a single feature inside (geojson.io likes to make these).
@@ -186,16 +185,25 @@ async function loadFeatures(): Promise<GeoJSON.Feature[]> {
       console.error('  ' + styleText('yellow', filepath));
       process.exit(1);
     }
-
-    obj.geometry = roundGeometry({
+    const geometry = {
       type: feature.geometry.type,
       coordinates: feature.geometry.coordinates
-    } as GeoJSON.Polygon | GeoJSON.MultiPolygon, filepath);
+    } as GeoJSON.Polygon | GeoJSON.MultiPolygon;
+    obj.geometry = geometry;
 
     feature = obj;
 
     // check JSON schema
     validate(validator, filepath, feature, featureSchemaJSON);
+
+    // round the coordinates, repair the geometry if needed
+    try {
+      feature.geometry = roundGeometry(geometry);
+    } catch (geometryError) {
+      console.error(styleText('red', `Error - ${(geometryError as Error).message} in:`));
+      console.error(styleText('yellow', '  ' + filepath));
+      process.exit(1);
+    }
 
     // prettify file
     const pretty = stringify(feature, { maxLength: 100 }) + '\n';
