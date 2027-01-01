@@ -47,7 +47,29 @@ const _collected: Record<CollectedTag, CollectedCounts> = {
 const _discard: Partial<Record<NsiTree, CollectedCounts>> = {};
 const _keep: Partial<Record<NsiTree, CollectedCounts>> = {};
 
-const educationValues = ['college', 'dancing_school', 'driving_school', 'kindergarten', 'language_school', 'music_school', 'prep_school', 'school', 'university'];
+const defaultCompanionTags: Record<string, [string, string][]> = {
+  'amenity/cafe': [['cuisine', 'coffee_shop'], ['takeaway', 'yes']],
+  'amenity/fast_food': [['takeaway', 'yes']],
+  'amenity/clinic': [['healthcare', 'clinic']],
+  'amenity/dentist': [['healthcare', 'dentist']],
+  'amenity/doctors': [['healthcare', 'doctor']],
+  'amenity/hospital': [['healthcare', 'hospital']],
+  'amenity/pharmacy': [['healthcare', 'pharmacy']],
+  'amenity/college': [['education', 'college']],
+  'amenity/dancing_school': [['education', 'dancing_school']],
+  'amenity/driving_school': [['education', 'driving_school']],
+  'amenity/kindergarten': [['education', 'kindergarten']],
+  'amenity/language_school': [['education', 'language_school']],
+  'amenity/music_school': [['education', 'music_school']],
+  'amenity/prep_school': [['education', 'prep_school']],
+  'amenity/school': [['education', 'school']],
+  'amenity/university': [['education', 'university']],
+  'amenity/ferry_terminal': [['public_transport', 'station'], ['ferry', 'yes']],
+  'highway/bus_stop': [['public_transport', 'platform'], ['bus', 'yes']],
+  'railway/halt': [['public_transport', 'station'], ['train', 'yes']],
+  'railway/station': [['public_transport', 'station'], ['train', 'yes']],
+  'railway/tram_stop': [['public_transport', 'stop_position'], ['tram', 'yes']]
+};
 
 let _loco: LocationConflation;
 let _trees: NsiTreesJSON['trees'];
@@ -612,23 +634,8 @@ function mergeItems() {
         let name: string | undefined;   // which "name" we use for the locales check below
 
         // assign some default companion tags if missing
-        if (kv === 'amenity/cafe') {
-          if (!tags.takeaway)    tags.takeaway = 'yes';
-          if (!tags.cuisine)     tags.cuisine = 'coffee_shop';
-        } else if (kv === 'amenity/fast_food') {
-          if (!tags.takeaway)    tags.takeaway = 'yes';
-        } else if (kv === 'amenity/clinic') {
-          if (!tags.healthcare)  tags.healthcare = 'clinic';
-        } else if (kv === 'amenity/dentist') {
-          if (!tags.healthcare)  tags.healthcare = 'dentist';
-        } else if (kv === 'amenity/doctors') {
-          if (!tags.healthcare)  tags.healthcare = 'doctor';
-        } else if (kv === 'amenity/hospital') {
-          if (!tags.healthcare)  tags.healthcare = 'hospital';
-        } else if (kv === 'amenity/pharmacy') {
-          if (!tags.healthcare)  tags.healthcare = 'pharmacy';
-        } else if (k === 'amenity' && educationValues.includes(v)) {
-          if (!tags.education)   tags.education = v;
+        for (const [companionKey, companionValue] of defaultCompanionTags[kv] || []) {
+          tags[companionKey] ??= companionValue;
         }
 
         // Perform tree-specific tag cleanups here..
