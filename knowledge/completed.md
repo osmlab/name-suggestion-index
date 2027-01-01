@@ -2,6 +2,11 @@
 
 ## December 2026
 
+- **Released 9.1.** The changelog has the details: a faster matcher, `addToMatchIndex()`, location-conflation v5, no more empty name fields, and `education=*` on schools.
+- **location-conflation v5.** Checked against v4 with about 1.2 million lookups: the same matches in the same order, except for 34 points very close to the edge of a circular area.
+- **wikibase-sdk v12.** `scripts/wikidata.ts` needed no changes, and the calls it makes return the same results as with v11.
+- **Cleared much of the backlog.** Merged or closed most of the open pull requests, and closed about 30 issues from the past year, most of them by adding or fixing an entry.
+
 - **Matcher indexed by name (NSI#13266).** The match index builds in less than half the time and takes about a third of the memory, and a match takes about a quarter of the time. It was checked against the old matcher on the published data: the same answer for every name under every key/value it was indexed by, for the calls Rapid makes at four places, and for random names. `bun run all` writes the same data files. What's left of a location-aware match, and most of `buildLocationIndex`, is inside LocationConflation (rapideditor/location-conflation#89).
 
 ## November 2026

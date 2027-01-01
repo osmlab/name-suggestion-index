@@ -4,6 +4,14 @@
 
 `buildIDPresets()` and `buildJOSMPresets()` do no I/O, print nothing, and don't mutate their input; the caller decides how to serialize and write. That makes them testable against fixtures and usable by downstream apps, not just by `scripts/dist.ts`. `buildJOSMPresets()` returns a wrapper with `.end({ prettyPrint })` so its call sites stayed the same across the XML library switch.
 
+## `buildIDPresets()` adds a name field only if there is a name
+
+When an item preserves `^name`, the preset shows the `brand`/`operator` field and, since 9.1, the `name` field only if the iD preset or the NSI item has a name ([#13509](https://github.com/osmlab/name-suggestion-index/pull/13509)). Before, about 1,600 presets (charging stations, parcel lockers) showed an empty name field, which some mappers objected to. Only the fields changed, not the tags.
+
+## What goes in the changelog
+
+`CHANGELOG.md` is for things that downstream projects need to know about: API, types, file formats, and changes to many items at once. Adding, fixing or removing items isn't listed, and neither are changed preset ids. Ids change whenever an item's name, category or `locationSet` does.
+
 ## `fast-xml-builder` for XML output
 
 The JOSM presets and the sitemap build XML from plain JS objects with `fast-xml-builder`. It replaced `xmlbuilder2`, which is kept out of `dependencies` entirely.
@@ -20,9 +28,11 @@ An item can match its own key/value, its `matchTags`, and generic pairs like `sh
 
 Since LC v3, the matcher registers locationSets with LC (`registerLocationSets()`) and keeps only an item → `locationSetID` map. At match time it asks LC which sets cover a point and how big they are. The rejected alternative was the matcher building and exposing its own resolved polygons and `which-polygon` index. That duplicated LC's work and forced Rapid to monkey-patch the matcher to share a cache.
 
+Our `LocationResolver` type describes only the LC methods that the matcher calls, so an app can still pass in an older LC instance (v4 works with NSI 9.1, which depends on v5).
+
 ## Library build: externals for Node, bundled for browsers
 
-`scripts/build_js.ts` builds the cjs/mjs outputs with Bun's `packages: 'external'`, which bundles relative imports but leaves bare package specifiers external. The IIFE browser build bundles everything. Relative JSON imports from `config/` are inlined either way, which avoids depending on Node's JSON-import support (stable only from Node 22).
+`scripts/build_js.ts` builds the ES module (`nsi.mjs`) with Bun's `packages: 'external'`, which bundles relative imports but leaves bare package specifiers external. The IIFE browser build bundles everything. Relative JSON imports from `config/` are inlined either way, which avoids depending on Node's JSON-import support (stable only from Node 22).
 
 ## Two tsconfigs
 

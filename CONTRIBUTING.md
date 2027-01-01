@@ -19,7 +19,7 @@ If you want to contribute to name-suggestion-index, you'll probably need to:
 - `bun install` the dependencies
 
 As you change things, you'll want to `bun run all` to ensure that things are working.
-(This command runs `clean`, `check`, `build`, and `test`.)
+(This command runs `clean`, `check`, `build`, `test`, and `package`.)
 
 You can also type-check the project without emitting files:
 - `bun run check:types` — runs `tsc --noEmit` across all source, script, and test files.
