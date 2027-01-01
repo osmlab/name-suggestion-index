@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUnlock, faLock } from '@fortawesome/free-solid-svg-icons'; // SSL local and Unlock icon.
-import { AppContext, getFilterParams, stripDiacritics } from './AppContext';
+import { AppContext, getFilterParams, getItemQid, stripDiacritics } from './AppContext';
 import { CategoryRowSocialLinks} from './CategoryRowSocialLinks';
 import { TREES } from './constants';
 
@@ -139,9 +139,7 @@ relation[${k}=${v}][network:wikidata=${qid}]
       .find(Boolean)
       ?.replaceAll('"','\\\"');
     tags = item.tags || {};
-    qid = Object.values(TREES)
-      .map(tree => item.tags[tree.wikidataTag])
-      .find(Boolean);
+    qid = getItemQid(item);
 
     // for the green styling, every [*:]wikidata tag must be correct.
     // merge these tags into an overpass tag filter string.

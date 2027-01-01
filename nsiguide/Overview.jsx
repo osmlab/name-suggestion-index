@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 
-import { AppContext, isItemFiltered, getFilterParams, searchLink } from './AppContext';
+import { AppContext, isItemFiltered, getFilterParams, getItemQid, searchLink } from './AppContext';
 import { OverviewInstructions } from './OverviewInstructions';
 import { TREES } from './constants';
 
@@ -13,7 +13,7 @@ export function Overview() {
   const t = params.t;
 
   // setup defaults for this tree..
-  const { fallbackIcon, wikidataTag } = TREES[t] || {
+  const { fallbackIcon } = TREES[t] || {
     fallbackIcon: 'https://cdn.jsdelivr.net/npm/@mapbox/maki@6/icons/marker-15.svg'
   };
 
@@ -80,10 +80,7 @@ export function Overview() {
       const isFiltered = isItemFiltered(context, f, item);  // f = filters without 'inc'
       if (!isFiltered) {
         count++;
-        const tags = item.tags || {};
-        const qid = t === '*'
-          ? Object.values(TREES).map(tree => tags[tree.wikidataTag]).find(Boolean)
-          : tags[wikidataTag];
+        const qid = getItemQid(item);
         const wd = context.wikidata[qid] || {};
         const logos = wd.logos || {};
         if (Object.keys(logos).length) {

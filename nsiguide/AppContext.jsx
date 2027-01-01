@@ -8,6 +8,7 @@ import { Filters } from './Filters'
 import { Footer } from './Footer';
 import { Overview } from './Overview';
 import { Warnings } from './Warnings';
+import { TREES } from './constants';
 
 // Load the name-suggestion-index data files
 const DIST = 'https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist';
@@ -268,12 +269,17 @@ export function getFilterParams(params) {
 }
 
 
+// Gets the wikidata QID for the given item, using the tag for the tree that the item belongs to.
+// (The tree in the url params can't be used for this, because it may be '*')
+export function getItemQid(item) {
+  const t = item.tkv.split('/', 1)[0];     // tkv = 'tree/key/value'
+  return item.tags?.[TREES[t]?.wikidataTag];
+}
+
+
 // Determines if the given item is filtered by the given filtering rules.
 // true if the item is filtered (hidden), false if not filtered (visible)
 export function isItemFiltered(context, filters, item) {
-  const params = context.params;
-  const t = params.t;
-
   // check 'dissolved'
   if (filters.dis === 'true' && !context.dissolved[item.id]) {
     return true;
@@ -327,19 +333,7 @@ export function isItemFiltered(context, filters, item) {
   // check 'incomplete'
   // if we have wikidata tag and at least one logo, it's "complete"
   if (filters.inc === 'true') {
-    let wikidataTag;
-    if (t === 'brands') {
-      wikidataTag = 'brand:wikidata';
-    } else if (t === 'flags') {
-      wikidataTag = 'flag:wikidata';
-    } else if (t === 'operators') {
-      wikidataTag = 'operator:wikidata';
-    } else if (t === 'transit') {
-      wikidataTag = 'network:wikidata';
-    }
-
-    const tags = item.tags || {};
-    const qid = tags[wikidataTag];
+    const qid = getItemQid(item);
     const wd = context.wikidata[qid] || {};
     const logos = wd.logos || {};
 

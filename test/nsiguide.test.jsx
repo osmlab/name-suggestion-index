@@ -16,12 +16,12 @@ const item = {
 };
 
 
-function render(Component, { url, params, path }) {
+function render(Component, { url, params, path, wikidata = {} }) {
   const context = {
     index: { path: path, id: { [item.id]: item } },
     icons: {},
     dissolved: {},
-    wikidata: {},
+    wikidata: wikidata,
     hash: '',
     params: params,
     isLoading: () => false,
@@ -76,5 +76,48 @@ describe('nsi.guide links', () => {
     for (const href of hrefs(html)) {
       expect(indexHtmlCount(href)).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+
+describe('nsi.guide incomplete filter', () => {
+  const transit = {
+    id: 'transit-1234abcd',
+    tkv: 'transit/amenity/bank',
+    displayName: 'Transit',
+    tags: { amenity: 'bank', network: 'Transit', 'network:wikidata': 'Q456', 'operator:wikidata': 'Q789' },
+    locationSet: { include: ['001'] },
+  };
+  const path = { 'brands/amenity/bank': [item], 'transit/amenity/bank': [transit] };
+  const logos = { wikidata: 'https://example.com/logo.svg' };
+
+  function isHidden(html, id) {
+    const row = html.split('<tr').find((tr) => tr.includes(`id="${id}"`));
+    return row.startsWith(' class="hide"');
+  }
+
+  for (const t of ['brands', '*']) {
+    test(`hides an item that has a logo (t=${t})`, () => {
+      const params = { t: t, k: 'amenity', v: 'bank', inc: 'true' };
+      const html = render(Category, { url: '/', params, path, wikidata: { Q123: { logos } } });
+      expect(isHidden(html, item.id)).toBe(true);
+    });
+
+    test(`shows an item that has no logo (t=${t})`, () => {
+      const params = { t: t, k: 'amenity', v: 'bank', inc: 'true' };
+      const html = render(Category, { url: '/', params, path });
+      expect(isHidden(html, item.id)).toBe(false);
+    });
+  }
+
+  test('all trees: checks the wikidata tag of the tree that the item is in', () => {
+    const wikidata = { Q123: { logos }, Q789: { logos } };   // Q789 is only the operator
+    const params = { t: '*', k: 'amenity', v: 'bank', inc: 'true' };
+    const html = render(Category, { url: '/', params, path, wikidata });
+    expect(isHidden(html, item.id)).toBe(true);
+    expect(isHidden(html, transit.id)).toBe(false);
+
+    const overview = render(Overview, { url: '/', params: { t: '*', inc: 'true' }, path, wikidata });
+    expect(overview).toContain('(1/2)');
   });
 });
