@@ -48,27 +48,27 @@ const _discard: Partial<Record<NsiTree, CollectedCounts>> = {};
 const _keep: Partial<Record<NsiTree, CollectedCounts>> = {};
 
 const defaultCompanionTags: Record<string, [string, string][]> = {
-  'amenity/cafe': [['cuisine', 'coffee_shop'], ['takeaway', 'yes']],
-  'amenity/fast_food': [['takeaway', 'yes']],
-  'amenity/clinic': [['healthcare', 'clinic']],
-  'amenity/dentist': [['healthcare', 'dentist']],
-  'amenity/doctors': [['healthcare', 'doctor']],
-  'amenity/hospital': [['healthcare', 'hospital']],
-  'amenity/pharmacy': [['healthcare', 'pharmacy']],
-  'amenity/college': [['education', 'college']],
-  'amenity/dancing_school': [['education', 'dancing_school']],
-  'amenity/driving_school': [['education', 'driving_school']],
-  'amenity/kindergarten': [['education', 'kindergarten']],
+  'amenity/cafe':            [['cuisine', 'coffee_shop'], ['takeaway', 'yes']],
+  'amenity/fast_food':       [['takeaway', 'yes']],
+  'amenity/clinic':          [['healthcare', 'clinic']],
+  'amenity/dentist':         [['healthcare', 'dentist']],
+  'amenity/doctors':         [['healthcare', 'doctor']],
+  'amenity/hospital':        [['healthcare', 'hospital']],
+  'amenity/pharmacy':        [['healthcare', 'pharmacy']],
+  'amenity/college':         [['education', 'college']],
+  'amenity/dancing_school':  [['education', 'dancing_school']],
+  'amenity/driving_school':  [['education', 'driving_school']],
+  'amenity/kindergarten':    [['education', 'kindergarten']],
   'amenity/language_school': [['education', 'language_school']],
-  'amenity/music_school': [['education', 'music_school']],
-  'amenity/prep_school': [['education', 'prep_school']],
-  'amenity/school': [['education', 'school']],
-  'amenity/university': [['education', 'university']],
-  'amenity/ferry_terminal': [['public_transport', 'station'], ['ferry', 'yes']],
-  'highway/bus_stop': [['public_transport', 'platform'], ['bus', 'yes']],
-  'railway/halt': [['public_transport', 'station'], ['train', 'yes']],
-  'railway/station': [['public_transport', 'station'], ['train', 'yes']],
-  'railway/tram_stop': [['public_transport', 'stop_position'], ['tram', 'yes']]
+  'amenity/music_school':    [['education', 'music_school']],
+  'amenity/prep_school':     [['education', 'prep_school']],
+  'amenity/school':          [['education', 'school']],
+  'amenity/university':      [['education', 'university']],
+  'amenity/ferry_terminal':  [['public_transport', 'station'],       ['ferry', 'yes']],
+  'highway/bus_stop':        [['public_transport', 'platform'],      ['bus', 'yes']],
+  'railway/halt':            [['public_transport', 'station'],       ['train', 'yes']],
+  'railway/station':         [['public_transport', 'station'],       ['train', 'yes']],
+  'railway/tram_stop':       [['public_transport', 'stop_position'], ['tram', 'yes']]
 };
 
 let _loco: LocationConflation;
