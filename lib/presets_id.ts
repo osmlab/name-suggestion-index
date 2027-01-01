@@ -53,7 +53,10 @@ const presetPathOverrides: Record<string, string> = {
   'amenity/university':      'education/university',
   'boundary/protected_area': 'type/boundary/protected_area',
   'emergency/water_rescue':  'emergency/lifeboat_station',
-  'healthcare/dialysis':     'amenity/clinic/dialysis'
+  'healthcare/dialysis':     'amenity/clinic/dialysis',
+  'railway/halt':            'public_transport/station_train_halt',
+  'railway/station':         'public_transport/station_train',
+  'railway/tram_stop':       'public_transport/stop_position_tram'
 };
 
 // Tags that NSI allows to process as multi-valued
