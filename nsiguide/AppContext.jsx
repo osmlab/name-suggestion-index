@@ -8,6 +8,7 @@ import { Filters } from './Filters'
 import { Footer } from './Footer';
 import { Overview } from './Overview';
 import { Warnings } from './Warnings';
+import { TREES } from './constants';
 
 // Load the name-suggestion-index data files
 const DIST = 'https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist';
@@ -80,7 +81,7 @@ export function AppContextProvider() {
 
     // Put params in this order
     const newParams = {};
-    ['t', 'k', 'v', 'id', 'tt', 'cc', 'inc', 'dis', 'view'].forEach(k => {
+    ['t', 'k', 'v', 'id', 'tt', 'cc', 'nwd', 'nimg', 'dis', 'view'].forEach(k => {
       if (params[k]) {
         newParams[k] = params[k];
       } else if (k === 't') {       // if no tree specified,
@@ -256,13 +257,15 @@ export function searchLink(params) {
 export function getFilterParams(params) {
   const tt = (params.tt || '').toLowerCase();
   const cc = (params.cc || '').toLowerCase().trim();
-  const inc = (params.inc || '').toLowerCase().trim() === 'true';
+  const nwd = (params.nwd || '').toLowerCase().trim() === 'true';
+  const nimg = (params.nimg || '').toLowerCase().trim() === 'true';
   const dis = (params.dis || '').toLowerCase().trim() === 'true';
 
   const result = {};
   if (tt) result.tt = tt;
   if (cc) result.cc = cc;
-  if (inc) result.inc = 'true';
+  if (nwd) result.nwd = 'true';
+  if (nimg) result.nimg = 'true';
   if (dis) result.dis = 'true';
   return result;
 }
@@ -324,26 +327,19 @@ export function isItemFiltered(context, filters, item) {
     if (!match) return true;
   }
 
-  // check 'incomplete'
-  // if we have wikidata tag and at least one logo, it's "complete"
-  if (filters.inc === 'true') {
-    let wikidataTag;
-    if (t === 'brands') {
-      wikidataTag = 'brand:wikidata';
-    } else if (t === 'flags') {
-      wikidataTag = 'flag:wikidata';
-    } else if (t === 'operators') {
-      wikidataTag = 'operator:wikidata';
-    } else if (t === 'transit') {
-      wikidataTag = 'network:wikidata';
-    }
-
+  // check 'no wikidata' / 'no image'
+  // each checkbox filters on its own; with both checked, an item
+  // is only visible if it is missing both wikidata and an image
+  if (filters.nwd === 'true' || filters.nimg === 'true') {
     const tags = item.tags || {};
-    const qid = tags[wikidataTag];
+    const qid = t === '*'
+      ? Object.values(TREES).map(tree => tags[tree.wikidataTag]).find(Boolean)
+      : tags[TREES[t]?.wikidataTag];
     const wd = context.wikidata[qid] || {};
     const logos = wd.logos || {};
 
-    if (Object.keys(logos).length) return true;
+    if (filters.nwd === 'true' && qid) return true;
+    if (filters.nimg === 'true' && Object.keys(logos).length) return true;
   }
 
   return false;
