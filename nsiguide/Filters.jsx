@@ -30,8 +30,13 @@ export function Filters() {
       </span>
 
       <span className='field'>
-        <label htmlFor='inc'>Incomplete:</label>
-        <input type='checkbox' id='inc' name='inc' checked={filters.inc === 'true'} onChange={filtersChanged} />
+        <label htmlFor='nwd'>No Wikidata:</label>
+        <input type='checkbox' id='nwd' name='nwd' checked={filters.nwd === 'true'} onChange={filtersChanged} />
+      </span>
+
+      <span className='field'>
+        <label htmlFor='nimg'>No Image:</label>
+        <input type='checkbox' id='nimg' name='nimg' checked={filters.nimg === 'true'} onChange={filtersChanged} />
       </span>
 
       <span className='field'>
@@ -73,7 +78,7 @@ export function Filters() {
     event.target.blur();
 
     const newParams = Object.assign({}, params);  // copy
-    for (const k of ['tt', 'cc', 'inc', 'dis']) {
+    for (const k of ['tt', 'cc', 'nwd', 'nimg', 'dis']) {
       delete newParams[k];
     }
 

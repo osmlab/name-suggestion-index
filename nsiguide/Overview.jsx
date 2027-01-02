@@ -41,10 +41,11 @@ export function Overview() {
 //      { wikidataTag ? OverviewInstructions() : null }
 
 
-  // For the counting code below, we'll apply the filtering rules but without 'inc',
-  // so we can properly count complete vs incomplete.
+  // For the counting code below, we'll apply the filtering rules but without
+  // 'nwd'/'nimg', so we can properly count complete vs incomplete.
   let f = Object.assign({}, filters);  // copy
-  delete f.inc;
+  delete f.nwd;
+  delete f.nimg;
 
   /** @type {{ [kv: string]: string[] }} */
   const pathsByKV = {};
@@ -75,9 +76,10 @@ export function Overview() {
     const items = pathsByKV[kv].flatMap(tkv => index.path[tkv])
     let count = 0;
     let complete = 0;
+    let matching = 0;
 
     for (const item of items) {
-      const isFiltered = isItemFiltered(context, f, item);  // f = filters without 'inc'
+      const isFiltered = isItemFiltered(context, f, item);  // f = filters without 'nwd'/'nimg'
       if (!isFiltered) {
         count++;
         const tags = item.tags || {};
@@ -86,14 +88,17 @@ export function Overview() {
           : tags[wikidataTag];
         const wd = context.wikidata[qid] || {};
         const logos = wd.logos || {};
-        if (Object.keys(logos).length) {
+        const hasLogo = !!Object.keys(logos).length;
+        if (hasLogo) {
           complete++;
+        }
+        if ((filters.nwd !== 'true' || !qid) && (filters.nimg !== 'true' || !hasLogo)) {
+          matching++;
         }
       }
     }
 
-    const isComplete = (complete === count);
-    const klass = 'category' + ((!count || (filters.inc && isComplete)) ? ' hide' : '');
+    const klass = 'category' + ((!count || ((filters.nwd || filters.nimg) && !matching)) ? ' hide' : '');
     const linkparams = Object.assign({ t: t, k: k, v: v }, filters);
 
     categories.push(
