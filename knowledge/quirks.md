@@ -8,6 +8,10 @@ Its retry loop has no attempt limit, and waits `5s × attempt` between tries (it
 
 A normal run makes a handful of edits, sent one at a time (about one a second). Thousands means something like a bulk edit on Wikidata, as in NSI#13076. Stop the run, and find out which kind of edit dominates before letting it continue.
 
+## Wikidata's read limit depends on the `User-Agent`
+
+`scripts/wikidata.ts` reads anonymously, one batch at a time with no delay (about 100 requests a minute). That's fine for a `User-Agent` with contact information, which is allowed [200 a minute](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits). Without it the limit is 10 a minute, and a test run with a generic `User-Agent` hit `429` after every 10 batches. Keep the homepage URL in `USER_AGENT`.
+
 ## wikibase-edit doesn't export its parameter types
 
 Derive them from the API instead, e.g. `Parameters<WikibaseEditAPI['claim']['update']>[0]`. See the type aliases at the top of `scripts/wikidata.ts`.

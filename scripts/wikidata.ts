@@ -267,6 +267,7 @@ function enqueueWbEdit(request: WbEditRequest): void {
 /**
  * Performs Wikidata API requests sequentially.
  * Retries on network errors up to MAX_RETRIES times per batch.
+ * Waits as long as the `Retry-After` header asks before retrying, or 5 seconds if there isn't one.
  * @returns Resolves when all batches have been fetched and processed.
  */
 async function fetchWikidata() {
@@ -276,9 +277,12 @@ async function fetchWikidata() {
     let retries = 0;
     while (true) {
       let response;
+      let retrySeconds = 5;
       try {
         response = await fetch(currURL, FETCH_OPTS);
         if (!response.ok) {
+          const retryAfter = response.headers.get('Retry-After') ?? '';
+          if (/^\d+$/.test(retryAfter)) retrySeconds = parseInt(retryAfter, 10);
           throw new Error(response.status + ' ' + response.statusText);
         }
       } catch (e) {
@@ -290,15 +294,14 @@ async function fetchWikidata() {
           console.error(styleText('red', `Giving up on batch ${index+1} after ${MAX_RETRIES} attempts.`));
           break;
         }
-        console.warn(styleText(['green','bold'], 'retrying…'));
-        await Bun.sleep(5000);
+        console.warn(styleText(['green','bold'], `retrying in ${retrySeconds}s…`));
+        await Bun.sleep(retrySeconds * 1000);
         continue;
       }
 
       // Parse and process — errors here are bugs, not transient network issues
       const result = await response.json() as WdApiResult;
       await processEntities(result);
-      await Bun.sleep(500);
       break;
     }
   }
